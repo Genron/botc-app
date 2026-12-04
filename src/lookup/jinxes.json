@@ -1,0 +1,220 @@
+{
+  "philosopher": {
+    "bountyhunter": "Wenn der Philosoph die Fähigkeit des Kopfgeldjägers erhält, könnte ein Dorfbewohner böse werden."
+  },
+  "kazali": {
+    "bountyhunter": "Wenn die Kazali den Kopfgeldjäger in einen Handlanger verwandelt, wird kein böser Dorfbewohner erschaffen."
+  },
+  "chambermaid": {
+    "mathematician": "Die Zofe kann feststellen, ob der Mathematiker heute Nacht aufwachen wird."
+  },
+  "mathematician": {
+    "lunatic": "Der Mathematiker erfährt, ob der Wahnsinnige einen anderen Spieler angreift als das echte Monster."
+  },
+  "drunk": {
+    "mathematician": "Der Mathematiker erfährt, ob die Fähigkeit des Betrunkenen falsche Informationen geliefert hat oder nicht richtig funktioniert hat."
+  },
+  "marionette": {
+    "mathematician": "Der Mathematiker erfährt, ob die Fähigkeit der Marionette falsche Informationen geliefert hat oder nicht richtig funktioniert hat."
+  },
+  "alchemist": {
+    "spy": "Ein Alchemist-Spion hat keine Spion-Fähigkeit und ein Spion ist im Spiel. Nach jeder Hinrichtung darf ein lebender Alchemist-Spion öffentlich einen lebenden Spieler als Spion erraten. Wenn er richtig liegt, muss das Monster den Spion in dieser Nacht wählen.",
+    "widow": "Ein Alchemist-Witwe hat keine Witwen-Fähigkeit und eine Witwe ist im Spiel. Nach jeder Hinrichtung darf eine lebende Alchemist-Witwe öffentlich einen lebenden Spieler als Witwe erraten. Wenn sie richtig liegt, muss das Monster die Witwe in dieser Nacht wählen.",
+    "marionette": "Eine Alchemist-Marionette hat keine Marionetten-Fähigkeit und die Marionette ist im Spiel.",
+    "wraith": "Ein Alchemist-Gespenst hat keine Gespenst-Fähigkeit und ein Gespenst ist im Spiel. Nach jeder Hinrichtung darf ein lebender Alchemist-Gespenst öffentlich einen lebenden Spieler als Gespenst erraten. Wenn er richtig liegt, muss das Monster das Gespenst in dieser Nacht wählen.",
+    "summoner": "Der Alchemist-Beschwörer erhält keine Bluffs und wählt aus, welches Monster, aber nicht welchen Spieler. Wenn er stirbt, bevor dies geschieht, gewinnt das Böse. [Kein Monster]",
+    "mastermind": "Ein Alchemist-Drahtzieher hat keine Drahtzieher-Fähigkeit und der Drahtzieher ist nicht im Spiel."
+  },
+  "organgrinder": {
+    "alchemist": "Wenn der Alchemist die Fähigkeit des Organisten hat, ist der Organist im Spiel. Wenn beide nüchtern sind, sind beide betrunken."
+  },
+  "boffin": {
+    "alchemist": "Wenn der Alchemist die Fähigkeit des Tüftlers hat, erfährt der Alchemist nicht, welche Fähigkeit das Monster hat."
+  },
+  "cannibal": {
+    "princess": "Wenn der Kannibale die Prinzessin heute nominiert, hinrichten lässt und tötet, tötet das Monster heute Nacht nicht."
+  },
+  "juggler": {
+    "cannibal": "Wenn der Jongleur an seinem ersten Tag rät und durch Hinrichtung stirbt, erfährt der lebende Kannibale heute Nacht, wie viele der Vermutungen des Jongleurs richtig waren."
+  },
+  "butler": {
+    "cannibal": "Wenn der Kannibale die Fähigkeit des Butlers erhält, erfährt der Kannibale dies."
+  },
+  "zealot": {
+    "cannibal": "Wenn der Kannibale die Fähigkeit des Eiferers erhält, erfährt der Kannibale dies."
+  },
+  "spy": {
+    "magician": "Wenn der Spion das Grimoire sieht, werden die Charakterplättchen des Monsters und des Magiers entfernt."
+  },
+  "widow": {
+    "magician": "Wenn die Witwe das Grimoire sieht, werden die Charakterplättchen des Monsters und des Magiers entfernt."
+  },
+  "magician": {
+    "marionette": "Wenn der Magier lebt, weiß das Monster nicht, welcher Nachbar die Marionette ist.",
+    "wraith": "Nach jeder Hinrichtung darf der lebende Magier öffentlich einen lebenden Spieler als Gespenst erraten. Wenn er richtig liegt, muss das Monster das Gespenst heute Nacht wählen.",
+    "vizier": "Wenn der Wesir im Spiel ist, hat der Magier keine Fähigkeit, ist aber immun gegen die Fähigkeit des Wesirs.",
+    "legion": "Wenn der Magier im Spiel ist, wacht die Legion während der Informationsphase des Monsters in getrennten Gruppen auf. Jede Gruppe erfährt, welche Spieler gut sind, erfährt aber nicht, wer der Magier ist."
+  },
+  "organgrinder": {
+    "butler": "Wenn der Organist für Abstimmungen mit geschlossenen Augen sorgt, darf der Butler seine Hand zum Abstimmen heben, aber seine Stimme wird nur gezählt, wenn auch sein Meister abgestimmt hat."
+  },
+  "recluse": {
+    "sage": "Der Einsiedler könnte sich für den Weisen als Monster registrieren.",
+    "ogre": "Wenn sich der Einsiedler für den Oger als böse registriert, erfährt der Oger, dass er böse ist."
+  },
+  "plaguedoctor": {
+    "spy": "Wenn der Geschichtenerzähler die Fähigkeit des Spions erhalten würde, erhält ein Handlanger sie stattdessen und erfährt dies.",
+    "fearmonger": "Wenn der Geschichtenerzähler die Fähigkeit des Angstschürers erhalten würde, erhält ein Handlanger sie stattdessen und erfährt dies.",
+    "marionette": "Wenn der Geschichtenerzähler die Fähigkeit der Marionette erhalten würde, wird einer der guten Nachbarn des Monsters zur Marionette.",
+    "wraith": "Wenn der Geschichtenerzähler die Fähigkeit des Gespensts erhalten würde, erhält ein Handlanger sie stattdessen und erfährt dies.",
+    "eviltwin": "Wenn der Geschichtenerzähler die Fähigkeit des Bösen Zwillings erhalten würde, wird ein Spieler zum Bösen Zwilling.",
+    "goblin": "Wenn der Geschichtenerzähler die Fähigkeit des Kobolds erhalten würde, erhält ein Handlanger sie stattdessen und erfährt dies.",
+    "boomdandy": "Wenn der Geschichtenerzähler die Fähigkeit des Knallbonbons erhalten würde, wird ein Spieler zum Knallbonbon.",
+    "scarletwoman": "Wenn der Geschichtenerzähler die Fähigkeit der Scharlachroten Frau erhalten würde, erhält ein Handlanger sie stattdessen und erfährt dies.",
+    "baron": "Wenn der Geschichtenerzähler die Fähigkeit des Barons erhalten würde, werden bis zu zwei Spieler zu Außenseitern."
+  },
+  "heretic": {
+    "godfather": "Es kann nur 1 verfluchter Charakter im Spiel sein.",
+    "spy": "Es kann nur 1 verfluchter Charakter im Spiel sein.",
+    "pithag": "Es kann nur 1 verfluchter Charakter im Spiel sein.",
+    "widow": "Es kann nur 1 verfluchter Charakter im Spiel sein.",
+    "baron": "Es kann nur 1 verfluchter Charakter im Spiel sein.",
+    "lleech": "Es kann nur 1 verfluchter Charakter im Spiel sein."
+  },
+  "poppygrower": {
+    "spy": "Wenn der Mohnzüchter seine Fähigkeit hat, sieht der Spion das Grimoire nicht.",
+    "widow": "Wenn der Mohnzüchter seine Fähigkeit hat, sieht die Witwe das Grimoire nicht."
+  },
+  "spy": {
+    "ogre": "Der Spion registriert sich für den Oger als böse."
+  },
+  "damsel": {
+    "spy": "Wenn der Spion im Spiel ist oder war, ist die Zofe vergiftet."
+  },
+  "cerenovus": {
+    "goblin": "Der Cerenovus darf einen Spieler auswählen, der davon überzeugt sein muss, dass er der Kobold ist."
+  },
+  "pithag": {
+    "villageidiot": "Wenn ein Ersatzplättchen vorhanden ist, kann die Hexe einen zusätzlichen Dorftrottel erschaffen. Wenn dies geschieht, könnte sich der betrunkene Dorftrottel verändern.",
+    "cultleader": "Wenn die Hexe einen bösen Spieler in den Kultführer verwandelt, kann dieser aufgrund seiner eigenen Fähigkeit nicht gut werden.",
+    "goon": "Wenn die Hexe einen bösen Spieler in den Schläger verwandelt, kann dieser aufgrund seiner eigenen Fähigkeit nicht gut werden.",
+    "ogre": "Wenn die Hexe einen bösen Spieler in den Oger verwandelt, kann dieser aufgrund seiner eigenen Fähigkeit nicht gut werden.",
+    "politician": "Wenn die Hexe einen bösen Spieler in den Politiker verwandelt, kann dieser aufgrund seiner eigenen Fähigkeit nicht gut werden.",
+    "damsel": "Wenn die Hexe eine Zofe erschafft, bestimmt der Geschichtenerzähler, welcher Spieler sie ist."
+  },
+  "marionette": {
+    "balloonist": "Wenn die Marionette glaubt, dass sie der Ballonfahrer ist, könnte während der Vorbereitung ein Außenseiter hinzugefügt worden sein.",
+    "huntsman": "Wenn die Marionette glaubt, dass sie der Jäger ist, wurde die Zofe während der Vorbereitung hinzugefügt.",
+    "summoner": "Wenn eine Marionette im Spiel sein würde, kommt sie nach dem Monster ins Spiel und muss als dessen Nachbar beginnen.",
+    "lilmonsta": "Wenn eine Marionette im Spiel sein würde, kommt sie nach dem Monster ins Spiel und muss als dessen Nachbar beginnen.",
+    "kazali": "Wenn eine Marionette im Spiel sein würde, kommt sie nach dem Monster ins Spiel und muss als dessen Nachbar beginnen."
+  },
+  "summoner": {
+    "clockmaker": "Der Beschwörer registriert sich für den Uhrmacher als Monster.",
+    "preacher": "Wenn der lebende Beschwörer keine Fähigkeit hat, hat der Geschichtenerzähler die Fähigkeit des Beschwörers.",
+    "engineer": "Wenn der lebende Beschwörer aus dem Spiel entfernt wird, hat der Geschichtenerzähler die Fähigkeit des Beschwörers.",
+    "courtier": "Wenn der lebende Beschwörer keine Fähigkeit hat, hat der Geschichtenerzähler die Fähigkeit des Beschwörers.",
+    "poppygrower": "Wenn der Mohnzüchter in der dritten Nacht lebt, wählt der Beschwörer, welches Monster, aber nicht welchen Spieler.",
+    "hatter": "Wenn der Beschwörer ein zweites lebendes Monster erschafft, sind die Todesfälle heute Nacht beliebig.",
+    "pithag": "Wenn der Beschwörer ein zweites lebendes Monster erschafft, sind die Todesfälle heute Nacht beliebig.",
+    "pukka": "Der Beschwörer darf in der zweiten Nacht statt in der dritten Nacht einen Pukka beschwören.",
+    "kazali": "Wenn der Beschwörer ein zweites lebendes Monster erschafft, sind die Todesfälle heute Nacht beliebig.",
+    "zombuul": "Wenn der Beschwörer einen toten Spieler als Zombuul beschwört, ist der Zombuul bereits einmal „gestorben“.",
+    "lordoftyphon": "Wenn ein Lord of Typhon beschworen wird, muss er neben einem Handlanger sitzen und sein anderer Nachbar wird zu einem bösen Handlanger."
+  },
+  "vigormortis": {
+    "mastermind": "Ein Drahtzieher, der seine Fähigkeit hat, behält sie, wenn der Vigormortis stirbt."
+  },
+  "scarletwoman": {
+    "fanggu": "Wenn es zwei Monster geben würde, von denen eines die Scharlachrote Frau wäre, bleibt die Scharlachrote Frau die Scharlachrote Frau.",
+    "alhadikhia": "Wenn es zwei Monster geben würde, von denen eines die Scharlachrote Frau wäre, wird die Scharlachrote Frau erneut zur Scharlachroten Frau."
+  },
+  "vizier": {
+    "investigator": "Der Geschichtenerzähler gibt nicht bekannt, dass der Wesir im Spiel ist.",
+    "preacher": "Wenn der Wesir seine Fähigkeit verliert, erfährt er dies und kann tagsüber nicht sterben.",
+    "alsaahir": "Der Geschichtenerzähler gibt nicht bekannt, dass der Wesir im Spiel ist.",
+    "courtier": "Wenn der Wesir seine Fähigkeit verliert, erfährt er dies und kann tagsüber nicht sterben."
+  },
+  "politician": {
+    "vizier": "Der Politiker könnte sich für den Wesir als böse registrieren.",
+    "legion": "Der Politiker könnte sich für die Legion als böse registrieren."
+  },
+  "zealot": {
+    "vizier": "Der Eiferer könnte sich für den Wesir als böse registrieren.",
+    "legion": "Der Eiferer könnte sich für die Legion als böse registrieren."
+  },
+  "fearmonger": {
+    "vizier": "Der Wesir wacht zusammen mit dem Angstschürer auf, erfährt, wen dieser auswählt, und kann nicht entscheiden, diesen Spieler sofort hinzurichten."
+  },
+  "boffin": {
+    "villageidiot": "Wenn ein Ersatzplättchen vorhanden ist, kann der Tüftler dem Monster die Fähigkeit des Dorftrottels geben.",
+    "cultleader": "Wenn das Monster die Fähigkeit des Kultführers hat, kann es aufgrund dieser Fähigkeit nicht gut werden.",
+    "goon": "Wenn das Monster die Fähigkeit des Schlägers hat, kann es aufgrund dieser Fähigkeit nicht gut werden.",
+    "ogre": "Das Monster kann nicht die Fähigkeit des Ogers haben.",
+    "drunk": "Das Monster kann nicht die Fähigkeit des Betrunkenen haben.",
+    "politician": "Das Monster kann nicht die Fähigkeit des Politikers haben.",
+    "heretic": "Das Monster kann nicht die Fähigkeit des Ketzers haben."
+  },
+  "exorcist": {
+    "yaggababble": "Wenn der Exorzist den Yaggababbel auswählt, tötet der Yaggababbel heute Nacht nicht."
+  },
+  "lilmonsta": {
+    "magician": "Wenn der Magier lebt, bestimmt der Geschichtenerzähler, welcher Handlanger Lil' Monsta betreut.",
+    "poppygrower": "Wenn Lil' Monsta und der Mohnzüchter leben, wachen die Handlanger nacheinander auf, bis einer von ihnen das Lil' Monsta-Plättchen nimmt.",
+    "hatter": "Wenn der Hutmacher stirbt und das Monster Lil' Monsta auswählt, wählt es außerdem einen Handlanger, zu dem es wird.",
+    "psychopath": "Wenn der Psychopath Lil' Monsta betreut, stirbt er bei seiner Hinrichtung.",
+    "scarletwoman": "Wenn Lil' Monsta mit mindestens 5 lebenden Spielern stirbt, betreut die Scharlachrote Frau für den Rest des Spiels Lil' Monsta.",
+    "vizier": "Wenn der Wesir Lil' Monsta betreut, stirbt er bei seiner Hinrichtung."
+  },
+  "vortox": {
+    "banshee": "Wenn der Vortox die Todesfee tötet, erfahren alle Spieler, dass die Todesfee gestorben ist."
+  },
+  "preacher": {
+    "legion": "Wenn der Prediger die Legion auswählt, behält die Legion ihre Fähigkeit, aber der Prediger könnte erfahren, dass sie die Legion ist."
+  },
+  "legion": {
+    "engineer": "Wenn die Legion erschaffen wird, werden alle bösen Spieler zur Legion. Wenn die Legion im Spiel ist, weiß der Ingenieur dies zu Beginn, hat aber keine Fähigkeit.",
+    "minstrel": "Wenn die Legion heute durch Hinrichtung gestorben ist, behält die Legion ihre Fähigkeit, aber der Minnesänger könnte erfahren, dass sie die Legion ist.",
+    "hatter": "Wenn die Legion erschaffen wird, werden alle bösen Spieler zur Legion. Wenn die Legion im Spiel ist, hat der Hutmacher keine Fähigkeit.",
+    "summoner": "Wenn die Legion beschworen wird, werden alle bösen Spieler zur Legion."
+  },
+  "lleech": {
+    "slayer": "Wenn der Monsterjäger den Wirt des Lleech wählt, stirbt der Wirt",
+    "mastermind": "Wenn der Drahtzieher lebt und der Wirt des Lleech durch Hinrichtung stirbt, lebt der Lleech weiter, verliert aber seine Fähigkeit."
+  },
+  "princess": {
+    "alhadikhia": "Wenn die Prinzessin an ihrem ersten Tag einen Spieler nominiert und hinrichten lässt, stirbt heute Nacht niemand durch den Al-Hadikhia."
+  },
+  "alhadikhia": {
+    "mastermind": "Wenn der Al-Hadikhia durch Hinrichtung stirbt und der Drahtzieher lebt, wählt der Al-Hadikhia heute Nacht 3 gute Spieler: Wenn alle 3 wählen zu leben, gewinnt das Böse. Andernfalls gewinnt das Gute."
+  },
+  "riot": {
+    "grandmother": "Wenn Riot im Spiel ist und das Enkelkind durch Hinrichtung stirbt, gewinnt das Böse.",
+    "king": "Wenn Riot im Spiel ist und mindestens 1 Spieler tot ist, erfährt der König jede Nacht einen lebenden Charakter.",
+    "innkeeper": "Wenn Riot einen durch den Wirt geschützten Spieler nominiert und hinrichten lässt, gewinnt das Gute.",
+    "monk": "Wenn Riot den vom Mönch geschützten Spieler nominiert und hinrichten lässt, gewinnt das Gute.",
+    "exorcist": "Wenn Riot den vom Exorzisten ausgewählten Spieler nominiert und hinrichten lässt, gewinnt das Gute.",
+    "soldier": "Wenn Riot den Soldaten nominiert und hinrichten lässt, gewinnt das Gute.",
+    "farmer": "In jeder Nacht* wählt Riot einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Ein ausgewählter Bauer verwendet seine Fähigkeit, stirbt aber nicht.",
+    "ravenkeeper": "In jeder Nacht* wählt Riot einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Ein ausgewählter Rabenhüter verwendet seine Fähigkeit, stirbt aber nicht.",
+    "sage": "In jeder Nacht* wählt Riot einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Ein ausgewählter Weiser verwendet seine Fähigkeit, stirbt aber nicht.",
+    "banshee": "In jeder Nacht* wählt Riot einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Eine ausgewählte Todesfee stirbt und erhält ihre Fähigkeit.",
+    "mayor": "Der Bürgermeister darf entscheiden, den Aufstand zu stoppen. Wenn er dies tut, während nur noch 1 Riot lebt, gewinnt das Gute. Andernfalls gewinnt das Böse.",
+    "atheist": "Während eines Aufstands stimmen die Spieler ab, wenn der Geschichtenerzähler nominiert wird. Wenn er „kurz davor ist zu sterben“, endet das Spiel. Andernfalls nominieren sie erneut."
+  },
+  "leviathan": {
+    "grandmother": "Wenn der Leviathan im Spiel ist und das Enkelkind durch Hinrichtung stirbt, gewinnt das Böse.",
+    "king": "Wenn der Leviathan im Spiel ist und mindestens 1 Spieler tot ist, erfährt der König jede Nacht einen lebenden Charakter.",
+    "innkeeper": "Wenn der Leviathan einen durch den Wirt geschützten Spieler nominiert und hinrichten lässt, gewinnt das Gute.",
+    "monk": "Wenn der Leviathan den vom Mönch geschützten Spieler nominiert und hinrichten lässt, gewinnt das Gute.",
+    "exorcist": "Wenn der Leviathan den vom Exorzisten ausgewählten Spieler nominiert und hinrichten lässt, gewinnt das Gute.",
+    "soldier": "Wenn der Leviathan den Soldaten nominiert und hinrichten lässt, gewinnt das Gute.",
+    "farmer": "In jeder Nacht* wählt der Leviathan einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Ein ausgewählter Bauer verwendet seine Fähigkeit, stirbt aber nicht.",
+    "ravenkeeper": "In jeder Nacht* wählt der Leviathan einen lebenden Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Ein ausgewählter Rabenhüter verwendet seine Fähigkeit, stirbt aber nicht.",
+    "sage": "In jeder Nacht* wählt der Leviathan einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Ein ausgewählter Weiser verwendet seine Fähigkeit, stirbt aber nicht.",
+    "banshee": "In jeder Nacht* wählt der Leviathan einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Eine ausgewählte Todesfee stirbt und erhält ihre Fähigkeit.",
+    "mayor": "Wenn der Leviathan und der Bürgermeister am fünften Tag leben und keine Hinrichtung stattfindet, gewinnt das Gute.",
+    "hatter": "Der Leviathan kann nach dem fünften Tag nicht mehr ins Spiel kommen.",
+    "pithag": "Der Leviathan kann nach dem fünften Tag nicht mehr ins Spiel kommen."
+  }
+}

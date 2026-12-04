@@ -1,0 +1,87 @@
+import {Role, Traveller} from "../lookupMap";
+
+export const xpdemons: {
+  [key: string]: Role | Traveller;
+} = {
+  "yaggababble": {
+    id: "yaggababble",
+    "title": "Yaggababble",
+    "description": "Du kennst zu Beginn ein geheimes Wort. Für jedes Mal, dass du es heute öffentlich gesagt hast, könnte ein Spieler sterben.",
+    "isEvil": true,
+    "type": "demon",
+    "originalScript": "Experimentelle"
+  },
+  "lilmonsta": {
+    id: "lilmonsta",
+    "title": "Lil' Monsta",
+    "description": "Jede Nacht wählen die Handlanger, wer Lil' Monsta betreut und „das Monster“ ist. Jede Nacht* könnte ein Spieler sterben. [+1 Handlanger]",
+    "isEvil": true,
+    "type": "demon",
+    "originalScript": "Experimentelle"
+  },
+  "ojo": {
+    id: "ojo",
+    "title": "Ojo",
+    "description": "Jede Nacht* wählst du einen Charakter: Er stirbt. Wenn er nicht im Spiel ist, bestimmt der Geschichtenerzähler, wer stirbt.",
+    "isEvil": true,
+    "type": "demon",
+    "originalScript": "Experimentelle"
+  },
+  "kazali": {
+    id: "kazali",
+    "title": "Kazali",
+    "description": "Jede Nacht* wählst du einen Spieler: Er stirbt. [Du bestimmst, welche Spieler welche Handlanger sind. -? bis +? Außenseiter]",
+    "isEvil": true,
+    "type": "demon",
+    "originalScript": "Experimentelle"
+  },
+  "legion": {
+    id: "legion",
+    "title": "Legion",
+    "description": "Jede Nacht* könnte ein Spieler sterben. Hinrichtungen schlagen fehl, wenn nur böse Spieler abgestimmt haben. Du registrierst dich zusätzlich als Handlanger. [Die meisten Spieler sind Legion]",
+    "isEvil": true,
+    "type": "demon",
+    "originalScript": "Experimentelle"
+  },
+  "lordoftyphon": {
+    id: "lordoftyphon",
+    "title": "Lord of Typhon",
+    "description": "Jede Nacht* wählst du einen Spieler: Er stirbt. [Böse Charaktere stehen in einer Reihe. Du bist in der Mitte. +1 Handlanger. -? bis +? Außenseiter]",
+    "isEvil": true,
+    "type": "demon",
+    "originalScript": "Experimentelle"
+  },
+  "lleech": {
+    id: "lleech",
+    icon: '/assets/icons/experimental/Icon_lleech.png',
+    "title": "Lleech",
+    "description": "Wähle jede Nacht* 1 Spieler: Er stirbt. In deiner 1. Nacht wählst du einen Spieler: Er ist vergiftet. Du stirbst dann, und nur dann, wenn er tot ist",
+    "isEvil": true,
+    "type": "demon",
+    "originalScript": "Experimentelle"
+  },
+  "alhadikhia": {
+    id: "alhadikhia",
+    "title": "Al-Hadikhia",
+    "description": "Jede Nacht* darfst du 3 Spieler auswählen (alle erfahren, wer): Jeder entscheidet heimlich, ob er leben oder sterben möchte. Wenn alle leben wollen, sterben alle.",
+    "isEvil": true,
+    "type": "demon",
+    "originalScript": "Experimentelle"
+  },
+  "riot": {
+    id: "riot",
+    "title": "Riot",
+    "description": "Am dritten Tag werden die Handlanger zu Riot und nominierte Spieler sterben, nominieren aber sofort einen lebenden Spieler. Dies muss geschehen.",
+    "isEvil": true,
+    "type": "demon",
+    "originalScript": "Experimentelle"
+  },
+  "leviathan": {
+    id: "leviathan",
+    "title": "Leviathan",
+    "description": "Wenn mehr als 1 guter Spieler hingerichtet wird, gewinnt das Böse. Alle Spieler wissen, dass du im Spiel bist. Nach dem fünften Tag gewinnt das Böse.",
+    "isEvil": true,
+    "type": "demon",
+    "originalScript": "Experimentelle"
+  }
+}
