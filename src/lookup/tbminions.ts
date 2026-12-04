@@ -40,7 +40,7 @@ export const tbminions: {
     id: 'spy',
     icon: '/assets/icons/trouble%20brewing/spy.png',
     title: 'Spion',
-    description: 'Jede Nacht siehst du das Spielbrett. Du registrierst vielleicht als gut (Dorfbewohner oder Aussenseiter), selbst wenn du tot bist',
+    description: 'Jede Nacht siehst du das Grimoire. Du kannst als gut und als Dorfbewohner oder Aussenseiter registrieren, selbst wenn du tot bist.',
     isEvil: true,
     wakeFirst: 67,
     wakeOther: 85,

@@ -5,7 +5,7 @@ export const xpoutsiders: {
 } = {
   "hermit": {
     id: "hermit",
-    "title": "Einsiedler",
+    "title": "Eremit",
     "description": "Du hast alle Fähigkeiten der Außenseiter. [-0 oder -1 Außenseiter]",
     "isEvil": false,
     "type": "outsider",
@@ -38,7 +38,7 @@ export const xpoutsiders: {
   "hatter": {
     id: "hatter",
     "title": "Hatter",
-    "description": "Wenn du heute oder heute Nacht gestorben bist, dürfen die Spieler des Handlangers und des Monsters neue Handlanger- und Monster-Charaktere auswählen.",
+    "description": "Wenn du heute oder heute Nacht stirbst, dürfen die Handlanger und Monster wählen, welche neuen Handlanger- beziehungsweise Monstercharaktere sie werden.",
     "isEvil": false,
     "type": "outsider",
     "originalScript": "Experimentelle"
@@ -62,7 +62,7 @@ export const xpoutsiders: {
   "damsel": {
     id: "damsel",
     "title": "Damsel",
-    "description": "Alle Handlanger wissen, dass eine Zofe im Spiel ist. Wenn ein Handlanger dich einmal öffentlich richtig errät, verliert dein Team.",
+    "description": "Alle Handlanger wissen, dass eine Damsel im Spiel ist. Sie haben zusammen einen öffentlichen Tipp. Erraten sie dich, verliert dein Team.",
     "isEvil": false,
     "type": "outsider",
     "originalScript": "Experimentelle"
@@ -70,7 +70,7 @@ export const xpoutsiders: {
   "snitch": {
     id: "snitch",
     "title": "Snitch",
-    "description": "Die Handlanger erhalten 3 Bluffs.",
+    "description": "Jeder Handlanger erhält 3 Bluffs.",
     "isEvil": false,
     "type": "outsider",
     "originalScript": "Experimentelle"

@@ -27,7 +27,7 @@ export const xptravellers: {
     id: 'gnome',
     icon: '/assets/icons/travellers/Icon_gnome.png',
     title: 'Gnom',
-    description: 'Alle Spieler erfahren einen Spieler, der auf deiner Seite ist (gut/böse). Du kannst jeden töten, der ihn nominiert',
+    description: 'Zu Beginn erfahren alle Spieler, wer 1 Spieler deiner Gesinnung ist. Du darfst jeden töten, der ihn nominiert.',
     wakeFirst: 0,
     wakeOther: 0,
     type: 'traveller',

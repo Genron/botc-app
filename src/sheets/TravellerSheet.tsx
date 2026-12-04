@@ -34,7 +34,7 @@ export const TravellerSheet = ({script}: { script: Script }) => {
         </View>
         <View style={styles.footNote}>
           <Text>© Steven Medway, bloodontheclocktower.com</Text>
-          <Text>* Nicht die erste Nacht</Text>
+          <Text>* Gilt nicht in der ersten Nacht</Text>
         </View>
       </Page>
     </Document>

@@ -6,7 +6,7 @@ export const xpdemons: {
   "yaggababble": {
     id: "yaggababble",
     "title": "Yaggababble",
-    "description": "Du kennst zu Beginn ein geheimes Wort. Für jedes Mal, dass du es heute öffentlich gesagt hast, könnte ein Spieler sterben.",
+    "description": "Zu Beginn erfährst du eine geheime Wortfolge. Jedes Mal, wenn du sie heute öffentlich ausgesprochen hast, könnte ein Spieler sterben.",
     "isEvil": true,
     "type": "demon",
     "originalScript": "Experimentelle"

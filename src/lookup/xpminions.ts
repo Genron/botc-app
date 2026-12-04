@@ -15,7 +15,7 @@ export const xpminions: {
   "harpy": {
     id: "harpy",
     "title": "Harpyie",
-    "description": "Jede Nacht wählst du 2 Spieler: Am nächsten Tag muss der erste Spieler davon überzeugt sein, dass der zweite böse ist, oder einer oder beide könnten sterben.",
+    "description": "Wähle jede Nacht 2 Spieler: Morgen ist der erste Spieler «verrückt» darum, dass der zweite böse ist, oder einer von beiden oder beide könnten sterben.",
     "isEvil": true,
     "type": "minion",
     "originalScript": "Experimentelle"
@@ -55,7 +55,7 @@ export const xpminions: {
   "xaan": {
     id: "xaan",
     "title": "Xaan",
-    "description": "In Nacht X sind alle Dorfbewohner bis zur Dämmerung vergiftet. [X Außenseiter]",
+    "description": "In Nacht X sind alle Dorfbewohner bis zur Abenddämmerung vergiftet. [X Aussenseiter]",
     "isEvil": true,
     "type": "minion",
     "originalScript": "Experimentelle"
@@ -113,7 +113,7 @@ export const xpminions: {
   "organgrinder": {
     id: "organgrinder",
     "title": "Organ Grinder",
-    "description": "Alle Spieler halten beim Abstimmen die Augen geschlossen und die Stimmenanzahl bleibt geheim. Jede Nacht entscheidest du, ob du bis zur Dämmerung betrunken bist.",
+    "description": "Beim Abstimmen halten alle Spieler die Augen geschlossen und die Stimmenzahl bleibt geheim. Jede Nacht entscheidest du, ob du bis zur Abenddämmerung betrunken bist.",
     "isEvil": true,
     "type": "minion",
     "originalScript": "Experimentelle"
@@ -121,7 +121,7 @@ export const xpminions: {
   "boffin": {
     id: "boffin",
     "title": "Boffin",
-    "description": "Das Monster hat die Fähigkeit eines guten Charakters, der nicht im Spiel ist. Ihr beide wisst, welche Fähigkeit es ist.",
+    "description": "Das Monster hat die Fähigkeit eines guten Charakters, der nicht im Spiel ist, auch wenn das Monster betrunken oder vergiftet ist. Ihr beide wisst, welche Fähigkeit es ist.",
     "isEvil": true,
     "type": "minion",
     "originalScript": "Experimentelle"

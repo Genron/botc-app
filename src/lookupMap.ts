@@ -20,6 +20,7 @@ import {svminions} from "./lookup/svminions";
 import {svdemons} from "./lookup/svdemons";
 import wakeOther from "./lookup/othrnights.json";
 import wakeFirst from "./lookup/fstnight.json";
+import jinxes from "./lookup/jinxes.json";
 
 export interface Role {
   id: string;
@@ -53,13 +54,51 @@ export interface Script {
   minions: Role[];
   demons: Role[];
   travellers: Traveller[];
-  wakeFirst: Role[];
-  wakeOther: Role[];
+  wakeFirst: NightEntry[];
+  wakeOther: NightEntry[];
+  djinnRules: DjinnRule[];
+}
+
+export type NightEntry = Pick<Role, 'id' | 'title' | 'icon'> & {
+  type?: (Role | Traveller)['type'];
+};
+
+export interface DjinnRule {
+  roles: [Role | Traveller, Role | Traveller];
+  description: string;
+}
+
+function orderNight(entries: NightEntry[], ranks: Partial<Record<string, number>>): NightEntry[] {
+  return entries.flatMap(entry => {
+    const rank = ranks[entry.id];
+    return typeof rank === 'number' ? [{entry, rank}] : [];
+  }).sort((a, b) => a.rank - b.rank).map(({entry}) => entry);
+}
+
+function getDjinnRules(roles: Array<Role | Traveller>): DjinnRule[] {
+  const selectedRoles = new Map(roles.map(role => [role.id, role]));
+  const rules = new Map<string, DjinnRule>();
+
+  for (const [firstId, partners] of Object.entries(jinxes)) {
+    const first = selectedRoles.get(firstId);
+    if (!first) continue;
+
+    for (const [secondId, description] of Object.entries(partners)) {
+      const second = selectedRoles.get(secondId);
+      if (!second) continue;
+
+      const pair = [firstId, secondId].sort().join('/');
+      if (!rules.has(pair)) rules.set(pair, {roles: [first, second], description});
+    }
+  }
+
+  return Array.from(rules.values());
 }
 
 function ToRoles(characters: string[]): [Array<Role | Traveller>, string[]] {
   return characters.reduce((roles: [Array<Role | Traveller>, string[]], character) => {
-    const role = lookupMap[character];
+    const id = character === 'pit-hag' ? 'pithag' : character;
+    const role = lookupMap[id];
     if (role) {
       roles[0].push(role);
     } else {
@@ -79,17 +118,13 @@ export function mapToScript([meta, ...characterNames]: any[]): Script {
   const minions = roles.filter(r => r.type === 'minion') as Role[];
   const minionInfo = {
     id: 'minioninfo',
-    title: 'Minion Info',
-    wakeFirst: 15,
-    //icon: minions[0].icon,
+    title: 'Handlanger-Info',
   };
 
   const demons = roles.filter(r => r.type === 'demon') as Role[];
   const demonInfo = {
     id: 'demoninfo',
-    title: 'Monster Info',
-    wakeFirst: 19,
-    //icon: demons[0].icon,
+    title: 'Monster-Info',
   };
 
   return {
@@ -100,12 +135,9 @@ export function mapToScript([meta, ...characterNames]: any[]): Script {
     minions: minions,
     demons: demons,
     travellers: roles.filter(r => r.type === 'traveller') as Traveller[],
-    wakeFirst: [minionInfo, demonInfo, ...roles]
-      .filter(r => !isNaN(wakeFirst[r.id]))
-      .sort((a, b) => wakeFirst[a.id] - wakeFirst[b.id]) as Role[],
-    wakeOther: roles
-      .filter(r => !!wakeOther[r.id])
-      .sort((a, b) => wakeOther[a.id] - wakeOther[b.id]) as Role[],
+    wakeFirst: orderNight([minionInfo, demonInfo, ...roles], wakeFirst),
+    wakeOther: orderNight(roles, wakeOther),
+    djinnRules: getDjinnRules(roles),
   };
 }
 
@@ -119,6 +151,7 @@ export const defaultScript: Script = {
   travellers: [],
   wakeFirst: [],
   wakeOther: [],
+  djinnRules: [],
 }
 
 export const lookupMap: {

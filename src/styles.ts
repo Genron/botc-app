@@ -77,6 +77,10 @@ export const styles = StyleSheet.create({
     //justifyContent: 'center',
     margin: '10 0 7 0',
   },
+  sectionHeaderReverse: {
+    alignSelf: 'stretch',
+    flexDirection: 'row-reverse',
+  },
   sectionTitle: {
     fontFamily: FontFamily.DUMBLEDOR.family,
     color: 'gray',
@@ -105,24 +109,43 @@ export const styles = StyleSheet.create({
   roleContainer: {
     width: '48%',
     flexDirection: 'row',
-    margin: '-12 0 0 0',
+    alignItems: 'flex-start',
+    columnGap: 4,
+    marginBottom: 4,
   },
   roleIcon: {
-    width: '4rem',
-    aspectRatio: '1',
-    margin: '0 0 0 -10',
+    width: 32,
+    height: 32,
+    marginTop: 1,
+    flexShrink: 0,
   },
   roleIconSmall: {
-    width: '2rem',
-    aspectRatio: '1',
-    //margin: '0 0 0 -10',
+    width: 26,
+    height: 26,
+    flexShrink: 0,
   },
   roleTextContent: {
     fontFamily: FontFamily.SEGOE_UI.family,
     fontSize: fontSizeText,
 
-    justifyContent: 'center',
-    width: '100%', // necessary for line braks of description
+    flex: 1,
+    minWidth: 0,
+  },
+  roleHeading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    columnGap: 4,
+  },
+  djinnRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    columnGap: 5,
+    marginBottom: 6,
+  },
+  djinnText: {
+    flex: 1,
+    fontFamily: FontFamily.SEGOE_UI.family,
+    fontSize: 9,
   },
   roleTitleEvil: {
     fontFamily: FontFamily.SEGOE_UI_BOLD.family,
@@ -152,7 +175,7 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap',
     width: '100%',
     justifyContent: 'space-between',
-    padding: '0 0 10 0',
+    paddingBottom: 6,
   },
   playerCountGood: {
     color: '#0064B1',
@@ -160,7 +183,7 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap',
     width: '100%',
     justifyContent: 'space-between',
-    padding: '0 0 10 0',
+    paddingBottom: 6,
   },
   playerCountEvil: {
     color: '#940A0D',
@@ -168,13 +191,15 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap',
     width: '100%',
     justifyContent: 'space-between',
-    padding: '0 0 10 0',
+    paddingBottom: 6,
   },
   characterType: {
+    fontSize: 12,
     width: '18%',
     textAlign: 'right',
   },
   characterCount: {
+    fontSize: 12,
     width: '5%',
     textAlign: 'center',
   },
@@ -192,6 +217,7 @@ export const styles = StyleSheet.create({
   wakeRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    //justifyContent: 'space-between',
+    columnGap: 4,
+    fontSize: 12,
   },
 });

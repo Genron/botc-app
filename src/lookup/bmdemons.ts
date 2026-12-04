@@ -29,7 +29,7 @@ export const bmdemons: {
     id: 'shabaloth',
     icon: '/assets/icons/bad%20moon%20rising/Icon_shabaloth.png',
     title: 'Shabaloth',
-    description: 'Wähle jede Nacht* 2 Spieler: Sie sterben. Ein in der letzten Nacht gewählter Spieler könnte heraufgewürgt werden',
+    description: 'Wähle jede Nacht* 2 Spieler: Sie sterben. Ein toter Spieler, den du in der vorigen Nacht gewählt hast, könnte wiederbelebt werden.',
     isEvil: true,
     wakeFirst: 0,
     wakeOther: 36,

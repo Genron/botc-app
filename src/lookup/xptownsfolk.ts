@@ -6,7 +6,7 @@ export const xptownsfolk: {
   "steward": {
     id: "steward",
     "title": "Steward",
-    "description": "Du startest mit dem Wissen über 1 guten Spieler.",
+    "description": "In der 1. Nacht erfährst du, wer 1 guter Spieler ist.",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -14,7 +14,7 @@ export const xptownsfolk: {
   "knight": {
     id: "knight",
     "title": "Knight",
-    "description": "In der 1. Nacht erfährst du 2 Spieler die nicht das Monster sind",
+    "description": "In der 1. Nacht erfährst du, welche 2 Spieler nicht das Monster sind.",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -23,7 +23,7 @@ export const xptownsfolk: {
     id: 'noble',
     'icon': '/assets/icons/experimental/Icon_noble.png',
     "title": "Adliger",
-    "description": 'In der 1. Nacht erfährst du, dass 1 von 3 Spielern böse ist',
+    "description": 'In der 1. Nacht erfährst du 3 Spieler. Genau einer davon ist böse.',
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -40,7 +40,7 @@ export const xptownsfolk: {
     id: 'pixie',
     'icon': '/assets/icons/experimental/Icon_pixie.png',
     "title": "Pixie",
-    "description": 'In der 1. Nacht erfährst du von einem Dorfbewohner der im Spiel ist. Bist du "verrückt" dieser Charakter zu sein, erhälst du seine Fähigkeit, wenn er stirbt',
+    "description": 'In der 1. Nacht erfährst du 1 Dorfbewohner, der im Spiel ist. Wenn du «verrückt» darum warst, dieser Charakter zu sein, erhältst du seine Fähigkeit, sobald er stirbt.',
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -48,7 +48,7 @@ export const xptownsfolk: {
   "bountyhunter": {
     id: "bountyhunter",
     "title": "Bounty Hunter",
-    description: '',
+    description: 'In der 1. Nacht erfährst du, wer 1 böser Spieler ist. Stirbt dieser Spieler, erfährst du in derselben Nacht einen anderen bösen Spieler. [1 Dorfbewohner ist böse]',
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -56,7 +56,7 @@ export const xptownsfolk: {
   "highpriestess": {
     id: "highpriestess",
     "title": "High Priestess",
-    "description": "Jede Nacht erfährst du, mit welchem Spieler der Geschichtenerzähler glaubt, dass du am meisten sprechen solltest.",
+    "description": "Jede Nacht erfährst du, mit welchem Spieler du nach Ansicht des Geschichtenerzählers am ehesten sprechen solltest.",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -72,7 +72,7 @@ export const xptownsfolk: {
   "general": {
     id: "general",
     "title": "General",
-    "description": "Jede Nacht erfährst du, welche Seite (gut oder böse) aus Sicht des Geschichtenerzählers gewinnt",
+    "description": "Jede Nacht erfährst du, wer aus Sicht des Geschichtenerzählers gerade im Vorteil ist: Gut, Böse oder keine Seite.",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -97,7 +97,7 @@ export const xptownsfolk: {
   "king": {
     id: "king",
     "title": "King",
-    description: '',
+    description: 'Wenn mindestens so viele Spieler tot wie am Leben sind, erfährst du jede Nacht 1 Charakter, der noch lebt. Das Monster weiss, dass du der König bist.',
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -114,7 +114,7 @@ export const xptownsfolk: {
     id: "acrobat",
     'icon': '/assets/icons/experimental/Icon_acrobat.png',
     "title": "Akrobat",
-    "description": "Wähle jede Nacht* einen Spieler. Ist er in dieser Nacht betrunken oder vergiftet, stirbst du",
+    "description": "Wähle jede Nacht* 1 Spieler: Ist oder wird dieser Spieler in derselben Nacht betrunken oder vergiftet, stirbst du.",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -154,7 +154,7 @@ export const xptownsfolk: {
   "huntsman": {
     id: "huntsman",
     "title": "Huntsman",
-    "description": "Einmal pro Spiel darfst du nachts einen lebenden Spieler wählen: Die Maid wird, falls gewählt, zu einem Dorfbewohner, der nicht im Spiel ist. [+die Maid]",
+    "description": "Wähle einmal pro Spiel nachts 1 lebenden Spieler: Wählst du die Damsel, wird sie zu einem Dorfbewohner, der noch nicht im Spiel ist. [+Damsel]",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -187,7 +187,7 @@ export const xptownsfolk: {
     id: 'cannibal',
     'icon': '/assets/icons/experimental/Icon_cannibal.png',
     "title": "Kannibale",
-    "description": "Du hast die Fähigkeit des zuletzt hingerichteten Spielers. Ist er böse, bist du vergiftet bis ein guter Spieler hingerichtet wird",
+    "description": "Du hast die Fähigkeit des Spielers, der zuletzt durch eine Hinrichtung gestorben ist. War er böse, bist du vergiftet, bis ein guter Spieler durch Hinrichtung stirbt.",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -195,7 +195,7 @@ export const xptownsfolk: {
   "amnesiac": {
     id: "amnesiac",
     "title": "Amnesiac",
-    "description": "",
+    "description": "Deine Fähigkeit ist dir unbekannt. Jeden Tag darfst du unter vier Augen raten, was sie tut. Du erfährst, wie nah du damit liegst.",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -245,7 +245,7 @@ export const xptownsfolk: {
   "atheist": {
     id: "atheist",
     "title": "Atheist",
-    "description": "Du hast keine Fähigkeit.",
+    "description": "Der Geschichtenerzähler darf Spielregeln brechen. Wird er hingerichtet, gewinnt Gut, selbst wenn du tot bist. [Keine bösen Charaktere]",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"

@@ -29,7 +29,7 @@ export const svoutsiders: {
     id: 'mutant',
     icon: '/assets/icons/sects%20n%20violets/Icon_mutant.png',
     title: 'Mutant',
-    description: 'Bist du "verrückt", ein Aussenseiter zu sein, könntest du sofort hingerichtet werden',
+    description: 'Wenn du «verrückt» darum bist, ein Aussenseiter zu sein, könntest du hingerichtet werden.',
     isEvil: false,
     wakeFirst: 0,
     wakeOther: 0,

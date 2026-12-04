@@ -7,7 +7,7 @@ export const bmoutsiders: {
     id: 'goon',
     icon: '/assets/icons/bad%20moon%20rising/Icon_goon.png',
     title: 'Schläger',
-    description: 'Jede Nacht ist der 1. Spieler, der dich mit seiner Fähigkeit wählt, bis zur Dämmerung betrunken. Du wechselst auf seine Seite (gut/böse)',
+    description: 'Jede Nacht ist der erste Spieler, der dich mit seiner Fähigkeit wählt, bis zur Abenddämmerung betrunken. Du nimmst seine Gesinnung an.',
     isEvil: false,
     wakeFirst: 0,
     wakeOther: 0,

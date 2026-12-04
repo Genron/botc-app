@@ -1,20 +1,83 @@
 import React, {PropsWithChildren} from 'react';
-import {Image, Text, View} from '@react-pdf/renderer';
+import {Image, Path, Svg, Text, View} from '@react-pdf/renderer';
 import {styles} from "./styles";
-import jinxes from "./lookup/jinxes.json";
+import type {DjinnRule, NightEntry} from './lookupMap';
 
-export function Role(props: { icon?: string, title: string, description: string, isEvil?: boolean }) {
-  if (!props.icon) {
-    console.warn(`no icon for role ${props.title} present`);
-  }
+const keepWholeWord = (word: string) => [word];
+
+export function Role(props: { icon?: string, title: string, description: string, isEvil?: boolean, hasDjinnRule?: boolean }) {
   return (
-    <View style={styles.roleContainer}>
-      <Image src={props.icon} style={styles.roleIcon}/>
+    <View style={styles.roleContainer} wrap={false}>
+      {props.icon ? <Image src={props.icon} style={styles.roleIcon}/> : <View style={styles.roleIcon}/>}
       <View style={styles.roleTextContent}>
-        <Text
-          style={props.isEvil === true ? styles.roleTitleEvil : props.isEvil === false ? styles.roleTitleGood : styles.roleTitleNeutral}>{props.title}</Text>
-        <Text style={styles.roleDescription}>{props.description}</Text>
+        <View style={styles.roleHeading}>
+          <Text style={props.isEvil === true ? styles.roleTitleEvil : props.isEvil === false ? styles.roleTitleGood : styles.roleTitleNeutral}>
+            {props.title}
+          </Text>
+          {props.hasDjinnRule && <DjinnMark/>}
+        </View>
+        <Text style={styles.roleDescription} hyphenationCallback={keepWholeWord}>{props.description}</Text>
       </View>
+    </View>
+  );
+}
+
+function DjinnMark() {
+  return (
+    <Svg width={8} height={8} viewBox="0 0 12 12">
+      <Path d="M7 0 2 7h4l-1 5 5-7H6z" fill="#6B368A"/>
+    </Svg>
+  );
+}
+
+export function DjinnRules({rules}: {rules: DjinnRule[]}) {
+  if (!rules.length) return null;
+
+  return (
+    <View>
+      <SectionHeader title="Djinn-Regeln"/>
+      {rules.map(({roles: [first, second], description}) => (
+        <View key={`${first.id}/${second.id}`} style={styles.djinnRow} wrap={false}>
+          <DjinnMark/>
+          <View style={styles.djinnText}>
+            <Text style={styles.roleTitleNeutral}>{first.title} / {second.title}</Text>
+            <Text hyphenationCallback={keepWholeWord}>{description}</Text>
+          </View>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+export function NightOrder({first, other, reverseOther = false}: {
+  first: NightEntry[], other: NightEntry[], reverseOther?: boolean
+}) {
+  return (
+    <View style={styles.wakeSection}>
+      <NightColumn title="Erste Nacht" entries={first}/>
+      <NightColumn title="Weitere Nächte" entries={other} reverse={reverseOther}/>
+    </View>
+  );
+}
+
+function NightColumn({title, entries, reverse = false}: {title: string, entries: NightEntry[], reverse?: boolean}) {
+  return (
+    <View style={reverse ? styles.wakeRolesRev : styles.wakeRoles}>
+      <SectionHeader title={title} reverse={reverse}/>
+      {entries.map((entry, index) => {
+        const isMonster = entry.type === 'demon';
+        if (isMonster && entries[index + 1]?.type === 'demon') return null;
+
+        const grouped = isMonster && entries[index - 1]?.type === 'demon';
+        const icon = !grouped && entry.icon ? <Image src={entry.icon} style={styles.roleIconSmall}/> : <View style={styles.roleIconSmall}/>;
+        const name = <Text>{grouped ? 'Monster' : entry.title}</Text>;
+
+        return (
+          <View key={entry.id} style={styles.wakeRow} wrap={false}>
+            {reverse ? <>{name}{icon}</> : <>{icon}{name}</>}
+          </View>
+        );
+      })}
     </View>
   );
 }
@@ -30,9 +93,9 @@ export function Section(props: PropsWithChildren<{ title: string }>) {
   );
 }
 
-export function SectionHeader(props: { title: string }) {
+export function SectionHeader(props: { title: string, reverse?: boolean }) {
   return (
-    <View style={styles.sectionHeader}>
+    <View style={props.reverse ? [styles.sectionHeader, styles.sectionHeaderReverse] : styles.sectionHeader} minPresenceAhead={18}>
       <Text style={styles.sectionTitle}>{props.title}</Text>
       <View style={styles.sectionHeaderSeparator}/>
     </View>
