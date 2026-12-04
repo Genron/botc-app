@@ -11,6 +11,9 @@
 .eslintcache
 *.tsbuildinfo
 
+# Local PDF exports
+*.[pP][dD][fF]
+
 # Environment variables
 .env
 .env.*
