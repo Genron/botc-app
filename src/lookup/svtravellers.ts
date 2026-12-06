@@ -37,7 +37,7 @@ export const svtravellers: {
     id: 'barista',
     icon: '/assets/icons/travellers/Icon_barista.png',
     title: 'Barista',
-    description: 'Jede Nacht gilt für 1 Spieler bis zur Abenddämmerung: Entweder ist er nüchtern und gesund und erhält wahre Informationen, oder seine Fähigkeit funktioniert zweimal. Er erfährt, was zutrifft.',
+    description: 'Für 1 Spieler gilt jede Nacht bis zum Beginn der nächsten Nacht: Er ist nüchtern und gesund und erhält wahre Informationen, oder seine Fähigkeit wirkt zweimal. Er erfährt, was zutrifft.',
     wakeFirst: 0,
     wakeOther: 0,
     type: 'traveller',

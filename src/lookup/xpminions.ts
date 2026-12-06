@@ -47,7 +47,7 @@ export const xpminions: {
   "widow": {
     id: "widow",
     "title": "Witwe",
-    "description": "In deiner ersten Nacht siehst du das Grimoire und wählst einen Spieler: Er ist vergiftet. 1 guter Spieler weiß, dass eine Witwe im Spiel ist.",
+    "description": "In deiner 1. Nacht siehst du das Grimoire und wählst 1 Spieler: Er ist vergiftet, solange du diese Fähigkeit hast. 1 guter Spieler weiss, dass eine Witwe im Spiel ist.",
     "isEvil": true,
     "type": "minion",
     "originalScript": "Experimentelle"
@@ -55,7 +55,7 @@ export const xpminions: {
   "xaan": {
     id: "xaan",
     "title": "Xaan",
-    "description": "In Nacht X sind alle Dorfbewohner bis zur Abenddämmerung vergiftet. [X Aussenseiter]",
+    "description": "In Nacht X sind alle Dorfbewohner bis zum Beginn der nächsten Nacht vergiftet. [X Aussenseiter]",
     "isEvil": true,
     "type": "minion",
     "originalScript": "Experimentelle"
@@ -113,7 +113,7 @@ export const xpminions: {
   "organgrinder": {
     id: "organgrinder",
     "title": "Organ Grinder",
-    "description": "Beim Abstimmen halten alle Spieler die Augen geschlossen und die Stimmenzahl bleibt geheim. Jede Nacht entscheidest du, ob du bis zur Abenddämmerung betrunken bist.",
+    "description": "Alle stimmen mit geschlossenen Augen ab, die Stimmenzahl bleibt geheim. Jede Nacht entscheidest du, ob du bis zum Beginn der nächsten Nacht betrunken bist.",
     "isEvil": true,
     "type": "minion",
     "originalScript": "Experimentelle"

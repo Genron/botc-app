@@ -86,7 +86,7 @@ export const xpoutsiders: {
   "puzzlemaster": {
     id: "puzzlemaster",
     "title": "Puzzlemaster",
-    "description": "1 Spieler ist betrunken, selbst wenn du stirbst. Wenn du einmal errätst, wer es ist, erfährst du, wer das Monster ist, aber bei einer falschen Vermutung erhältst du falsche Informationen.",
+    "description": "1 Spieler ist das ganze Spiel über betrunken, auch wenn du stirbst. Errätst du diesen Spieler (1 Versuch), erfährst du, wer das Monster ist. Rätst du falsch, wird dir ein anderer Spieler als Monster genannt.",
     "isEvil": false,
     "type": "outsider",
     "originalScript": "Experimentelle"

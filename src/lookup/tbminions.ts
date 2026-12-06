@@ -29,7 +29,7 @@ export const tbminions: {
     id: 'poisoner',
     icon: '/assets/icons/trouble%20brewing/poisoner.png',
     title: 'Giftmischer',
-    description: 'Wähle jede Nacht 1 Spieler: Er ist heute Nacht und den morgigen Tag vergiftet',
+    description: 'Wähle jede Nacht 1 Spieler: Er ist bis zum Beginn der nächsten Nacht vergiftet.',
     isEvil: true,
     wakeFirst: 28,
     wakeOther: 10,

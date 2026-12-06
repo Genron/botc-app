@@ -40,7 +40,7 @@ export const tboutsiders: {
     id: 'drunk',
     icon: '/assets/icons/trouble%20brewing/drunk.png',
     title: 'Trunkenbold',
-    description: 'Du weisst nicht, dass du betrunken bist. Du denkst, dass du ein Dorfbewohner bist, aber das bist du nicht',
+    description: 'Du weisst nicht, dass du der Trunkenbold bist, und hältst dich für einen Dorfbewohner.',
     isEvil: false,
     wakeFirst: 0,
     wakeOther: 0,

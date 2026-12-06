@@ -89,7 +89,7 @@ export const xptownsfolk: {
     id: 'villageidiot',
     'icon': '/assets/icons/experimental/Icon_villageidiot.png',
     "title": "Dorftrottel",
-    "description": "Wähle jede Nacht 1 Spieler: Du erfährst seine Gesinnung (gut/böse). [+0 bis +2 Dorftrottel. 1 der zusätzlichen ist betrunken]",
+    "description": "Wähle jede Nacht 1 Spieler: Du erfährst seine Gesinnung. [+0 bis +2 Dorftrottel. Bei zusätzlichen Dorftrotteln ist 1 davon ab Spielbeginn betrunken.] Er bleibt es auch, wenn alle nüchternen Dorftrottel ausscheiden.",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -187,7 +187,7 @@ export const xptownsfolk: {
     id: 'cannibal',
     'icon': '/assets/icons/experimental/Icon_cannibal.png',
     "title": "Kannibale",
-    "description": "Du hast die Fähigkeit des Spielers, der zuletzt durch eine Hinrichtung gestorben ist. War er böse, bist du vergiftet, bis ein guter Spieler durch Hinrichtung stirbt.",
+    "description": "Du hast die Fähigkeit des Spielers, der zuletzt durch Hinrichtung starb. War er böse, bist du vergiftet, bis ein guter Spieler durch Hinrichtung stirbt.",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"

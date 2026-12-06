@@ -40,7 +40,7 @@ export const svoutsiders: {
     id: 'sweetheart',
     icon: '/assets/icons/sects%20n%20violets/Icon_sweetheart.png',
     title: 'Goldschatz',
-    description: 'Wenn du stirbst, ist 1 Spieler von jetzt an betrunken',
+    description: 'Wenn du stirbst, ist 1 Spieler ab sofort bis zum Spielende betrunken.',
     isEvil: false,
     wakeFirst: 0,
     wakeOther: 54,
