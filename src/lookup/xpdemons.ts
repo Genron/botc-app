@@ -55,7 +55,7 @@ export const xpdemons: {
     id: "lleech",
     icon: '/assets/icons/experimental/Icon_lleech.png',
     "title": "Lleech",
-    "description": "Wähle jede Nacht* 1 Spieler: Er stirbt. In deiner 1. Nacht wählst du einen Spieler: Er ist vergiftet. Du stirbst dann, und nur dann, wenn er tot ist",
+    "description": "Wähle jede Nacht* 1 Spieler: Er stirbt. Wähle in deiner 1. Nacht 1 Spieler als Wirt: Er ist vergiftet. Du stirbst genau dann, wenn dein Wirt tot ist.",
     "isEvil": true,
     "type": "demon",
     "originalScript": "Experimentelle"
