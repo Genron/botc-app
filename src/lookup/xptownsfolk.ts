@@ -89,7 +89,7 @@ export const xptownsfolk: {
     id: 'villageidiot',
     'icon': '/assets/icons/experimental/Icon_villageidiot.png',
     "title": "Dorftrottel",
-    "description": "Wähle jede Nacht 1 Spieler: Du erfährst seine Gesinnung. [+0 bis +2 Dorftrottel. Bei zusätzlichen Dorftrotteln ist 1 davon ab Spielbeginn betrunken.] Er bleibt es auch, wenn alle nüchternen Dorftrottel ausscheiden.",
+    "description": "Wähle jede Nacht 1 Spieler: Du erfährst seine Gesinnung. [+0 bis +2 Dorftrottel. 1 der Zusätzlichen ist betrunken]",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"

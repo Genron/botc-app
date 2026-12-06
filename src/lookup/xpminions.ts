@@ -47,7 +47,7 @@ export const xpminions: {
   "widow": {
     id: "widow",
     "title": "Witwe",
-    "description": "In deiner 1. Nacht siehst du das Grimoire und wählst 1 Spieler: Er ist vergiftet, solange du diese Fähigkeit hast. 1 guter Spieler weiss, dass eine Witwe im Spiel ist.",
+    "description": "In deiner 1. Nacht siehst du das Grimoire und wählst 1 Spieler: Er ist vergiftet. 1 guter Spieler weiss, dass eine Witwe im Spiel ist.",
     "isEvil": true,
     "type": "minion",
     "originalScript": "Experimentelle"
