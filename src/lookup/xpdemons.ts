@@ -45,7 +45,7 @@ export const xpdemons: {
   },
   "lordoftyphon": {
     id: "lordoftyphon",
-    "title": "Fürst von Typhon",
+    "title": "Lord of Typhon",
     "description": "Jede Nacht* wählst du einen Spieler: Er stirbt. [Böse Charaktere stehen in einer Reihe. Du bist in der Mitte. +1 Handlanger. -? bis +? Außenseiter]",
     "isEvil": true,
     "type": "demon",
@@ -70,8 +70,8 @@ export const xpdemons: {
   },
   "riot": {
     id: "riot",
-    "title": "Aufruhr",
-    "description": "Am dritten Tag nehmen die Handlanger die Rolle Aufruhr an. Nominierte Spieler sterben, nominieren aber sofort einen lebenden Spieler. Dies muss geschehen.",
+    "title": "Riot",
+    "description": "Am dritten Tag werden die Handlanger zu Riot und nominierte Spieler sterben, nominieren aber sofort einen lebenden Spieler. Dies muss geschehen.",
     "isEvil": true,
     "type": "demon",
     "originalScript": "Experimentelle"

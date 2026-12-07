@@ -61,7 +61,7 @@ export const bmtownsfolk: {
   gossip: {
     id: 'gossip',
     icon: '/assets/icons/bad%20moon%20rising/Icon_gossip.png',
-    title: 'Schwätzer',
+    title: 'Tratschtante',
     description: 'Jeden Tag kannst du eine öffentliche Erklärung abgeben: Stimmt deine Aussage, stirbt heute Nacht ein Spieler',
     isEvil: false,
     wakeFirst: 0,
@@ -94,7 +94,7 @@ export const bmtownsfolk: {
   minstrel: {
     id: 'minstrel',
     icon: '/assets/icons/bad%20moon%20rising/Icon_minstrel.png',
-    title: 'Minnesänger',
+    title: 'Barde',
     description: 'Stirbt ein Handlanger durch Hinrichtung, sind alle anderen Spieler (ausser Reisende) sofort bis zum Ende des nächsten Tags betrunken.',
     isEvil: false,
     wakeFirst: 0,

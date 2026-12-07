@@ -5,7 +5,7 @@ export const xptownsfolk: {
 } = {
   "steward": {
     id: "steward",
-    "title": "Gutsverwalter",
+    "title": "Verwalter",
     "description": "In der 1. Nacht erfährst du, wer 1 guter Spieler ist.",
     "isEvil": false,
     "type": "townsfolk",
@@ -113,7 +113,7 @@ export const xptownsfolk: {
   "acrobat": {
     id: "acrobat",
     'icon': '/assets/icons/experimental/Icon_acrobat.png',
-    "title": "Akrobatin",
+    "title": "Akrobat",
     "description": "Wähle jede Nacht* 1 Spieler: Ist oder wird dieser Spieler in derselben Nacht betrunken oder vergiftet, stirbst du.",
     "isEvil": false,
     "type": "townsfolk",
@@ -154,7 +154,7 @@ export const xptownsfolk: {
   "huntsman": {
     id: "huntsman",
     "title": "Jäger",
-    "description": "Wähle einmal pro Spiel nachts 1 lebenden Spieler: Wählst du die Unschuld, wird sie zu einem Dorfbewohner, der noch nicht im Spiel ist. [+Unschuld]",
+    "description": "Wähle einmal pro Spiel nachts 1 lebenden Spieler: Wählst du die Maid, wird sie zu einem Dorfbewohner, der noch nicht im Spiel ist. [+Maid]",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -194,7 +194,7 @@ export const xptownsfolk: {
   },
   "amnesiac": {
     id: "amnesiac",
-    "title": "Vergessliche",
+    "title": "Erinnerungsloser",
     "description": "Deine Fähigkeit ist dir unbekannt. Jeden Tag darfst du unter vier Augen raten, was sie tut. Du erfährst, wie nah du damit liegst.",
     "isEvil": false,
     "type": "townsfolk",
@@ -226,7 +226,7 @@ export const xptownsfolk: {
   },
   "magician": {
     id: "magician",
-    "title": "Magierin",
+    "title": "Magier",
     "description": "Das Monster glaubt, dass du ein Handlanger bist. Die Handlanger glauben, dass du ein Monster bist.",
     "isEvil": false,
     "type": "townsfolk",

@@ -28,7 +28,7 @@ export const tboutsiders: {
   saint: {
     id: 'saint',
     icon: '/assets/icons/trouble%20brewing/saint.png',
-    title: 'Heilige',
+    title: 'Heiliger',
     description: 'Wenn du durch eine Hinrichtung stirbst, verliert dein Team',
     isEvil: false,
     wakeFirst: 0,

@@ -53,7 +53,7 @@ export const xpoutsiders: {
   },
   "zealot": {
     id: "zealot",
-    "title": "Eiferer",
+    "title": "Fanatiker",
     "description": "Wenn 5 oder mehr Spieler leben, musst du bei jeder Nominierung abstimmen.",
     "isEvil": false,
     "type": "outsider",
@@ -61,15 +61,15 @@ export const xpoutsiders: {
   },
   "damsel": {
     id: "damsel",
-    "title": "Unschuld",
-    "description": "Alle Handlanger wissen, dass die Unschuld im Spiel ist. Sie haben zusammen einen öffentlichen Tipp. Erraten sie dich, verliert dein Team.",
+    "title": "Maid",
+    "description": "Alle Handlanger wissen, dass die Maid im Spiel ist. Sie haben zusammen einen öffentlichen Tipp. Erraten sie dich, verliert dein Team.",
     "isEvil": false,
     "type": "outsider",
     "originalScript": "Experimentelle"
   },
   "snitch": {
     id: "snitch",
-    "title": "Petze",
+    "title": "Informant",
     "description": "Jeder Handlanger erhält 3 Bluffs.",
     "isEvil": false,
     "type": "outsider",
@@ -85,7 +85,7 @@ export const xpoutsiders: {
   },
   "puzzlemaster": {
     id: "puzzlemaster",
-    "title": "Puzzlemeister",
+    "title": "Rätselmeister",
     "description": "1 Spieler ist betrunken, auch wenn du stirbst. Errätst du diesen Spieler (1 Versuch), erfährst du, wer das Monster ist. Rätst du falsch, wird dir ein anderer Spieler als Monster genannt.",
     "isEvil": false,
     "type": "outsider",

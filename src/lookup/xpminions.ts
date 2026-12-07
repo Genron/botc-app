@@ -88,8 +88,8 @@ export const xpminions: {
   },
   "goblin": {
     id: "goblin",
-    "title": "Goblin",
-    "description": "Wenn du öffentlich behauptest, der Goblin zu sein, wenn du nominiert wirst, und an diesem Tag hingerichtet wirst, gewinnt dein Team.",
+    "title": "Kobold",
+    "description": "Wenn du öffentlich behauptest, der Kobold zu sein, wenn du nominiert wirst, und an diesem Tag hingerichtet wirst, gewinnt dein Team.",
     "isEvil": true,
     "type": "minion",
     "originalScript": "Experimentelle"

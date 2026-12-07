@@ -28,7 +28,7 @@ export const svminions: {
   pithag: {
     id: 'pithag',
     icon: '/assets/icons/sects%20n%20violets/Icon_pithag.png',
-    title: 'Grubenweib',
+    title: 'Pit Hag',
     description: 'Wähle jede Nacht* 1 Spieler und 1 Charakter: Ist der Charakter nicht im Spiel, wird der Spieler zu ihm. Wenn ein Monster erschaffen wird, sind die Todesfälle in dieser Nacht beliebig.',
     isEvil: true,
     wakeFirst: 0,

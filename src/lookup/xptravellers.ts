@@ -6,7 +6,7 @@ export const xptravellers: {
   cacklejack: {
     id: 'cacklejack',
     icon: '/assets/icons/travellers/Icon_cacklejack.png',
-    title: 'Kicherjeck',
+    title: 'Cacklejack',
     description: 'Wähle jeden Tag 1 Spieler: ein anderer Spieler wechselt heute Nacht den Charakter',
     wakeFirst: 0,
     wakeOther: 0,
