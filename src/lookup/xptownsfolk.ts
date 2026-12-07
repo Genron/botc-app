@@ -7,7 +7,7 @@ export const xptownsfolk: {
     id: "steward",
     icon: '/assets/icons/experimental/Icon_steward.png',
     "title": "Verwalter",
-    "description": "In der 1. Nacht erfährst du, wer 1 guter Spieler ist.",
+    "description": "Zu Beginn erfährst du, wer 1 guter Spieler ist.",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -16,7 +16,7 @@ export const xptownsfolk: {
     id: "knight",
     icon: '/assets/icons/experimental/Icon_knight.png',
     "title": "Ritter",
-    "description": "In der 1. Nacht erfährst du, welche 2 Spieler nicht das Monster sind.",
+    "description": "Zu Beginn erfährst du, welche 2 Spieler nicht das Monster sind.",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -25,7 +25,7 @@ export const xptownsfolk: {
     id: 'noble',
     'icon': '/assets/icons/experimental/Icon_noble.png',
     "title": "Adliger",
-    "description": 'In der 1. Nacht erfährst du 3 Spieler. Genau einer davon ist böse.',
+    "description": 'Zu Beginn erfährst du 3 Spieler. Genau einer davon ist böse.',
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -34,7 +34,7 @@ export const xptownsfolk: {
     id: "shugenja",
     icon: '/assets/icons/experimental/Icon_shugenja.png',
     "title": "Shugenja",
-    "description": "In der 1. Nacht erfährst du, ob dein nächster böser Spieler im Uhrzeigersinn oder gegen den Uhrzeigersinn sitzt. Bei gleicher Entfernung ist diese Information beliebig",
+    "description": "Zu Beginn erfährst du, ob dein nächster böser Spieler im Uhrzeigersinn oder gegen den Uhrzeigersinn sitzt. Bei gleicher Entfernung ist diese Information beliebig",
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -43,7 +43,7 @@ export const xptownsfolk: {
     id: 'pixie',
     'icon': '/assets/icons/experimental/Icon_pixie.png',
     "title": "Feenkind",
-    "description": 'In der 1. Nacht erfährst du 1 Dorfbewohner, der im Spiel ist. Wenn du «verrückt» darum warst, dieser Charakter zu sein, erhältst du seine Fähigkeit, sobald er stirbt.',
+    "description": 'Zu Beginn erfährst du 1 Dorfbewohner, der im Spiel ist. Wenn du «verrückt» darum warst, dieser Charakter zu sein, erhältst du seine Fähigkeit, sobald er stirbt.',
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"
@@ -52,7 +52,7 @@ export const xptownsfolk: {
     id: "bountyhunter",
     icon: '/assets/icons/experimental/Icon_bountyhunter.png',
     "title": "Kopfgeldjäger",
-    description: 'In der 1. Nacht erfährst du, wer 1 böser Spieler ist. Stirbt dieser Spieler, erfährst du in derselben Nacht einen anderen bösen Spieler. [1 Dorfbewohner ist böse]',
+    description: 'Zu Beginn erfährst du, wer 1 böser Spieler ist. Stirbt dieser Spieler, erfährst du in derselben Nacht einen anderen bösen Spieler. [1 Dorfbewohner ist böse]',
     "isEvil": false,
     "type": "townsfolk",
     "originalScript": "Experimentelle"

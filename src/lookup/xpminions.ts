@@ -7,7 +7,7 @@ export const xpminions: {
     id: 'mezepheles',
     'icon': '/assets/icons/experimental/Icon_mezepheles.png',
     "title": "Mezepheles",
-    "description": "In der 1. Nacht erfährst du ein geheimes Wort. Der erste gute Spieler, der dieses Wort sagt, wird heute Nacht böse.",
+    "description": "Zu Beginn erfährst du ein geheimes Wort. Der erste gute Spieler, der dieses Wort sagt, wird heute Nacht böse.",
     "isEvil": true,
     "type": "minion",
     "originalScript": "Experimentelle"
@@ -115,7 +115,7 @@ export const xpminions: {
     id: "vizier",
     icon: '/assets/icons/experimental/Icon_vizier.png',
     "title": "Wesir",
-    "description": "Alle Spieler wissen, dass du der Wesir bist. Du kannst tagsüber nicht sterben. Wenn die Guten abgestimmt haben, darfst du entscheiden, sofort jemanden hinzurichten.",
+    "description": "Alle Spieler wissen, dass du der Wesir bist. Du kannst tagsüber nicht sterben. Nach der Auszählung darfst du den Nominierten sofort hinrichten lassen, wenn mindestens 1 guter Spieler für ihn gestimmt hat.",
     "isEvil": true,
     "type": "minion",
     "originalScript": "Experimentelle"

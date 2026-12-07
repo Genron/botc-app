@@ -73,7 +73,7 @@ export const bmtownsfolk: {
     id: 'grandmother',
     icon: '/assets/icons/bad%20moon%20rising/Icon_grandmother.png',
     title: 'Grossmutter',
-    description: 'In der 1. Nacht erfährst du 1 guten Spieler und seine Rolle. Wenn das Monster ihn tötet, stirbst auch du',
+    description: 'Zu Beginn erfährst du 1 guten Spieler und seine Rolle. Wenn das Monster ihn tötet, stirbst auch du',
     isEvil: false,
     wakeFirst: 54,
     wakeOther: 66,

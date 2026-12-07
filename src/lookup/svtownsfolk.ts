@@ -18,7 +18,7 @@ export const svtownsfolk: {
     id: 'clockmaker',
     icon: '/assets/icons/sects%20n%20violets/Icon_clockmaker.png',
     title: 'Uhrmacher',
-    description: 'In der 1. Nacht erfährst du, wie viele Sitze das Monster von seinem nächsten Handlanger entfernt ist',
+    description: 'Zu Beginn erfährst du, wie viele Sitze das Monster von seinem nächsten Handlanger entfernt ist',
     isEvil: false,
     wakeFirst: 55,
     wakeOther: 0,

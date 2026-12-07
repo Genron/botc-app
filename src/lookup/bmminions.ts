@@ -29,7 +29,7 @@ export const bmminions: {
     id: 'godfather',
     icon: '/assets/icons/bad%20moon%20rising/Icon_godfather.png',
     title: 'Pate',
-    description: 'In der 1. Nacht erfährst du, welche Aussenseiter im Spiel sind. Wenn am Tag einer von ihnen gestorben ist, wähle heute Nacht 1 Spieler: Er stirbt. [-1 oder +1 Aussenseiter]',
+    description: 'Zu Beginn erfährst du, welche Aussenseiter im Spiel sind. Wenn am Tag einer von ihnen gestorben ist, wähle heute Nacht 1 Spieler: Er stirbt. [-1 oder +1 Aussenseiter]',
     isEvil: true,
     wakeFirst: 33,
     wakeOther: 50,

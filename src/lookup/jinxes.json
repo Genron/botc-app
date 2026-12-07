@@ -12,7 +12,7 @@
     "lunatic": "Der Mathematiker erfährt, ob der Wahnsinnige einen anderen Spieler angreift als das echte Monster."
   },
   "drunk": {
-    "mathematician": "Der Mathematiker erfährt, ob die Fähigkeit des Betrunkenen falsche Informationen geliefert hat oder nicht richtig funktioniert hat."
+    "mathematician": "Der Mathematiker erfährt, ob die Fähigkeit des Trunkenbolds falsche Informationen geliefert hat oder nicht richtig funktioniert hat."
   },
   "alchemist": {
     "spy": "Ein Alchemist-Spion hat keine Spion-Fähigkeit und ein Spion ist im Spiel. Nach jeder Hinrichtung darf ein lebender Alchemist-Spion öffentlich einen lebenden Spieler als Spion erraten. Wenn er richtig liegt, muss das Monster den Spion in dieser Nacht wählen.",
@@ -46,7 +46,7 @@
   },
   "recluse": {
     "sage": "Der Einsiedler könnte sich für den Weisen als Monster registrieren.",
-    "ogre": "Wenn sich der Einsiedler für den Oger als böse registriert, erfährt der Oger, dass er böse ist."
+    "ogre": "Wenn sich der Einsiedler für den Oger als böse registriert, erfährt der Oger, dass er selbst böse ist."
   },
   "plaguedoctor": {
     "spy": "Wenn der Geschichtenerzähler die Fähigkeit des Spions erhalten würde, erhält ein Handlanger sie stattdessen und erfährt dies.",
@@ -60,12 +60,12 @@
     "baron": "Wenn der Geschichtenerzähler die Fähigkeit des Barons erhalten würde, werden bis zu zwei Spieler zu Außenseitern."
   },
   "heretic": {
-    "godfather": "Es kann nur 1 verfluchter Charakter im Spiel sein.",
-    "spy": "Es kann nur 1 verfluchter Charakter im Spiel sein.",
-    "pithag": "Es kann nur 1 verfluchter Charakter im Spiel sein.",
-    "widow": "Es kann nur 1 verfluchter Charakter im Spiel sein.",
-    "baron": "Es kann nur 1 verfluchter Charakter im Spiel sein.",
-    "lleech": "Es kann nur 1 verfluchter Charakter im Spiel sein."
+    "godfather": "Von diesen beiden Rollen kann nur eine gleichzeitig im Spiel sein.",
+    "spy": "Von diesen beiden Rollen kann nur eine gleichzeitig im Spiel sein.",
+    "pithag": "Von diesen beiden Rollen kann nur eine gleichzeitig im Spiel sein.",
+    "widow": "Von diesen beiden Rollen kann nur eine gleichzeitig im Spiel sein.",
+    "baron": "Von diesen beiden Rollen kann nur eine gleichzeitig im Spiel sein.",
+    "lleech": "Von diesen beiden Rollen kann nur eine gleichzeitig im Spiel sein."
   },
   "poppygrower": {
     "spy": "Wenn der Mohnzüchter seine Fähigkeit hat, sieht der Spion das Grimoire nicht.",
@@ -83,7 +83,7 @@
     "goblin": "Der Cerenovus darf einen Spieler dazu bringen, «verrückt» darum zu sein, der Kobold zu sein."
   },
   "pithag": {
-    "villageidiot": "Wenn ein Ersatzplättchen vorhanden ist, kann der Pit Hag einen zusätzlichen Dorftrottel erschaffen. Danach könnte ein anderer Dorftrottel betrunken sein.",
+    "villageidiot": "Wenn ein Ersatzplättchen vorhanden ist, kann der Pit Hag einen zusätzlichen Dorftrottel erschaffen. Danach kann sich ändern, welcher Dorftrottel betrunken ist.",
     "cultleader": "Wenn der Pit Hag einen bösen Spieler in den Kultführer verwandelt, kann dieser durch seine eigene Fähigkeit nicht gut werden.",
     "goon": "Wenn der Pit Hag einen bösen Spieler in den Schläger verwandelt, kann dieser durch seine eigene Fähigkeit nicht gut werden.",
     "ogre": "Wenn der Pit Hag einen bösen Spieler in den Oger verwandelt, kann dieser durch seine eigene Fähigkeit nicht gut werden.",
@@ -142,12 +142,12 @@
     "cultleader": "Wenn das Monster die Fähigkeit des Kultführers hat, kann es aufgrund dieser Fähigkeit nicht gut werden.",
     "goon": "Wenn das Monster die Fähigkeit des Schlägers hat, kann es aufgrund dieser Fähigkeit nicht gut werden.",
     "ogre": "Das Monster kann nicht die Fähigkeit des Ogers haben.",
-    "drunk": "Das Monster kann nicht die Fähigkeit des Betrunkenen haben.",
+    "drunk": "Das Monster kann nicht die Fähigkeit des Trunkenbolds haben.",
     "politician": "Das Monster kann nicht die Fähigkeit des Politikers haben.",
     "heretic": "Das Monster kann nicht die Fähigkeit des Ketzers haben."
   },
   "exorcist": {
-    "yaggababble": "Wenn der Exorzist den Yaggababbel auswählt, tötet der Yaggababbel heute Nacht nicht."
+    "yaggababble": "Wenn der Exorzist den Yaggababble auswählt, tötet der Yaggababble heute Nacht nicht."
   },
   "lilmonsta": {
     "magician": "Wenn der Magier lebt, bestimmt der Geschichtenerzähler, welcher Handlanger Lil' Monsta betreut.",
@@ -158,7 +158,7 @@
     "vizier": "Wenn der Wesir Lil' Monsta betreut, stirbt er bei seiner Hinrichtung."
   },
   "vortox": {
-    "banshee": "Wenn der Vortox die Todesfee tötet, erfahren alle Spieler, dass die Todesfee gestorben ist."
+    "banshee": "Wenn der Vortox die Banshee tötet, erfahren alle Spieler, dass die Banshee gestorben ist."
   },
   "preacher": {
     "legion": "Wenn der Prediger die Legion auswählt, behält die Legion ihre Fähigkeit, aber der Prediger könnte erfahren, dass sie die Legion ist."
@@ -189,7 +189,7 @@
     "farmer": "In jeder Nacht* wählt Riot einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Ein ausgewählter Bauer verwendet seine Fähigkeit, stirbt aber nicht.",
     "ravenkeeper": "In jeder Nacht* wählt Riot einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Ein ausgewählter Rabenhüter verwendet seine Fähigkeit, stirbt aber nicht.",
     "sage": "In jeder Nacht* wählt Riot einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Ein ausgewählter Weiser verwendet seine Fähigkeit, stirbt aber nicht.",
-    "banshee": "In jeder Nacht* wählt Riot einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Eine ausgewählte Todesfee stirbt und erhält ihre Fähigkeit.",
+    "banshee": "In jeder Nacht* wählt Riot einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Eine ausgewählte Banshee stirbt und erhält ihre Fähigkeit.",
     "mayor": "Der Bürgermeister darf entscheiden, den Aufstand zu stoppen. Wenn er dies tut, während nur noch 1 Riot lebt, gewinnt das Gute. Andernfalls gewinnt das Böse.",
     "atheist": "Während eines Aufstands stimmen die Spieler ab, wenn der Geschichtenerzähler nominiert wird. Wenn er „kurz davor ist zu sterben“, endet das Spiel. Andernfalls nominieren sie erneut."
   },
@@ -203,7 +203,7 @@
     "farmer": "In jeder Nacht* wählt der Leviathan einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Ein ausgewählter Bauer verwendet seine Fähigkeit, stirbt aber nicht.",
     "ravenkeeper": "In jeder Nacht* wählt der Leviathan einen lebenden Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Ein ausgewählter Rabenhüter verwendet seine Fähigkeit, stirbt aber nicht.",
     "sage": "In jeder Nacht* wählt der Leviathan einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Ein ausgewählter Weiser verwendet seine Fähigkeit, stirbt aber nicht.",
-    "banshee": "In jeder Nacht* wählt der Leviathan einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Eine ausgewählte Todesfee stirbt und erhält ihre Fähigkeit.",
+    "banshee": "In jeder Nacht* wählt der Leviathan einen lebenden guten Spieler, der in den vorherigen Nächten noch nicht gewählt wurde: Eine ausgewählte Banshee stirbt und erhält ihre Fähigkeit.",
     "mayor": "Wenn der Leviathan und der Bürgermeister am fünften Tag leben und keine Hinrichtung stattfindet, gewinnt das Gute.",
     "hatter": "Der Leviathan kann nach dem fünften Tag nicht mehr ins Spiel kommen.",
     "pithag": "Der Leviathan kann nach dem fünften Tag nicht mehr ins Spiel kommen."

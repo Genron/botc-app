@@ -7,7 +7,7 @@ export const bmdemons: {
     id: 'po',
     icon: '/assets/icons/bad%20moon%20rising/Icon_po.png',
     title: 'Po',
-    description: 'Du kannst jede Nacht* 1 Spieler wählen: Er stirbt. Wählst du niemanden, wähle in der nächsten Nacht 3 Spieler',
+    description: 'Du kannst jede Nacht* 1 Spieler wählen: Er stirbt. Wenn du bei deiner letzten Wahl niemanden gewählt hast, wähle stattdessen 3 Spieler: Sie sterben.',
     isEvil: true,
     wakeFirst: 0,
     wakeOther: 37,
