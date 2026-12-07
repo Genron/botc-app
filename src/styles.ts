@@ -53,6 +53,9 @@ export const styles = StyleSheet.create({
     padding: '20 27 10 27',
     justifyContent: 'flex-start',
   },
+  roleGridPage: {
+    paddingBottom: 24,
+  },
   header: {
     flexDirection: 'row',
     alignItems: 'flex-end',
@@ -66,10 +69,11 @@ export const styles = StyleSheet.create({
     fontSize: fontSizeSubTitle,
     margin: '0 0 1 10',
   },
-  section: {
+  roleGridRow: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     justifyContent: 'space-between',
+    alignItems: 'stretch',
+    marginBottom: 4,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -80,6 +84,9 @@ export const styles = StyleSheet.create({
   sectionHeaderReverse: {
     alignSelf: 'stretch',
     flexDirection: 'row-reverse',
+  },
+  roleGridSectionHeader: {
+    margin: '8 0 5 0',
   },
   sectionTitle: {
     fontFamily: FontFamily.DUMBLEDOR.family,
@@ -109,14 +116,12 @@ export const styles = StyleSheet.create({
   roleContainer: {
     width: '48%',
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     columnGap: 4,
-    marginBottom: 4,
   },
   roleIcon: {
     width: 32,
     height: 32,
-    marginTop: 1,
     flexShrink: 0,
   },
   roleIconSmall: {
@@ -128,6 +133,8 @@ export const styles = StyleSheet.create({
     fontFamily: FontFamily.SEGOE_UI.family,
     fontSize: fontSizeText,
 
+    alignSelf: 'flex-start',
+    paddingTop: 2,
     flex: 1,
     minWidth: 0,
   },
@@ -169,6 +176,12 @@ export const styles = StyleSheet.create({
     color: 'gray',
     fontSize: fontSizeText,
     height: 'auto',
+  },
+  roleGridFootnote: {
+    position: 'absolute',
+    bottom: 10,
+    left: 27,
+    right: 27,
   },
   playerCount: {
     flexDirection: 'row',

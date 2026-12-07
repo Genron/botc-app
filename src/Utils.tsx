@@ -7,7 +7,7 @@ const keepWholeWord = (word: string) => [word];
 
 export function Role(props: { icon?: string, title: string, description: string, isEvil?: boolean, hasDjinnRule?: boolean }) {
   return (
-    <View style={styles.roleContainer} wrap={false}>
+    <View style={styles.roleContainer}>
       {props.icon ? <Image src={props.icon} style={styles.roleIcon}/> : <View style={styles.roleIcon}/>}
       <View style={styles.roleTextContent}>
         <View style={styles.roleHeading}>
@@ -83,21 +83,45 @@ function NightColumn({title, entries, reverse = false}: {title: string, entries:
 }
 
 export function Section(props: PropsWithChildren<{ title: string }>) {
+  const cells = React.Children.toArray(props.children);
+  const rows = Array.from({length: Math.ceil(cells.length / 2)}, (_, row) => cells.slice(row * 2, row * 2 + 2));
+  const [firstRow, ...remainingRows] = rows.map((rowCells, row) => (
+    <View key={row} style={styles.roleGridRow} wrap={false}>
+      {rowCells}
+    </View>
+  ));
+
   return (
     <>
-      <SectionHeader title={props.title}/>
-      <View style={styles.section}>
-        {props.children}
+      <View wrap={false}>
+        <SectionHeader title={props.title} roleGrid/>
+        {firstRow}
       </View>
+      {remainingRows}
     </>
   );
 }
 
-export function SectionHeader(props: { title: string, reverse?: boolean }) {
+export function SectionHeader(props: { title: string, reverse?: boolean, roleGrid?: boolean }) {
+  const headerStyles = [
+    styles.sectionHeader,
+    ...(props.reverse ? [styles.sectionHeaderReverse] : []),
+    ...(props.roleGrid ? [styles.roleGridSectionHeader] : []),
+  ];
+
   return (
-    <View style={props.reverse ? [styles.sectionHeader, styles.sectionHeaderReverse] : styles.sectionHeader} minPresenceAhead={18}>
+    <View style={headerStyles} minPresenceAhead={18}>
       <Text style={styles.sectionTitle}>{props.title}</Text>
       <View style={styles.sectionHeaderSeparator}/>
+    </View>
+  );
+}
+
+export function RoleGridFootnote({children}: PropsWithChildren) {
+  return (
+    <View style={[styles.footNote, styles.roleGridFootnote]} fixed>
+      <Text>© Steven Medway, bloodontheclocktower.com</Text>
+      {children}
     </View>
   );
 }
