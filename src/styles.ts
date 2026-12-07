@@ -72,7 +72,8 @@ export const styles = StyleSheet.create({
   roleGridRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    minHeight: 56,
+    alignItems: 'stretch',
+    marginBottom: 4,
   },
   sectionHeader: {
     flexDirection: 'row',

@@ -91,15 +91,19 @@ function NightColumn({title, entries, reverse = false}: {title: string, entries:
 export function Section(props: PropsWithChildren<{ title: string }>) {
   const cells = React.Children.toArray(props.children);
   const rows = Array.from({length: Math.ceil(cells.length / 2)}, (_, row) => cells.slice(row * 2, row * 2 + 2));
+  const [firstRow, ...remainingRows] = rows.map((rowCells, row) => (
+    <View key={row} style={styles.roleGridRow} wrap={false}>
+      {rowCells}
+    </View>
+  ));
 
   return (
     <>
-      <SectionHeader title={props.title} roleGrid/>
-      {rows.map((cells, row) => (
-        <View key={row} style={styles.roleGridRow} wrap={false}>
-          {cells}
-        </View>
-      ))}
+      <View wrap={false}>
+        <SectionHeader title={props.title} roleGrid/>
+        {firstRow}
+      </View>
+      {remainingRows}
     </>
   );
 }
@@ -112,7 +116,7 @@ export function SectionHeader(props: { title: string, reverse?: boolean, roleGri
   ];
 
   return (
-    <View style={headerStyles} minPresenceAhead={props.roleGrid ? styles.roleGridRow.minHeight : 18}>
+    <View style={headerStyles} minPresenceAhead={18}>
       <Text style={styles.sectionTitle}>{props.title}</Text>
       <View style={styles.sectionHeaderSeparator}/>
     </View>
