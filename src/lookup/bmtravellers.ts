@@ -16,7 +16,7 @@ export const bmtravellers: {
   matron: {
     id: 'matron',
     icon: '/assets/icons/travellers/Icon_matron.png',
-    title: 'Matrone',
+    title: 'Oberin',
     description: 'Jeden Tag darfst du bei bis zu 3 Spielerpaaren die Sitzplätze tauschen. Spieler dürfen ihren Platz nicht verlassen, um sich unter vier Augen zu unterhalten.',
     wakeFirst: 0,
     wakeOther: 0,

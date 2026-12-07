@@ -26,7 +26,7 @@ export const svtravellers: {
   harlot: {
     id: 'harlot',
     icon: '/assets/icons/travellers/Icon_harlot.png',
-    title: 'Flittchen',
+    title: 'Dirne',
     description: 'Wähle jede Nacht* 1 lebenden Spieler: Stimmt er zu, erfährst du seinen Charakter, aber ihr könntet beide sterben.',
     wakeFirst: 0,
     wakeOther: 0,
@@ -46,7 +46,7 @@ export const svtravellers: {
   deviant: {
     id: 'deviant',
     icon: '/assets/icons/travellers/Icon_deviant.png',
-    title: 'Sonderling',
+    title: 'Querulant',
     description: 'Wenn du heute lustig warst, kannst du durch ein Exil nicht sterben.',
     wakeFirst: 0,
     wakeOther: 0,

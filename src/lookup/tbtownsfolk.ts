@@ -17,7 +17,7 @@ export const tbtownsfolk: {
   slayer: {
     id: 'slayer',
     icon: '/assets/icons/trouble%20brewing/slayer.png',
-    title: 'Monsterjäger',
+    title: 'Dämonenjäger',
     description: 'Wähle einmal pro Spiel, tagsüber, öffentlich 1 Spieler: Wenn er das Monster ist, stirbt er',
     isEvil: false,
     wakeFirst: 0,
@@ -39,7 +39,7 @@ export const tbtownsfolk: {
   ravenkeeper: {
     id: 'ravenkeeper',
     icon: '/assets/icons/trouble%20brewing/ravenkeeper.png',
-    title: 'Rabenkundiger',
+    title: 'Rabenhüter',
     description: 'Wenn du nachts stirbst, wirst du geweckt, um 1 Spieler auszuwählen: Du erfährst seine Rolle',
     isEvil: false,
     wakeFirst: 0,
@@ -83,7 +83,7 @@ export const tbtownsfolk: {
   investigator: {
     id: 'investigator',
     icon: '/assets/icons/trouble%20brewing/investigator.png',
-    title: 'Ermittler',
+    title: 'Detektiv',
     description: 'In der 1. Nacht erfährst du, dass 1 von 2 Spielern ein bestimmter Handlanger ist',
     isEvil: false,
     wakeFirst: 49,
@@ -127,7 +127,7 @@ export const tbtownsfolk: {
   fortuneteller: {
     id: 'fortuneteller',
     icon: '/assets/icons/trouble%20brewing/fortuneteller.png',
-    title: 'Wahrsager',
+    title: 'Wahrsagerin',
     description: 'Wähle jede Nacht 2 Spieler: Du erfährst, ob einer der beiden das Monster ist. Es gibt jedoch 1 guten Spieler, der für dich als Monster registriert',
     isEvil: false,
     wakeFirst: 52,

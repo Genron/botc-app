@@ -6,7 +6,7 @@ export const bmminions: {
   assassin: {
     id: 'assassin',
     icon: '/assets/icons/bad%20moon%20rising/Icon_assassin.png',
-    title: 'Assassine',
+    title: 'Meuchelmörder',
     description: 'Wähle einmal pro Spiel, nachts*, 1 Spieler: Er stirbt, auch wenn er aus irgendeinem Grund nicht könnte',
     isEvil: true,
     wakeFirst: 0,
@@ -17,7 +17,7 @@ export const bmminions: {
   devilsadvocate: {
     id: 'devilsadvocate',
     icon: '/assets/icons/bad%20moon%20rising/Icon_devilsadvocate.png',
-    title: 'Advocatus Diaboli',
+    title: 'Teufelsadvokat',
     description: 'Wähle jede Nacht 1 lebenden Spieler (einen anderen als in der vorigen Nacht): Falls er morgen hingerichtet wird, stirbt er dabei nicht.',
     isEvil: true,
     wakeFirst: 35,

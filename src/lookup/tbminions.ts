@@ -6,7 +6,7 @@ export const tbminions: {
   scarletwoman: {
     id: 'scarletwoman',
     icon: '/assets/icons/trouble%20brewing/scarletwoman.png',
-    title: 'Verführerin',
+    title: 'Scharlachrote Frau',
     description: 'Wenn 5 oder mehr Spieler am Leben sind und das Monster stirbt, wirst du zum Monster (Reisende zählen nicht)',
     isEvil: true,
     wakeFirst: 0,

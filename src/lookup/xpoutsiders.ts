@@ -29,7 +29,7 @@ export const xpoutsiders: {
   },
   "plaguedoctor": {
     id: "plaguedoctor",
-    "title": "Plague Doctor",
+    "title": "Pestdoktor",
     "description": "Wenn du stirbst, erhält der Geschichtenerzähler eine Handlanger-Fähigkeit.",
     "isEvil": false,
     "type": "outsider",
@@ -37,7 +37,7 @@ export const xpoutsiders: {
   },
   "hatter": {
     id: "hatter",
-    "title": "Hatter",
+    "title": "Hutmacher",
     "description": "Wenn du heute oder heute Nacht stirbst, dürfen die Handlanger und Monster wählen, welche neuen Handlanger- beziehungsweise Monstercharaktere sie werden.",
     "isEvil": false,
     "type": "outsider",
@@ -45,7 +45,7 @@ export const xpoutsiders: {
   },
   "politician": {
     id: "politician",
-    "title": "Politician",
+    "title": "Politiker",
     "description": "Wenn du der Spieler warst, der am meisten dafür verantwortlich war, dass dein Team verloren hat, wechselst du die Gesinnung und gewinnst, selbst wenn du tot bist.",
     "isEvil": false,
     "type": "outsider",
@@ -53,7 +53,7 @@ export const xpoutsiders: {
   },
   "zealot": {
     id: "zealot",
-    "title": "Zealot",
+    "title": "Eiferer",
     "description": "Wenn 5 oder mehr Spieler leben, musst du bei jeder Nominierung abstimmen.",
     "isEvil": false,
     "type": "outsider",
@@ -61,15 +61,15 @@ export const xpoutsiders: {
   },
   "damsel": {
     id: "damsel",
-    "title": "Damsel",
-    "description": "Alle Handlanger wissen, dass eine Damsel im Spiel ist. Sie haben zusammen einen öffentlichen Tipp. Erraten sie dich, verliert dein Team.",
+    "title": "Unschuld",
+    "description": "Alle Handlanger wissen, dass die Unschuld im Spiel ist. Sie haben zusammen einen öffentlichen Tipp. Erraten sie dich, verliert dein Team.",
     "isEvil": false,
     "type": "outsider",
     "originalScript": "Experimentelle"
   },
   "snitch": {
     id: "snitch",
-    "title": "Snitch",
+    "title": "Petze",
     "description": "Jeder Handlanger erhält 3 Bluffs.",
     "isEvil": false,
     "type": "outsider",
@@ -77,7 +77,7 @@ export const xpoutsiders: {
   },
   "heretic": {
     id: "heretic",
-    "title": "Heretic",
+    "title": "Ketzer",
     "description": "Wer gewinnt, verliert, und wer verliert, gewinnt, selbst wenn du tot bist.",
     "isEvil": false,
     "type": "outsider",
@@ -85,7 +85,7 @@ export const xpoutsiders: {
   },
   "puzzlemaster": {
     id: "puzzlemaster",
-    "title": "Puzzlemaster",
+    "title": "Puzzlemeister",
     "description": "1 Spieler ist betrunken, auch wenn du stirbst. Errätst du diesen Spieler (1 Versuch), erfährst du, wer das Monster ist. Rätst du falsch, wird dir ein anderer Spieler als Monster genannt.",
     "isEvil": false,
     "type": "outsider",

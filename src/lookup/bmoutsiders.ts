@@ -17,7 +17,7 @@ export const bmoutsiders: {
   lunatic: {
     id: 'lunatic',
     icon: '/assets/icons/bad%20moon%20rising/Icon_lunatic.png',
-    title: 'Wahnsinniger',
+    title: 'Verrückte',
     description: 'Du denkst, du bist das Monster, aber du bist es nicht. Das Monster weiss, wer du bist und wen du in der Nacht wählst',
     isEvil: false,
     wakeFirst: 17,

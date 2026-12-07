@@ -138,7 +138,7 @@ export const svtownsfolk: {
   towncrier: {
     id: 'towncrier',
     icon: '/assets/icons/sects%20n%20violets/Icon_towncrier.png',
-    title: 'Stadtschreier',
+    title: 'Stadtausrufer',
     description: 'Jede Nacht* erfährst du, ob heute ein Handlanger nominiert hat',
     isEvil: false,
     wakeFirst: 0,
