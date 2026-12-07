@@ -14,6 +14,7 @@ export const xpminions: {
   },
   "harpy": {
     id: "harpy",
+    icon: '/assets/icons/experimental/Icon_harpy.png',
     "title": "Harpyie",
     "description": "Wähle jede Nacht 2 Spieler: Morgen ist der erste Spieler «verrückt» darum, dass der zweite böse ist, oder einer von beiden oder beide könnten sterben.",
     "isEvil": true,
@@ -22,6 +23,7 @@ export const xpminions: {
   },
   "fearmonger": {
     id: "fearmonger",
+    icon: '/assets/icons/experimental/Icon_fearmonger.png',
     "title": "Angstmacher",
     "description": "Jede Nacht wählst du einen Spieler: Wenn du ihn nominierst und hinrichten lässt, verliert sein Team. Alle Spieler erfahren, wenn du einen neuen Spieler wählst.",
     "isEvil": true,
@@ -30,6 +32,7 @@ export const xpminions: {
   },
   "psychopath": {
     id: "psychopath",
+    icon: '/assets/icons/experimental/Icon_psychopath.png',
     "title": "Psychopath",
     "description": "Jeden Tag, vor den Nominierungen, darfst du öffentlich einen Spieler auswählen: Er stirbt. Wenn du hingerichtet wirst, stirbst du nur, wenn du Schere-Stein-Papier verlierst.",
     "isEvil": true,
@@ -38,6 +41,7 @@ export const xpminions: {
   },
   "wizard": {
     id: "wizard",
+    icon: '/assets/icons/experimental/Icon_wizard.png',
     "title": "Zauberer",
     "description": "Einmal pro Spiel darfst du dir etwas wünschen. Wenn dein Wunsch erfüllt wird, könnte er einen Preis haben und einen Hinweis auf seine Art hinterlassen.",
     "isEvil": true,
@@ -46,6 +50,7 @@ export const xpminions: {
   },
   "widow": {
     id: "widow",
+    icon: '/assets/icons/experimental/Icon_widow.png',
     "title": "Witwe",
     "description": "In deiner 1. Nacht siehst du das Grimoire und wählst 1 Spieler: Er ist vergiftet. 1 guter Spieler weiss, dass eine Witwe im Spiel ist.",
     "isEvil": true,
@@ -54,6 +59,7 @@ export const xpminions: {
   },
   "xaan": {
     id: "xaan",
+    icon: '/assets/icons/experimental/Icon_xaan.png',
     "title": "Xaan",
     "description": "In Nacht X sind alle Dorfbewohner bis zum Beginn der nächsten Nacht vergiftet. [X Aussenseiter]",
     "isEvil": true,
@@ -71,6 +77,7 @@ export const xpminions: {
   },
   "wraith": {
     id: "wraith",
+    icon: '/assets/icons/experimental/Icon_wraith.png',
     "title": "Gespenst",
     "description": "Du darfst nachts deine Augen öffnen. Du wachst auf, wenn die anderen bösen Spieler aufwachen.",
     "isEvil": true,
@@ -88,6 +95,7 @@ export const xpminions: {
   },
   "goblin": {
     id: "goblin",
+    icon: '/assets/icons/experimental/Icon_goblin.png',
     "title": "Kobold",
     "description": "Wenn du öffentlich behauptest, der Kobold zu sein, wenn du nominiert wirst, und an diesem Tag hingerichtet wirst, gewinnt dein Team.",
     "isEvil": true,
@@ -96,6 +104,7 @@ export const xpminions: {
   },
   "boomdandy": {
     id: "boomdandy",
+    icon: '/assets/icons/experimental/Icon_boomdandy.png',
     "title": "Knallbonbon",
     "description": "Wenn du hingerichtet wirst, sterben alle außer 3 Spielern. Nach einem Countdown von 10 bis 1 stirbt der Spieler, auf den die meisten Spieler zeigen.",
     "isEvil": true,
@@ -104,6 +113,7 @@ export const xpminions: {
   },
   "vizier": {
     id: "vizier",
+    icon: '/assets/icons/experimental/Icon_vizier.png',
     "title": "Wesir",
     "description": "Alle Spieler wissen, dass du der Wesir bist. Du kannst tagsüber nicht sterben. Wenn die Guten abgestimmt haben, darfst du entscheiden, sofort jemanden hinzurichten.",
     "isEvil": true,
@@ -112,6 +122,7 @@ export const xpminions: {
   },
   "organgrinder": {
     id: "organgrinder",
+    icon: '/assets/icons/experimental/Icon_organgrinder.png',
     "title": "Drehorgelspieler",
     "description": "Alle stimmen mit geschlossenen Augen ab, die Stimmenzahl bleibt geheim. Jede Nacht entscheidest du, ob du bis zum Beginn der nächsten Nacht betrunken bist.",
     "isEvil": true,
@@ -120,6 +131,7 @@ export const xpminions: {
   },
   "boffin": {
     id: "boffin",
+    icon: '/assets/icons/experimental/Icon_boffin.png',
     "title": "Laborratte",
     "description": "Das Monster hat die Fähigkeit eines guten Charakters, der nicht im Spiel ist, auch wenn das Monster betrunken oder vergiftet ist. Ihr beide wisst, welche Fähigkeit es ist.",
     "isEvil": true,
