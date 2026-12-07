@@ -2,13 +2,19 @@ import React, {PropsWithChildren} from 'react';
 import {Image, Path, Svg, Text, View} from '@react-pdf/renderer';
 import {styles} from "./styles";
 import type {DjinnRule, NightEntry} from './lookupMap';
+import roleIconCenters from './lookup/roleIconCenters.json';
 
 const keepWholeWord = (word: string) => [word];
+// Midpoint of the PNG's visible area (alpha >= 64), as a fraction of its height.
+const iconCenterByPath: Record<string, number> = roleIconCenters;
 
 export function Role(props: { icon?: string, title: string, description: string, isEvil?: boolean, hasDjinnRule?: boolean }) {
+  const iconCenter = props.icon ? iconCenterByPath[props.icon] ?? 0.5 : 0.5;
+  const objectPositionY = styles.roleIcon.height * (0.5 - iconCenter);
+
   return (
-    <View style={styles.roleContainer} wrap={false}>
-      {props.icon ? <Image src={props.icon} style={styles.roleIcon}/> : <View style={styles.roleIcon}/>}
+    <View style={styles.roleContainer}>
+      {props.icon ? <Image src={props.icon} style={[styles.roleIcon, {objectPositionY}]}/> : <View style={styles.roleIcon}/>}
       <View style={styles.roleTextContent}>
         <View style={styles.roleHeading}>
           <Text style={props.isEvil === true ? styles.roleTitleEvil : props.isEvil === false ? styles.roleTitleGood : styles.roleTitleNeutral}>
@@ -83,21 +89,41 @@ function NightColumn({title, entries, reverse = false}: {title: string, entries:
 }
 
 export function Section(props: PropsWithChildren<{ title: string }>) {
+  const cells = React.Children.toArray(props.children);
+  const rows = Array.from({length: Math.ceil(cells.length / 2)}, (_, row) => cells.slice(row * 2, row * 2 + 2));
+
   return (
     <>
-      <SectionHeader title={props.title}/>
-      <View style={styles.section}>
-        {props.children}
-      </View>
+      <SectionHeader title={props.title} roleGrid/>
+      {rows.map((cells, row) => (
+        <View key={row} style={styles.roleGridRow} wrap={false}>
+          {cells}
+        </View>
+      ))}
     </>
   );
 }
 
-export function SectionHeader(props: { title: string, reverse?: boolean }) {
+export function SectionHeader(props: { title: string, reverse?: boolean, roleGrid?: boolean }) {
+  const headerStyles = [
+    styles.sectionHeader,
+    ...(props.reverse ? [styles.sectionHeaderReverse] : []),
+    ...(props.roleGrid ? [styles.roleGridSectionHeader] : []),
+  ];
+
   return (
-    <View style={props.reverse ? [styles.sectionHeader, styles.sectionHeaderReverse] : styles.sectionHeader} minPresenceAhead={18}>
+    <View style={headerStyles} minPresenceAhead={props.roleGrid ? styles.roleGridRow.minHeight : 18}>
       <Text style={styles.sectionTitle}>{props.title}</Text>
       <View style={styles.sectionHeaderSeparator}/>
+    </View>
+  );
+}
+
+export function RoleGridFootnote({children}: PropsWithChildren) {
+  return (
+    <View style={[styles.footNote, styles.roleGridFootnote]} fixed>
+      <Text>© Steven Medway, bloodontheclocktower.com</Text>
+      {children}
     </View>
   );
 }

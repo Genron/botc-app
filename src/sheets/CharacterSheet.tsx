@@ -2,7 +2,7 @@ import React from 'react';
 import {Document, Page, Text, View} from '@react-pdf/renderer';
 import {styles} from '../styles';
 import type {Script} from '../lookupMap';
-import {DjinnRules, Header, NightOrder, PlayerCount, Role, Section} from '../Utils';
+import {DjinnRules, Header, NightOrder, PlayerCount, Role, RoleGridFootnote, Section} from '../Utils';
 
 export const CharacterSheet = ({script}: {script: Script}) => {
   const markedRoles = new Set(script.djinnRules.flatMap(rule => rule.roles.map(role => role.id)));
@@ -15,7 +15,7 @@ export const CharacterSheet = ({script}: {script: Script}) => {
 
   return (
     <Document>
-      <Page size="A4" dpi={300} style={styles.page}>
+      <Page size="A4" dpi={300} style={[styles.page, styles.roleGridPage]}>
         <View>
           <Header title={script.title} subtitle={script.subtitle}/>
           {sections.map(({title, roles}) => (
@@ -26,10 +26,9 @@ export const CharacterSheet = ({script}: {script: Script}) => {
             </Section>
           ))}
         </View>
-        <View style={styles.footNote}>
-          <Text>© Steven Medway, bloodontheclocktower.com</Text>
+        <RoleGridFootnote>
           <Text>* Gilt nicht in der ersten Nacht</Text>
-        </View>
+        </RoleGridFootnote>
       </Page>
       <Page size="A4" dpi={300} style={styles.page}>
         <View>

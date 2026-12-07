@@ -2,13 +2,13 @@ import React from 'react';
 import {Document, Page, Text, View} from '@react-pdf/renderer';
 import {styles} from "../styles";
 import {Script} from "../lookupMap";
-import {Header, Role, Section} from "../Utils";
+import {Header, Role, RoleGridFootnote, Section} from "../Utils";
 
 // Create Document Component
 export const TravellerSheet = ({script}: { script: Script }) => {
   return (
     <Document>
-      <Page size="A4" dpi={300} style={styles.page}>
+      <Page size="A4" dpi={300} style={[styles.page, styles.roleGridPage]}>
         <View>
           <Header title={script.title} subtitle={script.subtitle}/>
           <Section title={'Trouble Brewing'}>
@@ -32,10 +32,9 @@ export const TravellerSheet = ({script}: { script: Script }) => {
             ))}
           </Section>
         </View>
-        <View style={styles.footNote}>
-          <Text>© Steven Medway, bloodontheclocktower.com</Text>
+        <RoleGridFootnote>
           <Text>* Gilt nicht in der ersten Nacht</Text>
-        </View>
+        </RoleGridFootnote>
       </Page>
     </Document>
   );
