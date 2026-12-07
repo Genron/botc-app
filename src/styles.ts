@@ -116,7 +116,6 @@ export const styles = StyleSheet.create({
   roleIcon: {
     width: 32,
     height: 32,
-    marginTop: 1,
     flexShrink: 0,
   },
   roleIconSmall: {
@@ -216,7 +215,7 @@ export const styles = StyleSheet.create({
   },
   wakeRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     columnGap: 4,
     fontSize: 12,
   },
