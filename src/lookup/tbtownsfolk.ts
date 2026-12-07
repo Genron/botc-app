@@ -39,7 +39,7 @@ export const tbtownsfolk: {
   ravenkeeper: {
     id: 'ravenkeeper',
     icon: '/assets/icons/trouble%20brewing/ravenkeeper.png',
-    title: 'Rabenkundiger',
+    title: 'Rabenhüter',
     description: 'Wenn du nachts stirbst, wirst du geweckt, um 1 Spieler auszuwählen: Du erfährst seine Rolle',
     isEvil: false,
     wakeFirst: 0,

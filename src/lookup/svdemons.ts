@@ -28,7 +28,7 @@ export const svdemons: {
   vigormortis: {
     id: 'vigormortis',
     icon: '/assets/icons/sects%20n%20violets/Icon_vigormortis.png',
-    title: 'Vigor Mortis',
+    title: 'Vigormortis',
     description: 'Wähle jede Nacht* 1 Spieler: Er stirbt. Von dir getötete Handlanger behalten ihre Fähigkeit und vergiften den nächsten Dorfbewohner links oder rechts von sich. [-1 Aussenseiter]',
     isEvil: true,
     wakeFirst: 0,

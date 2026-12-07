@@ -22,7 +22,7 @@ export const xpminions: {
   },
   "fearmonger": {
     id: "fearmonger",
-    "title": "Angstschürer",
+    "title": "Angstmacher",
     "description": "Jede Nacht wählst du einen Spieler: Wenn du ihn nominierst und hinrichten lässt, verliert sein Team. Alle Spieler erfahren, wenn du einen neuen Spieler wählst.",
     "isEvil": true,
     "type": "minion",
@@ -112,7 +112,7 @@ export const xpminions: {
   },
   "organgrinder": {
     id: "organgrinder",
-    "title": "Organ Grinder",
+    "title": "Drehorgelspieler",
     "description": "Alle stimmen mit geschlossenen Augen ab, die Stimmenzahl bleibt geheim. Jede Nacht entscheidest du, ob du bis zum Beginn der nächsten Nacht betrunken bist.",
     "isEvil": true,
     "type": "minion",
@@ -120,7 +120,7 @@ export const xpminions: {
   },
   "boffin": {
     id: "boffin",
-    "title": "Boffin",
+    "title": "Laborratte",
     "description": "Das Monster hat die Fähigkeit eines guten Charakters, der nicht im Spiel ist, auch wenn das Monster betrunken oder vergiftet ist. Ihr beide wisst, welche Fähigkeit es ist.",
     "isEvil": true,
     "type": "minion",

@@ -50,7 +50,7 @@ export const bmtownsfolk: {
   gambler: {
     id: 'gambler',
     icon: '/assets/icons/bad%20moon%20rising/Icon_gambler.png',
-    title: 'Spieler',
+    title: 'Glücksspieler',
     description: 'Wähle jede Nacht* 1 Spieler und rate seinen Charakter: Rätst du falsch, stirbst du',
     isEvil: false,
     wakeFirst: 0,
@@ -83,7 +83,7 @@ export const bmtownsfolk: {
   innkeeper: {
     id: 'innkeeper',
     icon: '/assets/icons/bad%20moon%20rising/Icon_innkeeper.png',
-    title: 'Wirt',
+    title: 'Gastwirt',
     description: 'Wähle jede Nacht* 2 Spieler: Keiner der beiden kann in dieser Nacht sterben. Einer von ihnen ist bis zum Beginn der nächsten Nacht betrunken.',
     isEvil: false,
     wakeFirst: 0,
