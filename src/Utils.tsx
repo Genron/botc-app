@@ -2,19 +2,13 @@ import React, {PropsWithChildren} from 'react';
 import {Image, Path, Svg, Text, View} from '@react-pdf/renderer';
 import {styles} from "./styles";
 import type {DjinnRule, NightEntry} from './lookupMap';
-import roleIconCenters from './lookup/roleIconCenters.json';
 
 const keepWholeWord = (word: string) => [word];
-// Midpoint of the PNG's visible area (alpha >= 64), as a fraction of its height.
-const iconCenterByPath: Record<string, number> = roleIconCenters;
 
 export function Role(props: { icon?: string, title: string, description: string, isEvil?: boolean, hasDjinnRule?: boolean }) {
-  const iconCenter = props.icon ? iconCenterByPath[props.icon] ?? 0.5 : 0.5;
-  const objectPositionY = styles.roleIcon.height * (0.5 - iconCenter);
-
   return (
     <View style={styles.roleContainer}>
-      {props.icon ? <Image src={props.icon} style={[styles.roleIcon, {objectPositionY}]}/> : <View style={styles.roleIcon}/>}
+      {props.icon ? <Image src={props.icon} style={styles.roleIcon}/> : <View style={styles.roleIcon}/>}
       <View style={styles.roleTextContent}>
         <View style={styles.roleHeading}>
           <Text style={props.isEvil === true ? styles.roleTitleEvil : props.isEvil === false ? styles.roleTitleGood : styles.roleTitleNeutral}>
