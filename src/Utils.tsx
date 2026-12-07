@@ -2,27 +2,13 @@ import React, {PropsWithChildren} from 'react';
 import {Image, Path, Svg, Text, View} from '@react-pdf/renderer';
 import {styles} from "./styles";
 import type {DjinnRule, NightEntry} from './lookupMap';
-import roleIconTop from './lookup/roleIconTop.json';
 
 const keepWholeWord = (word: string) => [word];
-// Distance to the first row with alpha >= 64, as a fraction of the PNG height.
-const transparentTopByIconPath: Record<string, number> = roleIconTop;
-const roleNameTop = 2;
-
-function RoleIcon({src, small = false}: {src?: string, small?: boolean}) {
-  const style = small ? styles.roleIconSmall : styles.roleIcon;
-  if (!src) return <View style={style}/>;
-
-  // The PNGs have different transparent top margins. Align the artwork with the first line of text.
-  const transparentTop = transparentTopByIconPath[src] ?? 0;
-  const objectPositionY = roleNameTop - style.height * transparentTop;
-  return <Image src={src} style={[style, {objectPositionY}]}/>;
-}
 
 export function Role(props: { icon?: string, title: string, description: string, isEvil?: boolean, hasDjinnRule?: boolean }) {
   return (
     <View style={styles.roleContainer} wrap={false}>
-      <RoleIcon src={props.icon}/>
+      {props.icon ? <Image src={props.icon} style={styles.roleIcon}/> : <View style={styles.roleIcon}/>}
       <View style={styles.roleTextContent}>
         <View style={styles.roleHeading}>
           <Text style={props.isEvil === true ? styles.roleTitleEvil : props.isEvil === false ? styles.roleTitleGood : styles.roleTitleNeutral}>
@@ -83,7 +69,7 @@ function NightColumn({title, entries, reverse = false}: {title: string, entries:
         if (isMonster && entries[index + 1]?.type === 'demon') return null;
 
         const grouped = isMonster && entries[index - 1]?.type === 'demon';
-        const icon = <RoleIcon src={grouped ? undefined : entry.icon} small/>;
+        const icon = !grouped && entry.icon ? <Image src={entry.icon} style={styles.roleIconSmall}/> : <View style={styles.roleIconSmall}/>;
         const name = <Text>{grouped ? 'Monster' : entry.title}</Text>;
 
         return (
