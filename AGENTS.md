@@ -4,6 +4,8 @@
 
 Dieses Repository erzeugt deutschsprachige A4-Spielhilfen für **Blood on the Clocktower**. React und TypeScript bilden die Browser-App. `@react-pdf/renderer` erzeugt die PDFs und zeigt sie im Browser an. Die App verarbeitet lokale Script-Dateien mit einer Rollenauswahl für eine Spielrunde.
 
+Der [Projektplan für den Script-Editor](PROJEKTPLAN.md) beschreibt die geplante Bedienung, die React-Komponenten und die Tickets mit ihren Abnahmekriterien.
+
 ## Entwickeln und prüfen
 
 - `npm ci` installiert die im Lockfile festgelegten Abhängigkeiten.
