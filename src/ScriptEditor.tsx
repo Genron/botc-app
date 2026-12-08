@@ -1,6 +1,8 @@
-import {useEffect, useRef, useState} from 'react';
+import {DragEvent, lazy, Suspense, useEffect, useRef, useState} from 'react';
 import {lookupMap, Role, Traveller} from './lookupMap';
-import {groups, ScriptFile, scriptFileToDraft, sortRoleIds} from './scriptDraft';
+import {groups, moveRole, ScriptFile, scriptFileToDraft, toggleDraftRole} from './scriptDraft';
+
+const ScriptPreview = lazy(() => import('./ScriptPreview'));
 
 type Character = Role | Traveller;
 const characters = Object.values(lookupMap).sort((a, b) => a.title.localeCompare(b.title, 'de'));
@@ -69,12 +71,24 @@ function balance(count: number, target: number) {
   return target - count === 1 ? '1 fehlt' : `${target - count} fehlen`;
 }
 
-function ScriptRoster({roleIds, openCategory, onCatalogToggle, onRemove}: {
+function dropAfter(event: DragEvent<HTMLLIElement>) {
+  const {top, height} = event.currentTarget.getBoundingClientRect();
+  return event.clientY > top + height / 2;
+}
+
+function ScriptRoster({roleIds, openCategory, onCatalogToggle, onRemove, onMove}: {
   roleIds: string[];
   openCategory?: Character['type'];
   onCatalogToggle: (type: Character['type'], button: HTMLButtonElement) => void;
   onRemove: (id: string) => void;
+  onMove: (id: string, target: string, after: boolean) => void;
 }) {
+  const [dragged, setDragged] = useState<Character>();
+  const [marker, setMarker] = useState<{id: string; after: boolean}>();
+  function endDrag() {
+    setDragged(undefined);
+    setMarker(undefined);
+  }
   const characters = roleIds.map(id => lookupMap[id]);
   return <div className="roster">
     {groups.map(({type, title, target}) => {
@@ -86,9 +100,31 @@ function ScriptRoster({roleIds, openCategory, onCatalogToggle, onRemove}: {
             {target ? `${roles.length}/${target} · ${balance(roles.length, target)}` : roles.length}
           </span>
         </h2>
-        <ul>{roles.map(role => <li key={role.id}>
-          <button aria-label={`${role.title} entfernen`} onClick={() => onRemove(role.id)}>
-            <span className="token">{role.icon && <img src={role.icon} alt=""/>}</span>
+        <ul>{roles.map(role => <li key={role.id}
+          className={marker?.id === role.id ? (marker.after ? 'drop-after' : 'drop-before') : undefined}
+          onDragOver={event => {
+            if (dragged?.type !== type || dragged.id === role.id) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'move';
+            setMarker({id: role.id, after: dropAfter(event)});
+          }}
+          onDragLeave={event => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setMarker(undefined);
+          }}
+          onDrop={event => {
+            if (!dragged || dragged.type !== type) return;
+            event.preventDefault();
+            onMove(dragged.id, role.id, dropAfter(event));
+            endDrag();
+          }}>
+          <button draggable title="Zum Verschieben innerhalb der Kategorie ziehen"
+            onDragStart={event => {
+              event.dataTransfer.effectAllowed = 'move';
+              event.dataTransfer.setData('text/plain', role.id);
+              setDragged(role);
+            }} onDragEnd={endDrag}
+            aria-label={`${role.title} entfernen`} onClick={() => onRemove(role.id)}>
+            <span className="token">{role.icon && <img src={role.icon} alt="" draggable={false}/>}</span>
             <span><strong>{role.title}</strong><span className="ability">{role.description}</span></span>
           </button>
         </li>)}</ul>
@@ -105,6 +141,7 @@ function ScriptRoster({roleIds, openCategory, onCatalogToggle, onRemove}: {
 function Editor({template}: {template: ScriptFile}) {
   const newDraft = () => scriptFileToDraft(crypto.getRandomValues(new Uint32Array(4)).join('-'), template);
   const [draft, setDraft] = useState(newDraft);
+  const [preview, setPreview] = useState(false);
   const [openCategory, setOpenCategory] = useState<Character['type']>();
   const [category, setCategory] = useState<RoleFilter>('all');
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -122,14 +159,17 @@ function Editor({template}: {template: ScriptFile}) {
     opener.current?.focus();
   }
   function toggleRole(id: string) {
-    setDraft(current => ({...current, roleIds: current.roleIds.includes(id)
-      ? current.roleIds.filter(role => role !== id) : sortRoleIds([...current.roleIds, id])}));
+    setDraft(current => toggleDraftRole(current, id));
   }
+  if (preview) return <main className="script-editor">
+    <header><h1>Charakterblatt</h1><button onClick={() => setPreview(false)}>Zurück zum Editor</button></header>
+    <Suspense fallback={<p role="status">Charakterblatt wird geladen …</p>}><ScriptPreview draft={draft}/></Suspense>
+  </main>;
   return <main className="script-editor">
     <header><h1>Script-Editor</h1><button onClick={() => {
       setDraft(newDraft());
       setOpenCategory(undefined);
-    }}>Neues Script</button></header>
+    }}>Neues Script</button><button onClick={() => setPreview(true)}>PDF-Vorschau</button></header>
     <div className={openCategory ? 'workspace with-catalog' : 'workspace'}>
       {openCategory && <CharacterCatalog roleIds={draft.roleIds} category={category} onCategoryChange={setCategory}
         onToggle={toggleRole} onClose={closeCatalog}/>}
@@ -140,7 +180,9 @@ function Editor({template}: {template: ScriptFile}) {
           <input aria-label="Autor" placeholder="Autor" value={draft.author}
             onChange={e => setDraft({...draft, author: e.target.value})}/>
         </div>
-        <ScriptRoster roleIds={draft.roleIds} openCategory={openCategory} onCatalogToggle={toggleCatalog} onRemove={toggleRole}/>
+        <ScriptRoster roleIds={draft.pdfOrder ?? draft.roleIds} openCategory={openCategory}
+          onCatalogToggle={toggleCatalog} onRemove={toggleRole}
+          onMove={(id, target, after) => setDraft(current => moveRole(current, id, target, after))}/>
       </div>
     </div>
   </main>;

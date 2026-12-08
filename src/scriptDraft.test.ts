@@ -1,7 +1,7 @@
 import {readFileSync} from 'fs';
 import {join} from 'path';
 import {mapToScript} from './lookupMap';
-import {draftToScriptFile, ScriptFile, scriptFileToDraft} from './scriptDraft';
+import {draftToPdfScript, draftToScriptFile, moveRole, ScriptFile, scriptFileToDraft, toggleDraftRole} from './scriptDraft';
 
 test('round-trips the default script in order and preserves its PDF data', () => {
   const path = join(__dirname, '../public/assets/scripts/No Dashii or not to be.json');
@@ -27,4 +27,20 @@ test('normalizes the Pit Hag alias and sorts imports and exports by group and Ge
   const exported = draftToScriptFile({...draft, roleIds: ['imp', 'pithag', 'summoner']});
   expect(exported).toEqual([meta, 'summoner', 'pithag', 'imp']);
   expect(mapToScript(exported).minions.map(role => role.id)).toEqual(['summoner', 'pithag']);
+});
+
+test('übernimmt die Druckreihenfolge nur für die Besetzung und behält sie bei Katalogänderungen', () => {
+  const file: ScriptFile = [{id: '_meta', name: 'Test', author: ''}, 'librarian', 'chef', 'imp'];
+  const draft = scriptFileToDraft('test', file);
+  const moved = moveRole(draft, 'chef', 'librarian', false);
+  const pdf = draftToPdfScript(moved);
+  expect(pdf.townsfolk.map(role => role.id)).toEqual(['chef', 'librarian']);
+  expect(pdf.wakeFirst).toEqual(mapToScript(file).wakeFirst);
+  expect(pdf.wakeOther).toEqual(mapToScript(file).wakeOther);
+  expect(draftToScriptFile(moved)).toEqual(file);
+  expect(moveRole(moved, 'chef', 'imp', true)).toBe(moved);
+  expect(moveRole(moved, 'chef', 'librarian', true).pdfOrder).toEqual(draft.roleIds);
+  const added = toggleDraftRole(moved, 'monk');
+  expect(draftToPdfScript(added).townsfolk.map(role => role.id)).toEqual(['chef', 'librarian', 'monk']);
+  expect(toggleDraftRole(added, 'monk')).toEqual(moved);
 });

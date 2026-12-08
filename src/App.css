@@ -25,6 +25,10 @@ body { margin: 0; background: #eeebe5; color: #2e271f; }
 .off-target { color: #97382c; }
 .roster ul { list-style: none; margin: .5rem 0 0; padding: 0; columns: 2; column-gap: 1.6rem; }
 .roster li { break-inside: avoid; }
+.roster .drop-before { box-shadow: 0 -3px #346b93; }
+.roster .drop-after { box-shadow: 0 3px #346b93; }
+.roster button[draggable=true] { cursor: grab; }
+.script-preview { display: block; width: 100%; height: 90vh; border: 0; }
 .roster li button { display: flex; align-items: center; gap: .6rem; width: 100%; padding: .4rem .25rem; border: 0; text-align: left; }
 .token { width: 3.8rem; flex-shrink: 0; }
 .token img { width: 100%; height: 3.6rem; object-fit: contain; display: block; }

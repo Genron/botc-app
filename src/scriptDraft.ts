@@ -1,4 +1,4 @@
-import {canonicalRoleId, lookupMap, Role, Traveller} from './lookupMap';
+import {canonicalRoleId, lookupMap, mapToScript, Role, Traveller} from './lookupMap';
 
 export {canonicalRoleId} from './lookupMap';
 
@@ -7,6 +7,7 @@ export interface ScriptDraft {
   name: string;
   author: string;
   roleIds: string[];
+  pdfOrder?: string[];
 }
 
 export type ScriptFile = [{id: '_meta'; name: string; author: string}, ...string[]];
@@ -35,4 +36,23 @@ export function scriptFileToDraft(id: string, [meta, ...roleIds]: ScriptFile): S
 
 export function draftToScriptFile({name, author, roleIds}: ScriptDraft): ScriptFile {
   return [{id: '_meta', name, author}, ...sortRoleIds(roleIds)];
+}
+
+export function moveRole(draft: ScriptDraft, id: string, target: string, after: boolean): ScriptDraft {
+  const order = draft.pdfOrder ?? draft.roleIds;
+  if (id === target || !order.includes(id) || !order.includes(target) ||
+      lookupMap[id].type !== lookupMap[target].type) return draft;
+  const pdfOrder = order.filter(role => role !== id);
+  pdfOrder.splice(pdfOrder.indexOf(target) + Number(after), 0, id);
+  return {...draft, pdfOrder};
+}
+
+export function toggleDraftRole(draft: ScriptDraft, id: string): ScriptDraft {
+  const removing = draft.roleIds.includes(id);
+  const toggle = (ids: string[]) => removing ? ids.filter(role => role !== id) : [...ids, id];
+  return {...draft, roleIds: sortRoleIds(toggle(draft.roleIds)), pdfOrder: draft.pdfOrder && toggle(draft.pdfOrder)};
+}
+
+export function draftToPdfScript({name, author, roleIds, pdfOrder}: ScriptDraft) {
+  return mapToScript([{name, author}, ...(pdfOrder ?? roleIds)]);
 }
