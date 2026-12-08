@@ -29,4 +29,6 @@ Import und Export verwenden das vorhandene Scriptformat. Das erste Arrayelement 
 | 5. PDF-Export anschließen | Der Export verwendet die zuletzt bearbeitete Besetzung. Mit `fanggu` und `scarletwoman` enthält das PDF ihre Djinn-Regel. Wird eine der Rollen entfernt, entfällt die Regel beim nächsten Export. |
 | 6. Gesamtablauf abnehmen | Ein vorhandenes Projekt-Script importieren, eine Rolle ändern, die Seite neu laden und das PDF exportieren. Im A4-Blatt Namen und Fähigkeiten, beide Nachtfolgen, Seitenumbrüche, Icons und Umlaute prüfen. Jest und Produktionsbuild laufen erfolgreich durch. |
 
+Ticket 1 ist umgesetzt. Das nächste offene Ticket ist Ticket 2.
+
 Der erste Meilenstein umfasst Tickets 1 und 2. Sobald Rollenwahl, Hinzufügen und Entfernen im Browser ausprobiert werden können, folgen Bibliothek, Dateiimport und PDF-Export auf Grundlage desselben Entwurfs.

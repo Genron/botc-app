@@ -6,6 +6,7 @@ import {StorytellerSheet} from "./sheets/StorytellerSheet";
 import {PDFViewer} from '@react-pdf/renderer';
 import {styles} from "./styles";
 import {defaultScript, mapToScript, Script} from "./lookupMap";
+import {draftToScriptFile, scriptFileToDraft} from "./scriptDraft";
 
 export function App() {
   const [script, setScript] = useState<Script>(defaultScript);
@@ -22,6 +23,8 @@ export function App() {
     fetch('/assets/scripts/No Dashii or not to be.json')
     //fetch('/assets/scripts/Travellers.json')
       .then(res => res.json())
+      .then(file => scriptFileToDraft('default-script', file))
+      .then(draftToScriptFile)
       .then(mapToScript)
       .then(setScript);
   }, []);
