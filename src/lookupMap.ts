@@ -21,7 +21,10 @@ import {svdemons} from "./lookup/svdemons";
 import wakeOther from "./lookup/othrnights.json";
 import wakeFirst from "./lookup/fstnight.json";
 import jinxes from "./lookup/jinxes.json";
-import {canonicalRoleId} from "./scriptDraft";
+
+export function canonicalRoleId(id: string): string {
+  return id === 'pit-hag' ? 'pithag' : id;
+}
 
 export interface Role {
   id: string;

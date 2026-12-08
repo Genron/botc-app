@@ -1,0 +1,122 @@
+import {readFileSync} from 'fs';
+import {join} from 'path';
+import {webcrypto} from 'crypto';
+import {render, screen, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import {App} from './App';
+import {lookupMap} from './lookupMap';
+import {ScriptFile} from './scriptDraft';
+
+jest.mock('./lookupMap', () => {
+  const {lookupMap} = jest.requireActual('./lookupMap');
+  const iconless = {...lookupMap.imp, id: 'iconless', originalScript: 'Experimentelle', title: 'Testrolle', icon: undefined};
+  return {...jest.requireActual('./lookupMap'), lookupMap: {...lookupMap, iconless}};
+});
+
+const template: ScriptFile = JSON.parse(readFileSync(join(__dirname, '../public/assets/scripts/Trouble Brewing.json'), 'utf8'));
+beforeAll(() => Object.defineProperty(window, 'crypto', {value: webcrypto, configurable: true}));
+beforeEach(() => {
+  global.fetch = jest.fn().mockResolvedValue({ok: true, json: async () => template});
+});
+
+async function openEditor(category = 'Monster') {
+  render(<App/>);
+  return screen.findByRole('button', {name: category + ' hinzufügen'});
+}
+
+test('öffnet Trouble Brewing und setzt Änderungen mit Neues Script auf die vollständige Vorlage zurück', async () => {
+  const add = await openEditor();
+  expect(screen.queryByRole('complementary')).toBeNull();
+  expect(screen.getByText('13/13 · Ziel erreicht')).toBeVisible();
+  expect(screen.getAllByText('4/4 · Ziel erreicht')).toHaveLength(2);
+  expect(screen.getByText('1/4 · 3 fehlen')).toBeVisible();
+  userEvent.click(add);
+  expect(screen.getAllByRole('button', {name: / entfernen$/})).toHaveLength(22);
+  userEvent.click(screen.getByRole('checkbox', {name: 'Trouble Brewing'}));
+  const imp = screen.getByRole('button', {name: 'Imp', pressed: true});
+  userEvent.click(imp);
+  expect(imp).toHaveAttribute('aria-pressed', 'false');
+  expect(screen.getByText('0/4 · 4 fehlen')).toBeVisible();
+  const name = screen.getByLabelText('Scriptname');
+  const author = screen.getByLabelText('Autor');
+  userEvent.clear(name);
+  userEvent.type(name, 'Nachtwache');
+  userEvent.clear(author);
+  userEvent.type(author, 'Mara');
+  expect(name).toHaveValue('Nachtwache');
+  expect(author).toHaveValue('Mara');
+  userEvent.click(screen.getByRole('button', {name: 'Neues Script'}));
+  expect(name).toHaveValue(template[0].name);
+  expect(author).toHaveValue(template[0].author);
+  expect(screen.queryByRole('complementary')).toBeNull();
+  expect(screen.getAllByRole('button', {name: / entfernen$/}).map(b => b.getAttribute('aria-label')))
+    .toEqual((template.slice(1) as string[]).map(id => lookupMap[id].title + ' entfernen'));
+});
+
+test.each([lookupMap.gnome, lookupMap.iconless])(
+  'schaltet eine Rolle direkt per Tastatur um', async role => {
+    const add = await openEditor(role.type === 'traveller' ? 'Reisende' : 'Monster');
+    add.focus();
+    userEvent.keyboard('{Enter}');
+    expect(screen.getByRole('searchbox')).toHaveFocus();
+    userEvent.type(screen.getByRole('searchbox'), role.title);
+    userEvent.tab();
+    const toggle = screen.getByRole('button', {name: role.title, pressed: false});
+    expect(toggle).toHaveFocus();
+    userEvent.keyboard('{Enter}');
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', {name: role.title + ' entfernen'})).toBeVisible();
+    userEvent.keyboard(' ');
+    expect(screen.queryByRole('button', {name: role.title + ' entfernen'})).toBeNull();
+    userEvent.keyboard('{Escape}');
+    expect(add).toHaveFocus();
+  }
+);
+
+test('meldet Überschreitungen und aktualisiert den Katalog beim Entfernen aus der Mitte', async () => {
+  userEvent.click(await openEditor('Aussenseiter'));
+  const extra = Object.values(lookupMap).find(role => role.type === 'outsider' && !template.includes(role.id))!;
+  const catalog = within(screen.getByRole('complementary'));
+  const toggle = catalog.getByRole('button', {name: extra.title});
+  userEvent.click(toggle);
+  expect(screen.getByText('5/4 · 1 zu viel')).toBeVisible();
+  userEvent.click(screen.getByRole('button', {name: extra.title + ' entfernen'}));
+  expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  expect(screen.getAllByText('4/4 · Ziel erreicht')).toHaveLength(2);
+});
+
+test('öffnet jede Kategorie, wechselt zwischen Kategorien und schließt beim zweiten Klick', async () => {
+  await openEditor();
+  for (const [title, type] of Object.entries({
+    Dorfbewohner: 'townsfolk', Aussenseiter: 'outsider', Handlanger: 'minion', Monster: 'demon', Reisende: 'traveller',
+  })) {
+    const group = screen.getByRole('region', {name: new RegExp(title)});
+    const button = within(group).getByRole('button', {name: title + ' hinzufügen'});
+    userEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('combobox')).toHaveValue(type);
+  }
+  userEvent.click(screen.getByRole('button', {name: 'Reisende hinzufügen'}));
+  expect(screen.queryByRole('complementary')).toBeNull();
+});
+
+test('kombiniert Typ, Edition und Fähigkeitssuche ohne die Besetzung zu ändern', async () => {
+  userEvent.click(await openEditor());
+  const catalog = within(screen.getByRole('complementary'));
+  const imp = () => catalog.queryByRole('button', {name: 'Imp'});
+  const tb = catalog.getByRole('checkbox', {name: 'Trouble Brewing'});
+  expect(tb).not.toBeChecked();
+  expect(imp()).toBeNull();
+  userEvent.click(tb);
+  userEvent.type(catalog.getByRole('searchbox'), 'selbst tötest');
+  expect(imp()).toHaveAttribute('aria-pressed', 'true');
+  userEvent.click(tb);
+  expect(imp()).toBeNull();
+  userEvent.selectOptions(catalog.getByRole('combobox'), 'all');
+  expect(imp()).toBeNull();
+  userEvent.click(tb);
+  expect(imp()).toBeVisible();
+  userEvent.selectOptions(catalog.getByRole('combobox'), 'loric');
+  expect(catalog.getByText('Keine passende Rolle gefunden.')).toBeVisible();
+  expect(screen.getAllByRole('button', {name: / entfernen$/})).toHaveLength(22);
+});
