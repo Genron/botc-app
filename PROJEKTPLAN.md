@@ -20,7 +20,7 @@ Import und Export verwenden das vorhandene Scriptformat. Das erste Arrayelement 
 
 ## Tickets in Umsetzungsreihenfolge
 
-**Als Nächstes folgt Ticket 6, direkt danach Ticket 9.** Die Vorschau erzeugt das Charakterblatt bereits aus dem aktiven Entwurf. Auf dieser Grundlage lässt sich der direkte Download für neue und gespeicherte Scripts schon vor dem JSON-Import bereitstellen.
+**Als Nächstes folgt Ticket 9.** Die Vorschau nutzt bereits `createScriptDocument`, um das Charakterblatt aus dem aktiven Entwurf zu erzeugen. Der direkte Download kann dieselbe Funktion verwenden.
 
 **Höchste Priorität** hat der PDF-Download. **Hohe Priorität** haben der JSON-Import und die anschließende Abnahme des vollständigen Ablaufs. Das Löschen gespeicherter Scripts folgt mit **mittlerer Priorität**, da es für diesen Ablauf keine Voraussetzung ist.
 
@@ -28,7 +28,6 @@ Import und Export verwenden das vorhandene Scriptformat. Das erste Arrayelement 
 
 | Priorität | Status | Ticket | Abnahmekriterien |
 | --- | --- | --- | --- |
-| Höchste | Offen | 6. PDF-Erzeugung für den Download absichern | Der Export verwendet die zuletzt bearbeitete Besetzung. Mit `fanggu` und `scarletwoman` enthält das PDF ihre Djinn-Regel. Wird eine der Rollen entfernt, entfällt die Regel beim nächsten Export. |
 | Höchste | Offen | 9. PDF-Vorschau durch direkten Download ersetzen | Ein Klick auf „PDF herunterladen“ startet den Download des aktuellen A4-Charakterblatts ohne Vorschau oder neuen Tab. Der vorgeschlagene Dateiname leitet sich vom Scriptnamen ab und endet auf `.pdf`. Der aktive Entwurf bleibt im Editor geöffnet. Nach einer Änderung enthält der nächste Download die aktualisierte Besetzung und Rollenreihenfolge. |
 | Hoch | Offen | 5. JSON-Datei importieren | Eine gültige Projektdatei wird als eigenes Script geöffnet und gespeichert. Bei ungültigem JSON, falscher Struktur oder unbekannten Rollen nennt die Meldung den Grund. Der bisherige Entwurf bleibt bei einem fehlgeschlagenen Import erhalten. |
 | Hoch | Offen | 7. Gesamtablauf abnehmen | Ein vorhandenes Projekt-Script importieren, eine Rolle ändern, die Seite neu laden und das PDF direkt herunterladen. Im heruntergeladenen A4-Blatt Namen und Fähigkeiten, beide Nachtfolgen, Seitenumbrüche, Icons und Umlaute prüfen. Jest und Produktionsbuild laufen erfolgreich durch. |
@@ -38,6 +37,7 @@ Import und Export verwenden das vorhandene Scriptformat. Das erste Arrayelement 
 
 | Priorität | Status | Ticket | Abnahmekriterien |
 | --- | --- | --- | --- |
+| Höchste | Umgesetzt | 6. PDF-Erzeugung für den Download absichern | Der Export verwendet die zuletzt bearbeitete Besetzung. Mit `fanggu` und `scarletwoman` enthält das PDF ihre Djinn-Regel. Wird eine der Rollen entfernt, entfällt die Regel beim nächsten Export. |
 | Hoch | Umgesetzt | 1. Script-Entwurf und PDF-Daten | Das heutige Standard-Script `No Dashii or not to be.json` lässt sich in einen Entwurf und zurück überführen. Die Reihenfolge der Rollen bleibt erhalten. `mapToScript` liefert dieselben PDF-Daten wie beim direkten Einlesen. Ein Test deckt den Alias `pit-hag` ab. |
 | Hoch | Umgesetzt | 2. Script erstellen und bearbeiten | Ein neues Script übernimmt Name, Autor und Rollen aus Trouble Brewing. Name und Autor sind editierbar. Das Plus jeder Kategorie schaltet den Katalog um. Jeder Klick auf eine Rolle dort wechselt ihre Zugehörigkeit. Die Zielmengen sind 13 Dorfbewohner, 4 Aussenseiter, 4 Handlanger und 4 Monster. Reisende werden separat gezählt. Ein Klick auf die Rolle in der Mitte entfernt sie. Beide Aktionen funktionieren per Tastatur, mit Reisenden und mit Rollen ohne Icon. |
 | Mittel | Umgesetzt | 3. Rollen per Drag-and-drop im PDF anordnen | In der Besetzung lässt sich eine Rolle innerhalb ihrer Kategorie vor oder hinter eine andere ziehen. Nach dem Ablegen zeigt der Editor die neue Reihenfolge. Das A4-Charakterblatt übernimmt sie: Wird etwa der Koch vor den Bibliothekar gezogen, erscheint er im PDF vor ihm. Die Script-JSON bleibt alphabetisch sortiert, beide Nachtfolgen folgen weiterhin den Nachträngen. |

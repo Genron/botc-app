@@ -1,9 +1,9 @@
 import {PDFViewer} from '@react-pdf/renderer';
-import {draftToPdfScript, ScriptDraft} from './scriptDraft';
-import {CharacterSheet} from './sheets/CharacterSheet';
+import type {ScriptDraft} from './scriptDraft';
+import {createScriptDocument} from './createScriptDocument';
 
 export default function ScriptPreview({draft}: {draft: ScriptDraft}) {
   return <PDFViewer className="script-preview">
-    <CharacterSheet script={draftToPdfScript(draft)}/>
+    {createScriptDocument(draft)}
   </PDFViewer>;
 }
