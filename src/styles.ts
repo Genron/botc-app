@@ -39,10 +39,6 @@ const fontSizeSectionTitle = '0.55rem';
 const fontSizeText = '0.45rem';
 
 export const styles = StyleSheet.create({
-  PDFViewer: {
-    width: '99dvw',
-    height: '99dvh',
-  },
   page: {
     fontFamily: FontFamily.DUMBLEDOR.family,
     padding: '20 27 10 27',

@@ -4,8 +4,11 @@ import {webcrypto} from 'crypto';
 import {fireEvent, render, screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {App} from './App';
+import {renderScriptPdf} from './createScriptDocument';
 import {lookupMap} from './lookupMap';
 import {ScriptFile} from './scriptDraft';
+
+jest.mock('./createScriptDocument', () => ({renderScriptPdf: jest.fn()}));
 
 jest.mock('./lookupMap', () => {
   const {lookupMap} = jest.requireActual('./lookupMap');
@@ -162,4 +165,52 @@ test('kombiniert Typ, Edition und Fähigkeitssuche ohne die Besetzung zu ändern
   userEvent.selectOptions(catalog.getByRole('combobox'), 'loric');
   expect(catalog.getByText('Keine passende Rolle gefunden.')).toBeVisible();
   expect(screen.getAllByRole('button', {name: / entfernen$/})).toHaveLength(22);
+});
+
+test('lädt das aktuelle Script nach einer Änderung erneut herunter und lässt den Editor offen', async () => {
+  await openEditor();
+  const renderPdf = jest.mocked(renderScriptPdf);
+  const blob = new Blob(['PDF'], {type: 'application/pdf'});
+  renderPdf.mockResolvedValue(blob);
+  const click = jest.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  const originalURL = window.URL;
+  window.URL = class extends originalURL {
+    static createObjectURL = jest.fn(() => 'blob:test');
+    static revokeObjectURL = jest.fn();
+  };
+  try {
+    const button = screen.getByRole('button', {name: 'PDF herunterladen'});
+    const name = screen.getByLabelText('Scriptname');
+    userEvent.click(button);
+    expect(button).toBeDisabled();
+    await screen.findByRole('button', {name: 'PDF herunterladen'});
+    expect(click.mock.instances[0]).toMatchObject({download: 'Trouble Brewing.pdf', href: 'blob:test', target: ''});
+    expect(window.URL.createObjectURL).toHaveBeenCalledWith(blob);
+    expect(renderPdf.mock.calls[0][0].roleIds).toContain('imp');
+
+    fireEvent.change(name, {target: {value: 'Nächte: Test.pdf'}});
+    fireEvent.dragStart(screen.getByRole('button', {name: 'Koch entfernen'}), {dataTransfer: {setData: jest.fn()}});
+    fireEvent.drop(screen.getByRole('button', {name: 'Bibliothekar entfernen'}));
+    userEvent.click(screen.getByRole('button', {name: 'Imp entfernen'}));
+    userEvent.click(button);
+    await screen.findByRole('button', {name: 'PDF herunterladen'});
+    expect(click).toHaveBeenCalledTimes(2);
+    expect(click.mock.instances[1]).toMatchObject({download: 'Nächte- Test.pdf'});
+    const updated = renderPdf.mock.calls[1][0];
+    expect(updated.id).toBe(renderPdf.mock.calls[0][0].id);
+    expect(updated.roleIds).not.toContain('imp');
+    expect(updated.pdfOrder?.slice(0, 2)).toEqual(['chef', 'librarian']);
+    expect(name).toHaveValue('Nächte: Test.pdf');
+  } finally {
+    click.mockRestore();
+    window.URL = originalURL;
+  }
+});
+
+test('meldet einen PDF-Fehler und gibt den Download wieder frei', async () => {
+  await openEditor();
+  jest.mocked(renderScriptPdf).mockRejectedValueOnce(new Error('PDF'));
+  userEvent.click(screen.getByRole('button', {name: 'PDF herunterladen'}));
+  expect(await screen.findByRole('alert')).toHaveTextContent('PDF konnte nicht erstellt werden');
+  expect(screen.getByRole('button', {name: 'PDF herunterladen'})).toBeEnabled();
 });

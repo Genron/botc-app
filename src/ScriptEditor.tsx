@@ -1,9 +1,8 @@
-import {DragEvent, lazy, Suspense, useEffect, useRef, useState} from 'react';
+import {DragEvent, useEffect, useRef, useState} from 'react';
 import {lookupMap, Role, Traveller} from './lookupMap';
 import {groups, moveRole, ScriptFile, toggleDraftRole} from './scriptDraft';
 import {useScriptLibrary} from './scriptLibrary';
-
-const ScriptPreview = lazy(() => import('./ScriptPreview'));
+import {ScriptExport} from './ScriptExport';
 
 type Character = Role | Traveller;
 const characters = Object.values(lookupMap).sort((a, b) => a.title.localeCompare(b.title, 'de'));
@@ -141,7 +140,6 @@ function ScriptRoster({roleIds, openCategory, onCatalogToggle, onRemove, onMove}
 
 function Editor({template}: {template: ScriptFile}) {
   const {draft, drafts, updateDraft, newDraft, selectDraft, error} = useScriptLibrary(template);
-  const [preview, setPreview] = useState(false);
   const [openCategory, setOpenCategory] = useState<Character['type']>();
   const [category, setCategory] = useState<RoleFilter>('all');
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -161,10 +159,6 @@ function Editor({template}: {template: ScriptFile}) {
   function toggleRole(id: string) {
     updateDraft(current => toggleDraftRole(current, id));
   }
-  if (preview) return <main className="script-editor">
-    <header><h1>Charakterblatt</h1><button onClick={() => setPreview(false)}>Zurück zum Editor</button></header>
-    <Suspense fallback={<p role="status">Charakterblatt wird geladen …</p>}><ScriptPreview draft={draft}/></Suspense>
-  </main>;
   return <main className="script-editor">
     <header><h1>Script-Editor</h1>
       <label>Gespeicherte Scripts <select value={draft.id} onChange={event => {
@@ -176,9 +170,11 @@ function Editor({template}: {template: ScriptFile}) {
         </option>)}
       </select></label>
       <button onClick={() => {
-      newDraft();
-      setOpenCategory(undefined);
-    }}>Neues Script</button><button onClick={() => setPreview(true)}>PDF-Vorschau</button></header>
+        newDraft();
+        setOpenCategory(undefined);
+      }}>Neues Script</button>
+      <ScriptExport draft={draft}/>
+    </header>
     {error && <p role="alert">{error}</p>}
     <div className={openCategory ? 'workspace with-catalog' : 'workspace'}>
       {openCategory && <CharacterCatalog roleIds={draft.roleIds} category={category} onCategoryChange={setCategory}
