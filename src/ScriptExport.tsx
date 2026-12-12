@@ -1,4 +1,5 @@
-import {useRef, useState} from 'react';
+import {useState} from 'react';
+import {ActionDropdown} from './ActionDropdown';
 import {draftToScriptFile, ScriptDraft} from './scriptDraft';
 
 function download(blob: Blob, name: string, format: 'json' | 'pdf') {
@@ -22,18 +23,10 @@ const errors = {
 };
 
 export function ScriptExport({draft}: {draft: ScriptDraft}) {
-  const trigger = useRef<HTMLButtonElement>(null);
-  const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{role: 'alert' | 'status'; text: string}>();
 
-  function close() {
-    setOpen(false);
-    trigger.current?.focus();
-  }
-
   async function exportDraft(action: keyof typeof errors) {
-    close();
     setBusy(true);
     try {
       if (action === 'pdf') {
@@ -56,22 +49,11 @@ export function ScriptExport({draft}: {draft: ScriptDraft}) {
   }
 
   return <>
-    <div className="script-export" onBlur={event => {
-      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-    }} onKeyDown={event => {
-      if (open && event.key === 'Escape') close();
-    }}>
-      <button ref={trigger} disabled={busy} aria-expanded={open} onClick={() => {
-        trigger.current?.focus();
-        setMessage(undefined);
-        setOpen(!open);
-      }}>Export <span aria-hidden="true">▾</span></button>
-      {open && <div className="export-options" role="group" aria-label="Export" onMouseDown={e => e.preventDefault()}>
-        <button onClick={() => exportDraft('json')}>JSON als Datei</button>
-        <button onClick={() => exportDraft('pdf')}>PDF als Datei</button>
-        <button onClick={() => exportDraft('copy')}>JSON in die Zwischenablage</button>
-      </div>}
-    </div>
-    {message && <span className="export-message" role={message.role}>{message.text}</span>}
+    <ActionDropdown label="Export" busy={busy} onOpen={() => setMessage(undefined)} options={[
+      {label: 'JSON als Datei', run: () => exportDraft('json')},
+      {label: 'PDF als Datei', run: () => exportDraft('pdf')},
+      {label: 'JSON in die Zwischenablage', run: () => exportDraft('copy')},
+    ]}/>
+    {message && <span className="action-message" role={message.role}>{message.text}</span>}
   </>;
 }

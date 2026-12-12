@@ -2,6 +2,7 @@ import {DragEvent, useEffect, useRef, useState} from 'react';
 import {lookupMap, Role, Traveller} from './lookupMap';
 import {groups, moveRole, parseScriptFile, ScriptFile, toggleDraftRole} from './scriptDraft';
 import {useScriptLibrary} from './scriptLibrary';
+import {ActionDropdown} from './ActionDropdown';
 import {ScriptExport} from './ScriptExport';
 
 type Character = Role | Traveller;
@@ -143,34 +144,61 @@ function ScriptImport({onImport}: {onImport: (file: ScriptFile) => void}) {
   const [error, setError] = useState<string>();
   const [reading, setReading] = useState(false);
 
+  function importText(text: string) {
+    let script: ScriptFile;
+    try {
+      script = parseScriptFile(text);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Der Import ist fehlgeschlagen.');
+      return;
+    }
+    onImport(script);
+  }
+
   function readFile(file: File) {
     setError(undefined);
     setReading(true);
     const reader = new FileReader();
     reader.onerror = () => setError('Die Datei konnte nicht gelesen werden.');
     reader.onloadend = () => setReading(false);
-    reader.onload = () => {
-      let script: ScriptFile;
-      try {
-        script = parseScriptFile(String(reader.result));
-      } catch (reason) {
-        setError(reason instanceof Error ? reason.message : 'Der Import ist fehlgeschlagen.');
-        return;
-      }
-      onImport(script);
-    };
+    reader.onload = () => importText(String(reader.result));
     reader.readAsText(file);
   }
 
+  async function readClipboard() {
+    if (!navigator.clipboard?.readText) {
+      setError('Dieser Browser kann hier die Zwischenablage nicht lesen. Bitte eine JSON-Datei auswählen.');
+      return;
+    }
+    setReading(true);
+    let text: string;
+    try {
+      text = await navigator.clipboard.readText();
+    } catch {
+      setError('Zugriff auf die Zwischenablage fehlgeschlagen. Bitte die Browserberechtigung prüfen.');
+      return;
+    } finally {
+      setReading(false);
+    }
+    if (!text.trim()) {
+      setError('Die Zwischenablage ist leer oder enthält keinen Text.');
+      return;
+    }
+    importText(text);
+  }
+
   return <>
-    <button disabled={reading} onClick={() => input.current?.click()}>JSON importieren</button>
+    <ActionDropdown label="Import" busy={reading} onOpen={() => setError(undefined)} options={[
+      {label: 'JSON aus Datei', run: () => input.current?.click()},
+      {label: 'JSON aus der Zwischenablage', run: readClipboard},
+    ]}/>
     <input hidden ref={input} type="file" aria-label="Script-Datei" accept=".json,application/json"
       onChange={event => {
         const file = event.target.files?.[0];
         event.target.value = '';
         if (file) readFile(file);
       }}/>
-    {error && <p role="alert">{error}</p>}
+    {error && <span className="action-message" role="alert">{error}</span>}
   </>;
 }
 

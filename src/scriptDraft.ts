@@ -17,7 +17,7 @@ export function parseScriptFile(text: string): ScriptFile {
   try {
     data = JSON.parse(text);
   } catch {
-    throw new Error('Die Datei enthält kein gültiges JSON.');
+    throw new Error('Der Inhalt ist kein gültiges JSON.');
   }
   if (!Array.isArray(data)) throw new Error('Das Script muss ein JSON-Array sein.');
   const [meta, ...roles] = data;

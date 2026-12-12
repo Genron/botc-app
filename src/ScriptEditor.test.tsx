@@ -34,9 +34,10 @@ function uploadScript(text: string) {
 
 test('öffnet eine Projektdatei separat und behält die Auswahl nach dem Neuladen', async () => {
   const view = render(<App/>);
-  const button = await screen.findByRole('button', {name: 'JSON importieren'});
+  const button = await screen.findByRole('button', {name: 'Import'});
   const picker = jest.spyOn(screen.getByLabelText('Script-Datei'), 'click');
   userEvent.click(button);
+  userEvent.click(screen.getByText('JSON aus Datei'));
   expect(picker).toHaveBeenCalled();
   picker.mockRestore();
   const text = readFileSync(join(__dirname, '../public/assets/scripts/No Dashii or not to be.json'), 'utf8');
@@ -54,6 +55,74 @@ test('öffnet eine Projektdatei separat und behält die Auswahl nach dem Neulade
   expect(options).toHaveLength(2);
   userEvent.selectOptions(selection, options[0]);
   expect(screen.getByLabelText('Scriptname')).toHaveValue(template[0].name);
+});
+
+test('behält beim Abbruch der Dateiauswahl den bearbeiteten Entwurf', async () => {
+  await openEditor();
+  fireEvent.change(screen.getByLabelText('Scriptname'), {target: {value: 'Mein Entwurf'}});
+  const saved = localStorage.getItem('botc.scriptLibrary');
+  userEvent.click(screen.getByRole('button', {name: 'Import'}));
+  userEvent.click(screen.getByText('JSON aus Datei'));
+  fireEvent.change(screen.getByLabelText('Script-Datei'), {target: {files: []}});
+  expect(screen.getByLabelText('Scriptname')).toHaveValue('Mein Entwurf');
+  expect(localStorage.getItem('botc.scriptLibrary')).toBe(saved);
+  expect(screen.queryByRole('alert')).toBeNull();
+});
+
+describe('Import aus der Zwischenablage', () => {
+  const readText = jest.fn<Promise<string>, []>();
+  beforeEach(() => {
+    Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {readText}});
+  });
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'clipboard');
+  });
+
+  test('öffnet per Tastatur ein eigenes gespeichertes Script und übernimmt die alte Pit-Hag-ID', async () => {
+    const view = render(<App/>);
+    const button = await screen.findByRole('button', {name: 'Import'});
+    const meta = {id: '_meta', name: 'Über Nacht', author: 'Bärbel'};
+    readText.mockResolvedValueOnce(JSON.stringify([meta, 'pit-hag']));
+    userEvent.click(button);
+    const options = within(screen.getByRole('group', {name: 'Import'})).getAllByRole('button');
+    expect(options.map(option => option.textContent)).toEqual(['JSON aus Datei', 'JSON aus der Zwischenablage']);
+    userEvent.tab();
+    userEvent.tab();
+    expect(options[1]).toHaveFocus();
+    userEvent.keyboard('{Enter}');
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    await screen.findByDisplayValue(meta.name);
+    view.unmount();
+    render(<App/>);
+    await screen.findByDisplayValue(meta.name);
+    expect(screen.getByLabelText('Autor')).toHaveValue(meta.author);
+    expect(screen.getByLabelText(lookupMap.pithag.title + ' entfernen')).toBeVisible();
+    const selection = screen.getByLabelText('Gespeicherte Scripts');
+    const drafts = within(selection).getAllByRole('option');
+    expect(drafts).toHaveLength(2);
+    userEvent.selectOptions(selection, drafts[0]);
+    expect(screen.getByLabelText('Scriptname')).toHaveValue(template[0].name);
+  });
+
+  test.each<[string | null, RegExp]>([
+    [null, /Zugriff auf die Zwischenablage fehlgeschlagen/],
+    ['   ', /Zwischenablage ist leer/],
+    ['[', /kein gültiges JSON/],
+    [JSON.stringify([template[0], 'unbekannt']), /Unbekannte Rolle „unbekannt“/],
+  ])('erhält Entwurf und Bibliothek bei fehlgeschlagenem Einlesen von %s', async (text, message) => {
+    await openEditor();
+    if (text === null) readText.mockRejectedValueOnce(new Error('denied'));
+    else readText.mockResolvedValueOnce(text);
+    userEvent.click(screen.getByLabelText('Imp entfernen'));
+    const saved = localStorage.getItem('botc.scriptLibrary');
+    const button = screen.getByRole('button', {name: 'Import'});
+    userEvent.click(button);
+    userEvent.click(screen.getByText('JSON aus der Zwischenablage'));
+    expect(await screen.findByRole('alert')).toHaveTextContent(message);
+    expect(button).toBeEnabled();
+    expect(screen.queryByLabelText('Imp entfernen')).toBeNull();
+    expect(localStorage.getItem('botc.scriptLibrary')).toBe(saved);
+  });
 });
 
 test.each<[string, RegExp]>([
