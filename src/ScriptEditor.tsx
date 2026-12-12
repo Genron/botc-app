@@ -80,7 +80,7 @@ function CharacterCatalog({roleIds, category, focusOnOpen, onCategoryChange, onT
           <h3>{title}</h3>
           {roles.map(role => <button className="catalog-role" key={role.id}
             aria-pressed={roleIds.includes(role.id)} onClick={() => onToggle(role.id)}>
-            {role.icon && <img src={role.icon} alt="" loading="lazy"/>}
+            {role.icon && <img src={process.env.PUBLIC_URL + role.icon} alt="" loading="lazy"/>}
             {role.title}{roleIds.includes(role.id) && <span aria-hidden="true">✓</span>}
           </button>)}
         </div>;
@@ -149,7 +149,7 @@ function ScriptRoster({roleIds, openCategory, onCatalogToggle, onRemove, onMove}
               setDragged(role);
             }} onDragEnd={endDrag}
             aria-label={`${role.title} entfernen`} onClick={() => onRemove(role.id)}>
-            <span className="token">{role.icon && <img src={role.icon} alt="" draggable={false}/>}</span>
+            <span className="token">{role.icon && <img src={process.env.PUBLIC_URL + role.icon} alt="" draggable={false}/>}</span>
             <span><strong>{role.title}</strong><span className="ability">{role.description}</span></span>
           </button>
         </li>)}</ul>
