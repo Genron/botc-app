@@ -1,4 +1,4 @@
-import {DragEvent, useEffect, useRef, useState} from 'react';
+import {DragEvent, useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {lookupMap, Role, Traveller} from './lookupMap';
 import {groups, moveRole, parseScriptFile, ScriptFile, toggleDraftRole} from './scriptDraft';
 import {useScriptLibrary} from './scriptLibrary';
@@ -207,10 +207,16 @@ function scriptLabel(name: string) {
 }
 
 function Editor({template}: {template: ScriptFile}) {
-  const {draft, drafts, updateDraft, newDraft, selectDraft, error} = useScriptLibrary(template);
+  const {draft, drafts, updateDraft, newDraft, selectDraft, deleteDraft, error} = useScriptLibrary(template);
   const [openCategory, setOpenCategory] = useState<Character['type']>();
   const [category, setCategory] = useState<RoleFilter>('all');
+  const [deleteCandidate, setDeleteCandidate] = useState<{id: string; name: string}>();
+  const deleteDialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
+  useLayoutEffect(() => {
+    if (deleteCandidate) deleteDialog.current?.showModal();
+  }, [deleteCandidate]);
+
   function toggleCatalog(type: Character['type'], button: HTMLButtonElement) {
     if (openCategory === type) {
       closeCatalog();
@@ -242,12 +248,26 @@ function Editor({template}: {template: ScriptFile}) {
         newDraft();
         setOpenCategory(undefined);
       }}>Neues Script</button>
+      <button aria-haspopup="dialog" onClick={() => {
+        setDeleteCandidate({id: draft.id, name: scriptLabel(draft.name)});
+      }}>Script löschen</button>
       <ScriptImport onImport={file => {
         newDraft(file);
         setOpenCategory(undefined);
       }}/>
       <ScriptExport key={draft.id} draft={draft}/>
     </header>
+    <dialog ref={deleteDialog} className="delete-script-dialog" aria-labelledby="delete-script-title"
+      onClose={() => setDeleteCandidate(undefined)}>
+      <h2 id="delete-script-title">Script „{deleteCandidate?.name}“ löschen?</h2>
+      <div className="delete-script-actions">
+        <button onClick={() => deleteDialog.current?.close()}>Abbrechen</button>
+        <button onClick={() => {
+          deleteDialog.current?.close();
+          if (deleteCandidate && deleteDraft(deleteCandidate.id)) setOpenCategory(undefined);
+        }}>Script löschen</button>
+      </div>
+    </dialog>
     {error && <p role="alert">{error}</p>}
     <div className={openCategory ? 'workspace with-catalog' : 'workspace'}>
       {openCategory && <CharacterCatalog roleIds={draft.roleIds} category={category} onCategoryChange={setCategory}

@@ -23,6 +23,15 @@ body { margin: 0; background: #eeebe5; color: #2e271f; }
 .script-editor button { cursor: pointer; background: #fff; border: 1px solid var(--coffee); padding: .4rem .8rem; border-radius: .25rem; }
 .script-editor button:hover { background: #f1ebde; }
 .script-editor :focus-visible { outline: 3px solid #346b93; outline-offset: -3px; }
+.delete-script-dialog {
+  max-width: min(32rem, calc(100% - 2rem)); padding: 1.25rem; overflow-wrap: anywhere;
+  background: #fff; color: inherit; border: 1px solid var(--coffee); border-radius: .35rem;
+}
+.delete-script-dialog::backdrop { background: #2e271f66; }
+.delete-script-dialog h2 { margin: 0 0 1rem; font-size: 1.15rem; }
+.delete-script-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .5rem; }
+.script-editor .delete-script-actions button:last-child { color: #fff; background: #97382c; border-color: #97382c; }
+.script-editor .delete-script-actions button:last-child:hover { background: #7c2d23; }
 .workspace { display: flex; align-items: flex-start; }
 .sheet { width: min(100%, 76rem); min-width: 0; margin: 1rem auto; padding: clamp(1rem, 3vw, 3rem); background: white; }
 .metadata { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }

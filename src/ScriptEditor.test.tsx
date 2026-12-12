@@ -269,6 +269,115 @@ test('speichert gleichnamige Scripts unabhängig und stellt das zuletzt aktive S
   expect(screen.getByRole('button', {name: 'Imp entfernen'})).toBeVisible();
 });
 
+describe('Script löschen', () => {
+  const storageKey = 'botc.scriptLibrary';
+
+  beforeAll(() => {
+    // JSDOM stellt die modalen Dialogmethoden noch nicht bereit.
+    Object.defineProperties(HTMLDialogElement.prototype, {
+      showModal: {configurable: true, value(this: HTMLDialogElement) { this.open = true; }},
+      close: {configurable: true, value(this: HTMLDialogElement) {
+        this.open = false;
+        this.dispatchEvent(new Event('close'));
+      }},
+    });
+  });
+
+  afterAll(() => {
+    Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal');
+    Reflect.deleteProperty(HTMLDialogElement.prototype, 'close');
+  });
+
+  function confirmDeletion(name: string) {
+    userEvent.click(screen.getByRole('button', {name: 'Script löschen'}));
+    return within(screen.getByRole('dialog', {name: `Script „${name}“ löschen?`}));
+  }
+
+  test('zeigt den Scriptnamen und erhält bei Abbrechen die Auswahl und Bibliothek', async () => {
+    await openEditor();
+    userEvent.click(screen.getByRole('button', {name: 'Neues Script'}));
+    fireEvent.change(screen.getByLabelText('Scriptname'), {target: {value: 'Nachtwache'}});
+    const saved = localStorage.getItem(storageKey);
+    const dialog = confirmDeletion('Nachtwache');
+    userEvent.click(dialog.getByRole('button', {name: 'Abbrechen'}));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByLabelText('Scriptname')).toHaveValue('Nachtwache');
+    expect(localStorage.getItem(storageKey)).toBe(saved);
+  });
+
+  test('löscht nur die aktive ID und lädt nach dem Neuladen das gleichnamige verbleibende Script', async () => {
+    const view = render(<App/>);
+    const author = await screen.findByLabelText('Autor');
+    fireEvent.change(author, {target: {value: 'Mara'}});
+    const kept = JSON.parse(localStorage.getItem(storageKey)!).drafts[0];
+    userEvent.click(screen.getByRole('button', {name: 'Neues Script'}));
+    expect(author).toHaveValue(template[0].author);
+
+    userEvent.click(confirmDeletion(template[0].name).getByRole('button', {name: 'Script löschen'}));
+    expect(author).toHaveValue('Mara');
+    expect(JSON.parse(localStorage.getItem(storageKey)!)).toEqual({version: 1, activeId: kept.id, drafts: [kept]});
+
+    view.unmount();
+    render(<App/>);
+    expect(await screen.findByLabelText('Autor')).toHaveValue('Mara');
+    expect(scriptOptions(template[0].name)).toHaveLength(1);
+  });
+
+  test('speichert nach dem Löschen des letzten Scripts einen neuen Trouble-Brewing-Entwurf', async () => {
+    const view = render(<App/>);
+    const name = await screen.findByLabelText('Scriptname');
+    fireEvent.change(name, {target: {value: ''}});
+    userEvent.click(screen.getByRole('button', {name: 'Imp entfernen'}));
+    const deletedId = JSON.parse(localStorage.getItem(storageKey)!).activeId;
+
+    userEvent.click(confirmDeletion('Ohne Namen').getByRole('button', {name: 'Script löschen'}));
+    const saved = JSON.parse(localStorage.getItem(storageKey)!);
+    expect(saved.activeId).not.toBe(deletedId);
+    expect(saved.drafts).toEqual([{
+      id: saved.activeId, name: template[0].name, author: template[0].author, roleIds: sortRoleIds(template.slice(1) as string[]),
+    }]);
+    view.unmount();
+    render(<App/>);
+    expect(await screen.findByLabelText('Scriptname')).toHaveValue(template[0].name);
+    expect(screen.getByRole('button', {name: 'Imp entfernen'})).toBeVisible();
+  });
+
+  test('behält Script und Auswahl bei einem fehlgeschlagenen Schreibzugriff und erlaubt einen erneuten Versuch', async () => {
+    await openEditor();
+    fireEvent.change(screen.getByLabelText('Scriptname'), {target: {value: 'Nachtwache'}});
+    const saved = localStorage.getItem(storageKey);
+    const write = jest.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
+      throw new DOMException('Quota exceeded', 'QuotaExceededError');
+    });
+    try {
+      userEvent.click(confirmDeletion('Nachtwache').getByRole('button', {name: 'Script löschen'}));
+      expect(screen.getByRole('alert')).toHaveTextContent('Das Script konnte nicht gelöscht werden. Der lokale Browserspeicher ist voll oder gesperrt.');
+      expect(screen.getByLabelText('Scriptname')).toHaveValue('Nachtwache');
+      expect(localStorage.getItem(storageKey)).toBe(saved);
+
+      userEvent.click(confirmDeletion('Nachtwache').getByRole('button', {name: 'Script löschen'}));
+      expect(screen.queryByRole('alert')).toBeNull();
+      expect(screen.getByLabelText('Scriptname')).toHaveValue(template[0].name);
+    } finally {
+      write.mockRestore();
+    }
+  });
+
+  test('überschreibt eine zwischenzeitlich von einem anderen Tab gespeicherte Bibliothek nicht', async () => {
+    await openEditor();
+    const dialog = confirmDeletion(template[0].name);
+    const saved = JSON.parse(localStorage.getItem(storageKey)!);
+    saved.drafts[0].author = 'Mara';
+    const external = JSON.stringify(saved);
+    localStorage.setItem(storageKey, external);
+
+    userEvent.click(dialog.getByRole('button', {name: 'Script löschen'}));
+    expect(screen.getByRole('alert')).toHaveTextContent('Die Bibliothek wurde in einem anderen Tab geändert.');
+    expect(screen.getByLabelText('Autor')).toHaveValue(template[0].author);
+    expect(localStorage.getItem(storageKey)).toBe(external);
+  });
+});
+
 test.each([
   [template[0].name, 'Script auswählen'],
   ['Import', 'Import'],

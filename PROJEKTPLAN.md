@@ -21,18 +21,13 @@ Für Dateien und Zwischenablage verwenden JSON-Import und JSON-Export dasselbe S
 
 ## Tickets in Umsetzungsreihenfolge
 
-**Als Nächstes folgt Ticket 8.**
-
-### Offene Tickets
-
-| Priorität | Status | Ticket | Abnahmekriterien |
-| --- | --- | --- | --- |
-| Mittel | Offen | 8. Gespeicherte Scripts löschen | „Script löschen“ fragt unter Angabe des Scriptnamens nach einer Bestätigung. „Abbrechen“ lässt die Bibliothek und die Auswahl unverändert. Nach Bestätigung entfernt die App nur das aktive Script anhand seiner ID. Gleichnamige Scripts bleiben erhalten. Der Editor öffnet ein verbleibendes Script oder nach dem Löschen des letzten Scripts einen neuen Entwurf auf Basis von Trouble Brewing. Nach dem Neuladen bleibt das gelöschte Script entfernt und die neue Auswahl aktiv. Bei einem Speicherfehler bleibt das Script erhalten und eine Meldung erklärt den Fehler. |
+Alle geplanten Tickets für den Script-Editor sind umgesetzt.
 
 ### Umgesetzte Tickets
 
 | Priorität | Status | Ticket | Abnahmekriterien |
 | --- | --- | --- | --- |
+| Mittel | Umgesetzt | 8. Gespeicherte Scripts löschen | „Script löschen“ fragt unter Angabe des Scriptnamens nach einer Bestätigung. „Abbrechen“ lässt die Bibliothek und die Auswahl unverändert. Nach Bestätigung entfernt die App nur das aktive Script anhand seiner ID. Gleichnamige Scripts bleiben erhalten. Der Editor öffnet ein verbleibendes Script oder nach dem Löschen des letzten Scripts einen neuen Entwurf auf Basis von Trouble Brewing. Nach dem Neuladen bleibt das gelöschte Script entfernt und die neue Auswahl aktiv. Bei einem Speicherfehler bleibt das Script erhalten und eine Meldung erklärt den Fehler. |
 | Hoch | Umgesetzt | 7. Gesamtablauf abnehmen | Ein Projekt-Script über „Import“ → „JSON aus Datei“ öffnen, eine Rolle ändern, die Seite neu laden und über „Export“ → „PDF als Datei“ herunterladen. Im A4-Blatt Namen und Fähigkeiten, beide Nachtfolgen, Seitenumbrüche, Icons und Umlaute prüfen. JSON über Datei und Zwischenablage jeweils exportieren und wieder importieren. Beide Kopien enthalten Name, Autor und aktuelle Besetzung. Beide Dropdowns lassen sich per Tastatur bedienen. Jest und Produktionsbuild laufen erfolgreich durch. |
 | Mittel | Umgesetzt | 10. Nummerierung aus der Script-Auswahl entfernen | Die Script-Auswahl hat dieselbe Gestaltung wie Import und Export. Sie zeigt ohne zusätzliche Beschriftung nur den Scriptnamen oder „Ohne Namen“. Zahlen im Scriptnamen bleiben erhalten. Gleichnamige Entwürfe bleiben über ihre lokalen IDs getrennt auswählbar. |
 | Hoch | Umgesetzt | 12. Import-Button durch Dropdown ersetzen | „Import“ bietet in dieser Reihenfolge „JSON aus Datei“ und „JSON aus der Zwischenablage“. Die erste Option öffnet die bestehende Dateiauswahl. Beide Wege verwenden die Prüfung aus Ticket 5 und öffnen gültiges JSON als eigenes gespeichertes Script. Bei leerer Zwischenablage, verweigertem Zugriff oder ungültigen Daten erklärt eine Meldung den Grund. Fehler und Abbruch lassen den aktiven Entwurf und die Bibliothek unverändert. |
