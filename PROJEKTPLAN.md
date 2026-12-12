@@ -21,19 +21,19 @@ Für Dateien und Zwischenablage verwenden JSON-Import und JSON-Export dasselbe S
 
 ## Tickets in Umsetzungsreihenfolge
 
-**Als Nächstes folgt Ticket 7.** Die Abnahme umfasst den vollständigen Ablauf von der Script-Auswahl bis zum Export und erneuten Import.
+**Als Nächstes folgt Ticket 8.**
 
 ### Offene Tickets
 
 | Priorität | Status | Ticket | Abnahmekriterien |
 | --- | --- | --- | --- |
-| Hoch | Offen | 7. Gesamtablauf abnehmen | Ein Projekt-Script über „Import“ → „JSON aus Datei“ öffnen, eine Rolle ändern, die Seite neu laden und über „Export“ → „PDF als Datei“ herunterladen. Im A4-Blatt Namen und Fähigkeiten, beide Nachtfolgen, Seitenumbrüche, Icons und Umlaute prüfen. JSON über Datei und Zwischenablage jeweils exportieren und wieder importieren. Beide Kopien enthalten Name, Autor und aktuelle Besetzung. Beide Dropdowns lassen sich per Tastatur bedienen. Jest und Produktionsbuild laufen erfolgreich durch. |
 | Mittel | Offen | 8. Gespeicherte Scripts löschen | „Script löschen“ fragt unter Angabe des Scriptnamens nach einer Bestätigung. „Abbrechen“ lässt die Bibliothek und die Auswahl unverändert. Nach Bestätigung entfernt die App nur das aktive Script anhand seiner ID. Gleichnamige Scripts bleiben erhalten. Der Editor öffnet ein verbleibendes Script oder nach dem Löschen des letzten Scripts einen neuen Entwurf auf Basis von Trouble Brewing. Nach dem Neuladen bleibt das gelöschte Script entfernt und die neue Auswahl aktiv. Bei einem Speicherfehler bleibt das Script erhalten und eine Meldung erklärt den Fehler. |
 
 ### Umgesetzte Tickets
 
 | Priorität | Status | Ticket | Abnahmekriterien |
 | --- | --- | --- | --- |
+| Hoch | Umgesetzt | 7. Gesamtablauf abnehmen | Ein Projekt-Script über „Import“ → „JSON aus Datei“ öffnen, eine Rolle ändern, die Seite neu laden und über „Export“ → „PDF als Datei“ herunterladen. Im A4-Blatt Namen und Fähigkeiten, beide Nachtfolgen, Seitenumbrüche, Icons und Umlaute prüfen. JSON über Datei und Zwischenablage jeweils exportieren und wieder importieren. Beide Kopien enthalten Name, Autor und aktuelle Besetzung. Beide Dropdowns lassen sich per Tastatur bedienen. Jest und Produktionsbuild laufen erfolgreich durch. |
 | Mittel | Umgesetzt | 10. Nummerierung aus der Script-Auswahl entfernen | Die Script-Auswahl hat dieselbe Gestaltung wie Import und Export. Sie zeigt ohne zusätzliche Beschriftung nur den Scriptnamen oder „Ohne Namen“. Zahlen im Scriptnamen bleiben erhalten. Gleichnamige Entwürfe bleiben über ihre lokalen IDs getrennt auswählbar. |
 | Hoch | Umgesetzt | 12. Import-Button durch Dropdown ersetzen | „Import“ bietet in dieser Reihenfolge „JSON aus Datei“ und „JSON aus der Zwischenablage“. Die erste Option öffnet die bestehende Dateiauswahl. Beide Wege verwenden die Prüfung aus Ticket 5 und öffnen gültiges JSON als eigenes gespeichertes Script. Bei leerer Zwischenablage, verweigertem Zugriff oder ungültigen Daten erklärt eine Meldung den Grund. Fehler und Abbruch lassen den aktiven Entwurf und die Bibliothek unverändert. |
 | Hoch | Umgesetzt | 11. Export-Button durch Dropdown ersetzen | „Export“ bietet in dieser Reihenfolge „JSON als Datei“, „PDF als Datei“ und „JSON in die Zwischenablage“. Beide Downloads verwenden den Scriptnamen und die passende Endung `.json` oder `.pdf`. Der direkte PDF-Download behält die Druckreihenfolge bei. Beide JSON-Optionen liefern denselben importierbaren Inhalt des aktuellen Entwurfs. Kopieren meldet Erfolg oder einen fehlgeschlagenen Zugriff. Der Editor bleibt geöffnet. |
@@ -44,3 +44,10 @@ Für Dateien und Zwischenablage verwenden JSON-Import und JSON-Export dasselbe S
 | Hoch | Umgesetzt | 2. Script erstellen und bearbeiten | Ein neues Script übernimmt Name, Autor und Rollen aus Trouble Brewing. Name und Autor sind editierbar. Das Plus jeder Kategorie schaltet den Katalog um. Jeder Klick auf eine Rolle dort wechselt ihre Zugehörigkeit. Die Zielmengen sind 13 Dorfbewohner, 4 Aussenseiter, 4 Handlanger und 4 Monster. Reisende werden separat gezählt. Ein Klick auf die Rolle in der Mitte entfernt sie. Beide Aktionen funktionieren per Tastatur, mit Reisenden und mit Rollen ohne Icon. |
 | Mittel | Umgesetzt | 3. Rollen per Drag-and-drop im PDF anordnen | In der Besetzung lässt sich eine Rolle innerhalb ihrer Kategorie vor oder hinter eine andere ziehen. Nach dem Ablegen zeigt der Editor die neue Reihenfolge. Das A4-Charakterblatt übernimmt sie: Wird etwa der Koch vor den Bibliothekar gezogen, erscheint er im PDF vor ihm. Die Script-JSON bleibt alphabetisch sortiert, beide Nachtfolgen folgen weiterhin den Nachträngen. |
 | Hoch | Umgesetzt | 4. Lokale Script-Bibliothek | Änderungen werden automatisch gespeichert. Zwei gleichnamige Scripts lassen sich unabhängig bearbeiten. Nach dem Neuladen erscheint das zuletzt aktive Script samt Änderungen. Bei einem Speicherfehler bleibt der Entwurf im Editor erhalten und eine Meldung erklärt den Fehler. |
+
+### Abnahme von Ticket 7
+
+- Im Chrome-Produktionsbuild „No Dashii or not to be?“ von Genron als Datei importiert, den Koch entfernt und die Seite neu geladen. Der Entwurf blieb mit 21 Rollen aktiv.
+- Das heruntergeladene Charakterblatt hatte zwei A4-Seiten. Rollennamen, Fähigkeiten, Icons, Umlaute und Seitenumbrüche wurden visuell geprüft. Beide Nachtfolgen entsprachen den Projektdaten. Die Djinn-Regel für Marionette und Beschwörer war enthalten.
+- JSON über Datei und Zwischenablage exportiert und wieder importiert. Beide neuen Entwürfe enthielten denselben Namen, Autor und dieselbe Besetzung. Script-Auswahl, Import und Export waren mit Tab und Enter bedienbar.
+- Jest meldete 39 bestandene Tests. Der Produktionsbuild war erfolgreich.
