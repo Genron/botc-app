@@ -1,3 +1,11 @@
+## Auf GitHub Pages veröffentlichen
+
+1. Lege für dieses Repository einen Fine-grained Personal Access Token mit **Contents → Read and write** an. Speichere ihn unter **Settings → Secrets and variables → Actions** als Repository-Secret `PAGES_DEPLOY_TOKEN`. Pushes mit dem integrierten `GITHUB_TOKEN` [lösen keinen Pages-Build aus](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+2. Sobald der Workflow auf `main` liegt, wähle **Actions → GitHub Pages → Run workflow** und den Branch `main`. Nach erfolgreichen Tests und Build legt der Workflow `gh-pages` an oder aktualisiert ihn. Der Branch enthält ausschließlich den Inhalt von `build/` und `.nojekyll`. Manuelle Änderungen dort gehen beim nächsten Lauf verloren.
+3. Wähle nach dem ersten Lauf unter **Settings → Pages → Build and deployment** die Quelle **Deploy from a branch**, den Branch `gh-pages` und den Ordner **/ (root)**. Speichere die Auswahl.
+
+Die App ist dann unter [genron.github.io/blood-on-the-clocktower/](https://genron.github.io/blood-on-the-clocktower/) erreichbar. Für weitere Veröffentlichungen genügt Schritt 2.
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

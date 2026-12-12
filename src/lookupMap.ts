@@ -22,6 +22,10 @@ import wakeOther from "./lookup/othrnights.json";
 import wakeFirst from "./lookup/fstnight.json";
 import jinxes from "./lookup/jinxes.json";
 
+export function canonicalRoleId(id: string): string {
+  return id === 'pit-hag' ? 'pithag' : id;
+}
+
 export interface Role {
   id: string;
   icon?: string;
@@ -97,7 +101,7 @@ function getDjinnRules(roles: Array<Role | Traveller>): DjinnRule[] {
 
 function ToRoles(characters: string[]): [Array<Role | Traveller>, string[]] {
   return characters.reduce((roles: [Array<Role | Traveller>, string[]], character) => {
-    const id = character === 'pit-hag' ? 'pithag' : character;
+    const id = canonicalRoleId(character);
     const role = lookupMap[id];
     if (role) {
       roles[0].push(role);

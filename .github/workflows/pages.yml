@@ -1,0 +1,53 @@
+name: GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --watchAll=false --runInBand
+      - run: npm run build
+        env:
+          PUBLIC_URL: /${{ github.event.repository.name }}
+
+      # A push with GITHUB_TOKEN would not trigger branch-based Pages builds.
+      - name: Publish build to gh-pages
+        working-directory: build
+        env:
+          GH_TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+        run: |
+          : "${GH_TOKEN:?Set the PAGES_DEPLOY_TOKEN repository secret}"
+          test -s index.html
+          touch .nojekyll
+          git init -b gh-pages
+          git config credential.helper '!gh auth git-credential'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code --heads origin gh-pages; then
+            git fetch --depth=1 origin gh-pages
+            git reset --soft FETCH_HEAD
+          fi
+          git add --force --all
+          if ! git diff --cached --quiet; then
+            git commit -m "Deploy $GITHUB_SHA"
+            git push origin HEAD:gh-pages
+          fi

@@ -8,7 +8,7 @@ const keepWholeWord = (word: string) => [word];
 export function Role(props: { icon?: string, title: string, description: string, isEvil?: boolean, hasDjinnRule?: boolean }) {
   return (
     <View style={styles.roleContainer}>
-      {props.icon ? <Image src={props.icon} style={styles.roleIcon}/> : <View style={styles.roleIcon}/>}
+      {props.icon ? <Image src={process.env.PUBLIC_URL + props.icon} style={styles.roleIcon}/> : <View style={styles.roleIcon}/>}
       <View style={styles.roleTextContent}>
         <View style={styles.roleHeading}>
           <Text style={props.isEvil === true ? styles.roleTitleEvil : props.isEvil === false ? styles.roleTitleGood : styles.roleTitleNeutral}>
@@ -69,7 +69,7 @@ function NightColumn({title, entries, reverse = false}: {title: string, entries:
         if (isMonster && entries[index + 1]?.type === 'demon') return null;
 
         const grouped = isMonster && entries[index - 1]?.type === 'demon';
-        const icon = !grouped && entry.icon ? <Image src={entry.icon} style={styles.roleIconSmall}/> : <View style={styles.roleIconSmall}/>;
+        const icon = !grouped && entry.icon ? <Image src={process.env.PUBLIC_URL + entry.icon} style={styles.roleIconSmall}/> : <View style={styles.roleIconSmall}/>;
         const name = <Text>{grouped ? 'Monster' : entry.title}</Text>;
 
         return (
@@ -82,12 +82,13 @@ function NightColumn({title, entries, reverse = false}: {title: string, entries:
   );
 }
 
-export function Section(props: PropsWithChildren<{ title: string }>) {
+export function Section(props: PropsWithChildren<{ title: string; columnFirst?: boolean }>) {
   const cells = React.Children.toArray(props.children);
-  const rows = Array.from({length: Math.ceil(cells.length / 2)}, (_, row) => cells.slice(row * 2, row * 2 + 2));
-  const [firstRow, ...remainingRows] = rows.map((rowCells, row) => (
+  const rowCount = Math.ceil(cells.length / 2);
+  const [firstRow, ...remainingRows] = Array.from({length: rowCount}, (_, row) => (
     <View key={row} style={styles.roleGridRow} wrap={false}>
-      {rowCells}
+      {props.columnFirst ? cells[row] : cells[2 * row]}
+      {props.columnFirst ? cells[row + rowCount] : cells[2 * row + 1]}
     </View>
   ));
 
