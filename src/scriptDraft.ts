@@ -12,6 +12,33 @@ export interface ScriptDraft {
 
 export type ScriptFile = [{id: '_meta'; name: string; author: string}, ...string[]];
 
+export function parseScriptFile(text: string): ScriptFile {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error('Die Datei enthält kein gültiges JSON.');
+  }
+  if (!Array.isArray(data)) throw new Error('Das Script muss ein JSON-Array sein.');
+  const [meta, ...roles] = data;
+  if (meta?.id !== '_meta' || typeof meta.name !== 'string' || typeof meta.author !== 'string') {
+    throw new Error('Der erste Eintrag muss die ID „_meta“ sowie „name“ und „author“ als Text enthalten.');
+  }
+  const ids = new Set<string>();
+  roles.forEach((role, index) => {
+    if (typeof role !== 'string' || !role.trim()) {
+      throw new Error(`Eintrag ${index + 2} muss eine Rollen-ID als Text enthalten.`);
+    }
+    const id = canonicalRoleId(role);
+    if (!Object.prototype.hasOwnProperty.call(lookupMap, id)) {
+      throw new Error(`Unbekannte Rolle „${role}“.`);
+    }
+    if (ids.has(id)) throw new Error(`Die Rolle „${id}“ kommt mehrfach vor.`);
+    ids.add(id);
+  });
+  return [meta, ...Array.from(ids)];
+}
+
 export const groups: {type: (Role | Traveller)['type']; title: string; target?: number}[] = [
   {type: 'townsfolk', title: 'Dorfbewohner', target: 13},
   {type: 'outsider', title: 'Aussenseiter', target: 4},

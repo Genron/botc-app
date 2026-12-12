@@ -28,6 +28,61 @@ async function openEditor(category = 'Monster') {
   return screen.findByRole('button', {name: category + ' hinzufügen'});
 }
 
+function uploadScript(text: string) {
+  userEvent.upload(screen.getByLabelText('Script-Datei'), new File([text], 'script.json', {type: 'application/json'}));
+}
+
+test('öffnet eine Projektdatei separat und behält die Auswahl nach dem Neuladen', async () => {
+  const view = render(<App/>);
+  const button = await screen.findByRole('button', {name: 'JSON importieren'});
+  const picker = jest.spyOn(screen.getByLabelText('Script-Datei'), 'click');
+  userEvent.click(button);
+  expect(picker).toHaveBeenCalled();
+  picker.mockRestore();
+  const text = readFileSync(join(__dirname, '../public/assets/scripts/No Dashii or not to be.json'), 'utf8');
+  const [meta, ...roles]: ScriptFile = JSON.parse(text);
+  uploadScript(text);
+  await screen.findByDisplayValue(meta.name);
+  expect(screen.getByLabelText('Autor')).toHaveValue(meta.author);
+  expect(screen.getAllByRole('button', {name: / entfernen$/}).map(b => b.getAttribute('aria-label')))
+    .toEqual(roles.map(id => lookupMap[id].title + ' entfernen'));
+  view.unmount();
+  render(<App/>);
+  await screen.findByDisplayValue(meta.name);
+  const selection = screen.getByLabelText('Gespeicherte Scripts');
+  const options = within(selection).getAllByRole('option');
+  expect(options).toHaveLength(2);
+  userEvent.selectOptions(selection, options[0]);
+  expect(screen.getByLabelText('Scriptname')).toHaveValue(template[0].name);
+});
+
+test.each<[string, RegExp]>([
+  ['[', /kein gültiges JSON/],
+  ['{}', /JSON-Array/],
+  ['[{"id":"_meta","name":"Test"}]', /author/],
+  [JSON.stringify([template[0], 42]), /Eintrag 2/],
+  [JSON.stringify([template[0], 'constructor']), /Unbekannte Rolle „constructor“/],
+  [JSON.stringify([template[0], 'pit-hag', 'pithag']), /mehrfach/],
+])('erhält den Entwurf bei ungültigem Import %s', async (text, message) => {
+  await openEditor();
+  userEvent.click(screen.getByRole('button', {name: 'Imp entfernen'}));
+  const saved = localStorage.getItem('botc.scriptLibrary');
+  uploadScript(text);
+  expect(await screen.findByRole('alert')).toHaveTextContent(message);
+  expect(screen.queryByRole('button', {name: 'Imp entfernen'})).toBeNull();
+  expect(localStorage.getItem('botc.scriptLibrary')).toBe(saved);
+});
+
+test('öffnet nach einem Fehler eine korrigierte Datei mit alter Pit-Hag-ID', async () => {
+  await openEditor();
+  uploadScript('[]');
+  await screen.findByRole('alert');
+  uploadScript(JSON.stringify([template[0], 'pit-hag']));
+  await screen.findByRole('button', {name: lookupMap.pithag.title + ' entfernen'});
+  expect(screen.queryByRole('alert')).toBeNull();
+  expect(screen.getAllByRole('option')).toHaveLength(2);
+});
+
 test('öffnet Trouble Brewing und setzt Änderungen mit Neues Script auf die vollständige Vorlage zurück', async () => {
   const add = await openEditor();
   expect(screen.queryByRole('complementary')).toBeNull();

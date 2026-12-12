@@ -69,8 +69,8 @@ export function useScriptLibrary(template: ScriptFile) {
     setLibrary(current => ({...current, drafts: current.drafts.map(draft =>
       draft.id === current.activeId ? update(draft) : draft)}));
   }
-  function newDraft() {
-    const draft = createDraft(template);
+  function newDraft(file: ScriptFile = template) {
+    const draft = createDraft(file);
     setLibrary(current => ({...current, activeId: draft.id, drafts: [...current.drafts, draft]}));
   }
   function selectDraft(id: string) {

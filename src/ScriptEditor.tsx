@@ -1,6 +1,6 @@
 import {DragEvent, useEffect, useRef, useState} from 'react';
 import {lookupMap, Role, Traveller} from './lookupMap';
-import {groups, moveRole, ScriptFile, toggleDraftRole} from './scriptDraft';
+import {groups, moveRole, parseScriptFile, ScriptFile, toggleDraftRole} from './scriptDraft';
 import {useScriptLibrary} from './scriptLibrary';
 import {ScriptExport} from './ScriptExport';
 
@@ -138,6 +138,42 @@ function ScriptRoster({roleIds, openCategory, onCatalogToggle, onRemove, onMove}
   </div>;
 }
 
+function ScriptImport({onImport}: {onImport: (file: ScriptFile) => void}) {
+  const input = useRef<HTMLInputElement>(null);
+  const [error, setError] = useState<string>();
+  const [reading, setReading] = useState(false);
+
+  function readFile(file: File) {
+    setError(undefined);
+    setReading(true);
+    const reader = new FileReader();
+    reader.onerror = () => setError('Die Datei konnte nicht gelesen werden.');
+    reader.onloadend = () => setReading(false);
+    reader.onload = () => {
+      let script: ScriptFile;
+      try {
+        script = parseScriptFile(String(reader.result));
+      } catch (reason) {
+        setError(reason instanceof Error ? reason.message : 'Der Import ist fehlgeschlagen.');
+        return;
+      }
+      onImport(script);
+    };
+    reader.readAsText(file);
+  }
+
+  return <>
+    <button disabled={reading} onClick={() => input.current?.click()}>JSON importieren</button>
+    <input hidden ref={input} type="file" aria-label="Script-Datei" accept=".json,application/json"
+      onChange={event => {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+        if (file) readFile(file);
+      }}/>
+    {error && <p role="alert">{error}</p>}
+  </>;
+}
+
 function Editor({template}: {template: ScriptFile}) {
   const {draft, drafts, updateDraft, newDraft, selectDraft, error} = useScriptLibrary(template);
   const [openCategory, setOpenCategory] = useState<Character['type']>();
@@ -173,6 +209,10 @@ function Editor({template}: {template: ScriptFile}) {
         newDraft();
         setOpenCategory(undefined);
       }}>Neues Script</button>
+      <ScriptImport onImport={file => {
+        newDraft(file);
+        setOpenCategory(undefined);
+      }}/>
       <ScriptExport draft={draft}/>
     </header>
     {error && <p role="alert">{error}</p>}

@@ -20,7 +20,7 @@ Import und Export verwenden das vorhandene Scriptformat. Das erste Arrayelement 
 
 ## Tickets in Umsetzungsreihenfolge
 
-**Als Nächstes folgt Ticket 5, der JSON-Import.** Danach wird mit Ticket 7 der vollständige Ablauf vom Import bis zum PDF-Download geprüft.
+**Als Nächstes folgt Ticket 7.** Dabei wird der vollständige Ablauf vom JSON-Import bis zum PDF-Download geprüft.
 
 Das Löschen gespeicherter Scripts folgt mit **mittlerer Priorität**, da es für diesen Ablauf keine Voraussetzung ist.
 
@@ -28,7 +28,6 @@ Das Löschen gespeicherter Scripts folgt mit **mittlerer Priorität**, da es fü
 
 | Priorität | Status | Ticket | Abnahmekriterien |
 | --- | --- | --- | --- |
-| Hoch | Offen | 5. JSON-Datei importieren | Eine gültige Projektdatei wird als eigenes Script geöffnet und gespeichert. Bei ungültigem JSON, falscher Struktur oder unbekannten Rollen nennt die Meldung den Grund. Der bisherige Entwurf bleibt bei einem fehlgeschlagenen Import erhalten. |
 | Hoch | Offen | 7. Gesamtablauf abnehmen | Ein vorhandenes Projekt-Script importieren, eine Rolle ändern, die Seite neu laden und das PDF direkt herunterladen. Im heruntergeladenen A4-Blatt Namen und Fähigkeiten, beide Nachtfolgen, Seitenumbrüche, Icons und Umlaute prüfen. Jest und Produktionsbuild laufen erfolgreich durch. |
 | Mittel | Offen | 8. Gespeicherte Scripts löschen | „Script löschen“ fragt unter Angabe des Scriptnamens nach einer Bestätigung. „Abbrechen“ lässt die Bibliothek und die Auswahl unverändert. Nach Bestätigung entfernt die App nur das aktive Script anhand seiner ID. Gleichnamige Scripts bleiben erhalten. Der Editor öffnet ein verbleibendes Script oder nach dem Löschen des letzten Scripts einen neuen Entwurf auf Basis von Trouble Brewing. Nach dem Neuladen bleibt das gelöschte Script entfernt und die neue Auswahl aktiv. Bei einem Speicherfehler bleibt das Script erhalten und eine Meldung erklärt den Fehler. |
 
@@ -36,6 +35,7 @@ Das Löschen gespeicherter Scripts folgt mit **mittlerer Priorität**, da es fü
 
 | Priorität | Status | Ticket | Abnahmekriterien |
 | --- | --- | --- | --- |
+| Hoch | Umgesetzt | 5. JSON-Datei importieren | Eine gültige Projektdatei wird als eigenes Script geöffnet und gespeichert. Bei ungültigem JSON, falscher Struktur oder unbekannten Rollen nennt die Meldung den Grund. Der bisherige Entwurf bleibt bei einem fehlgeschlagenen Import erhalten. |
 | Höchste | Umgesetzt | 9. PDF-Vorschau durch direkten Download ersetzen | Ein Klick auf „PDF herunterladen“ startet den Download des aktuellen A4-Charakterblatts ohne Vorschau oder neuen Tab. Der vorgeschlagene Dateiname leitet sich vom Scriptnamen ab und endet auf `.pdf`. Der aktive Entwurf bleibt im Editor geöffnet. Nach einer Änderung enthält der nächste Download die aktualisierte Besetzung und Rollenreihenfolge. |
 | Höchste | Umgesetzt | 6. PDF-Erzeugung für den Download absichern | Der Export verwendet die zuletzt bearbeitete Besetzung. Mit `fanggu` und `scarletwoman` enthält das PDF ihre Djinn-Regel. Wird eine der Rollen entfernt, entfällt die Regel beim nächsten Export. |
 | Hoch | Umgesetzt | 1. Script-Entwurf und PDF-Daten | Das heutige Standard-Script `No Dashii or not to be.json` lässt sich in einen Entwurf und zurück überführen. Die Reihenfolge der Rollen bleibt erhalten. `mapToScript` liefert dieselben PDF-Daten wie beim direkten Einlesen. Ein Test deckt den Alias `pit-hag` ab. |
