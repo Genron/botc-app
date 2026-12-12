@@ -1,34 +1,36 @@
 # Projektplan für den Script-Editor
 
-Der Editor soll die Startansicht der Browser-App werden. Spielleitende können ein Script neu anlegen oder als JSON importieren, seine Besetzung bearbeiten und später im selben Browser weiterarbeiten. „PDF herunterladen“ lädt das deutsche A4-Charakterblatt für die aktuelle Besetzung direkt herunter.
+Der Editor soll die Startansicht der Browser-App werden. Spielleitende können ein Script neu anlegen oder als JSON importieren, seine Besetzung bearbeiten und später im selben Browser weiterarbeiten. „Export“ → „PDF als Datei“ lädt das deutsche A4-Charakterblatt für die aktuelle Besetzung direkt herunter.
 
 ## Bedienung und Komponenten
 
 | Komponente | Aufgabe |
 | --- | --- |
 | `ScriptEditor` | Verbindet die Bibliothek mit dem Editor und verwaltet die aktive Script-ID und die Sichtbarkeit des Rollenkatalogs. |
-| `ScriptToolbar` | Bietet die Auswahl gespeicherter Scripts sowie „Neues Script“, „Script löschen“, „JSON importieren“ und „PDF herunterladen“. |
+| `ScriptToolbar` | Zeigt gespeicherte Scripts ohne vorangestellte Nummer und bietet „Neues Script“, „Script löschen“ sowie die Dropdowns „Export“ und „Import“. |
 | `CharacterCatalog` | Zeigt links den deutschen Rollenkatalog aus `lookupMap`, mit Filtern für Rollentyp und Edition sowie einer Suche nach Name und Fähigkeit. Ein Klick fügt die Rolle sofort hinzu, ein weiterer entfernt sie. Bereits enthaltene Rollen sind gekennzeichnet. |
 | `ScriptRoster` | Zeigt in der Mitte Name, Autor und Besetzung. Ein Plus unter jeder Kategorie öffnet den linken Katalog mit passendem Rollentyp. Ein erneuter Klick schließt ihn. Getrennte Rollengruppen zeigen Istmenge, Zielmenge und Abweichung. Ein Klick auf einen Eintrag in der Mitte entfernt diese Rolle. Der zugängliche Buttonname nennt die Aktion, etwa „Imp entfernen“. |
-| `ScriptExport` | Erzeugt aus dem aktuellen Entwurf das `CharacterSheet` als PDF und startet den Download. Der Editor bleibt geöffnet. |
+| `ScriptExport` | Lädt den aktiven Entwurf als JSON-Datei oder als A4-Charakterblatt (`CharacterSheet`) herunter oder kopiert das JSON in die Zwischenablage. |
+| `ScriptImport` | Prüft JSON aus einer Datei oder der Zwischenablage und öffnet es als eigenen Entwurf. |
 
 ## Daten und Export
 
 Jeder Entwurf enthält eine stabile lokale ID, Scriptname, Autor und die nach Kategorie und innerhalb jeder Kategorie alphabetisch nach deutschem Rollennamen sortierte Liste der Rollen-IDs. Dieselbe Reihenfolge gilt für die Script-JSON-Dateien. Dadurch lassen sich auch gleichnamige Scripts getrennt bearbeiten. Die Bibliothek speichert die Entwürfe, eine Formatversion und die zuletzt aktive Script-ID in `localStorage`.
 
-Import und Export verwenden das vorhandene Scriptformat. Das erste Arrayelement enthält `id: "_meta"`, `name` und `author`. Danach folgen die Rollen-IDs als Strings. Beim Import wird der ältere Bezeichner `pit-hag` als `pithag` übernommen. Für das PDF berechnet [mapToScript](src/lookupMap.ts) aus diesem Format die Rollengruppen, beide Nachtfolgen und die aktiven Djinn-Regeln.
+Für Dateien und Zwischenablage verwenden JSON-Import und JSON-Export dasselbe Scriptformat. Die manuelle Druckreihenfolge gilt nur für das PDF. Das erste Arrayelement enthält `id: "_meta"`, `name` und `author`. Danach folgen die Rollen-IDs als Strings. Beim Import wird der ältere Bezeichner `pit-hag` als `pithag` übernommen. Für das PDF berechnet [mapToScript](src/lookupMap.ts) aus diesem Format die Rollengruppen, beide Nachtfolgen und die aktiven Djinn-Regeln.
 
 ## Tickets in Umsetzungsreihenfolge
 
-**Als Nächstes folgt Ticket 7.** Dabei wird der vollständige Ablauf vom JSON-Import bis zum PDF-Download geprüft.
-
-Das Löschen gespeicherter Scripts folgt mit **mittlerer Priorität**, da es für diesen Ablauf keine Voraussetzung ist.
+**Als Nächstes folgen die Tickets 11 und 12.** Beide Dropdowns haben hohe Priorität, damit Ticket 7 den vollständigen Ablauf mit der neuen Bedienung prüft. Die Nummerierung der Script-Auswahl kann unabhängig davon vor der Abnahme entfallen.
 
 ### Offene Tickets
 
 | Priorität | Status | Ticket | Abnahmekriterien |
 | --- | --- | --- | --- |
-| Hoch | Offen | 7. Gesamtablauf abnehmen | Ein vorhandenes Projekt-Script importieren, eine Rolle ändern, die Seite neu laden und das PDF direkt herunterladen. Im heruntergeladenen A4-Blatt Namen und Fähigkeiten, beide Nachtfolgen, Seitenumbrüche, Icons und Umlaute prüfen. Jest und Produktionsbuild laufen erfolgreich durch. |
+| Hoch | Offen | 11. Export-Button durch Dropdown ersetzen | „Export“ bietet in dieser Reihenfolge „JSON als Datei“, „PDF als Datei“ und „JSON in die Zwischenablage“. Beide Downloads verwenden den Scriptnamen und die passende Endung `.json` oder `.pdf`. Der direkte PDF-Download behält die Druckreihenfolge bei. Beide JSON-Optionen liefern denselben importierbaren Inhalt des aktuellen Entwurfs. Kopieren meldet Erfolg oder einen fehlgeschlagenen Zugriff. Der Editor bleibt geöffnet. |
+| Hoch | Offen | 12. Import-Button durch Dropdown ersetzen | „Import“ bietet in dieser Reihenfolge „JSON aus Datei“ und „JSON aus der Zwischenablage“. Die erste Option öffnet die bestehende Dateiauswahl. Beide Wege verwenden die Prüfung aus Ticket 5 und öffnen gültiges JSON als eigenes gespeichertes Script. Bei leerer Zwischenablage, verweigertem Zugriff oder ungültigen Daten erklärt eine Meldung den Grund. Fehler und Abbruch lassen den aktiven Entwurf und die Bibliothek unverändert. |
+| Mittel | Offen | 10. Nummerierung aus der Script-Auswahl entfernen | „Gespeicherte Scripts“ zeigt im geschlossenen und geöffneten Dropdown nur den Scriptnamen oder „Ohne Namen“. Zahlen im Scriptnamen bleiben erhalten. Gleichnamige Entwürfe bleiben über ihre lokalen IDs getrennt auswählbar. |
+| Hoch | Offen | 7. Gesamtablauf abnehmen | Ein Projekt-Script über „Import“ → „JSON aus Datei“ öffnen, eine Rolle ändern, die Seite neu laden und über „Export“ → „PDF als Datei“ herunterladen. Im A4-Blatt Namen und Fähigkeiten, beide Nachtfolgen, Seitenumbrüche, Icons und Umlaute prüfen. JSON über Datei und Zwischenablage jeweils exportieren und wieder importieren. Beide Kopien enthalten Name, Autor und aktuelle Besetzung. Beide Dropdowns lassen sich per Tastatur bedienen. Jest und Produktionsbuild laufen erfolgreich durch. |
 | Mittel | Offen | 8. Gespeicherte Scripts löschen | „Script löschen“ fragt unter Angabe des Scriptnamens nach einer Bestätigung. „Abbrechen“ lässt die Bibliothek und die Auswahl unverändert. Nach Bestätigung entfernt die App nur das aktive Script anhand seiner ID. Gleichnamige Scripts bleiben erhalten. Der Editor öffnet ein verbleibendes Script oder nach dem Löschen des letzten Scripts einen neuen Entwurf auf Basis von Trouble Brewing. Nach dem Neuladen bleibt das gelöschte Script entfernt und die neue Auswahl aktiv. Bei einem Speicherfehler bleibt das Script erhalten und eine Meldung erklärt den Fehler. |
 
 ### Umgesetzte Tickets
