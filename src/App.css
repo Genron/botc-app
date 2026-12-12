@@ -5,7 +5,16 @@ body { margin: 0; background: #eeebe5; color: #2e271f; }
 .script-editor header { padding: .65rem clamp(1rem, 4vw, 4rem); background: #fff; border-bottom: 2px solid var(--straw); }
 .script-editor h1, .catalog-heading h2, .divider, .catalog-list h3 { margin: 0; font-family: Dumbledor, Georgia, serif; }
 .script-editor h1 { margin-right: auto; font-size: 2rem; }
-.script-editor header { flex-wrap: wrap; }
+.script-editor header { flex-wrap: wrap; justify-content: flex-end; }
+.export-message { flex-basis: 100%; text-align: right; }
+.script-export { position: relative; }
+.export-options {
+  position: absolute; right: 0; top: calc(100% + .25rem); z-index: 1;
+  width: max-content; max-width: 90vw; padding: .25rem;
+  background: white; border: 1px solid var(--straw); border-radius: .25rem;
+  box-shadow: 0 .25rem .75rem #2e271f26;
+}
+.script-editor .export-options button { display: block; width: 100%; border: 0; text-align: left; }
 .script-editor header select { max-width: min(20rem, 80vw); font: inherit; }
 .script-editor button, .script-editor input { font: inherit; color: inherit; }
 .script-editor button { cursor: pointer; background: #fff; border: 1px solid var(--coffee); padding: .4rem .8rem; border-radius: .25rem; }

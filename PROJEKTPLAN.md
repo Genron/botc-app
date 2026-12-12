@@ -21,13 +21,12 @@ Für Dateien und Zwischenablage verwenden JSON-Import und JSON-Export dasselbe S
 
 ## Tickets in Umsetzungsreihenfolge
 
-**Als Nächstes folgen die Tickets 11 und 12.** Beide Dropdowns haben hohe Priorität, damit Ticket 7 den vollständigen Ablauf mit der neuen Bedienung prüft. Die Nummerierung der Script-Auswahl kann unabhängig davon vor der Abnahme entfallen.
+**Als Nächstes folgt Ticket 12.** Mit dem Import-Dropdown kann Ticket 7 anschließend den vollständigen Ablauf prüfen. Die Nummerierung der Script-Auswahl kann unabhängig davon vor der Abnahme entfallen.
 
 ### Offene Tickets
 
 | Priorität | Status | Ticket | Abnahmekriterien |
 | --- | --- | --- | --- |
-| Hoch | Offen | 11. Export-Button durch Dropdown ersetzen | „Export“ bietet in dieser Reihenfolge „JSON als Datei“, „PDF als Datei“ und „JSON in die Zwischenablage“. Beide Downloads verwenden den Scriptnamen und die passende Endung `.json` oder `.pdf`. Der direkte PDF-Download behält die Druckreihenfolge bei. Beide JSON-Optionen liefern denselben importierbaren Inhalt des aktuellen Entwurfs. Kopieren meldet Erfolg oder einen fehlgeschlagenen Zugriff. Der Editor bleibt geöffnet. |
 | Hoch | Offen | 12. Import-Button durch Dropdown ersetzen | „Import“ bietet in dieser Reihenfolge „JSON aus Datei“ und „JSON aus der Zwischenablage“. Die erste Option öffnet die bestehende Dateiauswahl. Beide Wege verwenden die Prüfung aus Ticket 5 und öffnen gültiges JSON als eigenes gespeichertes Script. Bei leerer Zwischenablage, verweigertem Zugriff oder ungültigen Daten erklärt eine Meldung den Grund. Fehler und Abbruch lassen den aktiven Entwurf und die Bibliothek unverändert. |
 | Mittel | Offen | 10. Nummerierung aus der Script-Auswahl entfernen | „Gespeicherte Scripts“ zeigt im geschlossenen und geöffneten Dropdown nur den Scriptnamen oder „Ohne Namen“. Zahlen im Scriptnamen bleiben erhalten. Gleichnamige Entwürfe bleiben über ihre lokalen IDs getrennt auswählbar. |
 | Hoch | Offen | 7. Gesamtablauf abnehmen | Ein Projekt-Script über „Import“ → „JSON aus Datei“ öffnen, eine Rolle ändern, die Seite neu laden und über „Export“ → „PDF als Datei“ herunterladen. Im A4-Blatt Namen und Fähigkeiten, beide Nachtfolgen, Seitenumbrüche, Icons und Umlaute prüfen. JSON über Datei und Zwischenablage jeweils exportieren und wieder importieren. Beide Kopien enthalten Name, Autor und aktuelle Besetzung. Beide Dropdowns lassen sich per Tastatur bedienen. Jest und Produktionsbuild laufen erfolgreich durch. |
@@ -37,6 +36,7 @@ Für Dateien und Zwischenablage verwenden JSON-Import und JSON-Export dasselbe S
 
 | Priorität | Status | Ticket | Abnahmekriterien |
 | --- | --- | --- | --- |
+| Hoch | Umgesetzt | 11. Export-Button durch Dropdown ersetzen | „Export“ bietet in dieser Reihenfolge „JSON als Datei“, „PDF als Datei“ und „JSON in die Zwischenablage“. Beide Downloads verwenden den Scriptnamen und die passende Endung `.json` oder `.pdf`. Der direkte PDF-Download behält die Druckreihenfolge bei. Beide JSON-Optionen liefern denselben importierbaren Inhalt des aktuellen Entwurfs. Kopieren meldet Erfolg oder einen fehlgeschlagenen Zugriff. Der Editor bleibt geöffnet. |
 | Hoch | Umgesetzt | 5. JSON-Datei importieren | Eine gültige Projektdatei wird als eigenes Script geöffnet und gespeichert. Bei ungültigem JSON, falscher Struktur oder unbekannten Rollen nennt die Meldung den Grund. Der bisherige Entwurf bleibt bei einem fehlgeschlagenen Import erhalten. |
 | Höchste | Umgesetzt | 9. PDF-Vorschau durch direkten Download ersetzen | Ein Klick auf „PDF herunterladen“ startet den Download des aktuellen A4-Charakterblatts ohne Vorschau oder neuen Tab. Der vorgeschlagene Dateiname leitet sich vom Scriptnamen ab und endet auf `.pdf`. Der aktive Entwurf bleibt im Editor geöffnet. Nach einer Änderung enthält der nächste Download die aktualisierte Besetzung und Rollenreihenfolge. |
 | Höchste | Umgesetzt | 6. PDF-Erzeugung für den Download absichern | Der Export verwendet die zuletzt bearbeitete Besetzung. Mit `fanggu` und `scarletwoman` enthält das PDF ihre Djinn-Regel. Wird eine der Rollen entfernt, entfällt die Regel beim nächsten Export. |

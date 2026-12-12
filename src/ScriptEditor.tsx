@@ -213,7 +213,7 @@ function Editor({template}: {template: ScriptFile}) {
         newDraft(file);
         setOpenCategory(undefined);
       }}/>
-      <ScriptExport draft={draft}/>
+      <ScriptExport key={draft.id} draft={draft}/>
     </header>
     {error && <p role="alert">{error}</p>}
     <div className={openCategory ? 'workspace with-catalog' : 'workspace'}>

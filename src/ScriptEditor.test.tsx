@@ -1,12 +1,12 @@
 import {readFileSync} from 'fs';
 import {join} from 'path';
 import {webcrypto} from 'crypto';
-import {fireEvent, render, screen, within} from '@testing-library/react';
+import {fireEvent, render, screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {App} from './App';
 import {renderScriptPdf} from './createScriptDocument';
 import {lookupMap} from './lookupMap';
-import {ScriptFile} from './scriptDraft';
+import {parseScriptFile, ScriptFile, sortRoleIds} from './scriptDraft';
 
 jest.mock('./createScriptDocument', () => ({renderScriptPdf: jest.fn()}));
 
@@ -234,11 +234,12 @@ test('lädt das aktuelle Script nach einer Änderung erneut herunter und lässt 
     static revokeObjectURL = jest.fn();
   };
   try {
-    const button = screen.getByRole('button', {name: 'PDF herunterladen'});
+    const button = screen.getByRole('button', {name: 'Export'});
     const name = screen.getByLabelText('Scriptname');
     userEvent.click(button);
+    userEvent.click(screen.getByText('PDF als Datei'));
     expect(button).toBeDisabled();
-    await screen.findByRole('button', {name: 'PDF herunterladen'});
+    await waitFor(() => expect(button).toBeEnabled());
     expect(click.mock.instances[0]).toMatchObject({download: 'Trouble Brewing.pdf', href: 'blob:test', target: ''});
     expect(window.URL.createObjectURL).toHaveBeenCalledWith(blob);
     expect(renderPdf.mock.calls[0][0].roleIds).toContain('imp');
@@ -248,7 +249,8 @@ test('lädt das aktuelle Script nach einer Änderung erneut herunter und lässt 
     fireEvent.drop(screen.getByRole('button', {name: 'Bibliothekar entfernen'}));
     userEvent.click(screen.getByRole('button', {name: 'Imp entfernen'}));
     userEvent.click(button);
-    await screen.findByRole('button', {name: 'PDF herunterladen'});
+    userEvent.click(screen.getByText('PDF als Datei'));
+    await waitFor(() => expect(button).toBeEnabled());
     expect(click).toHaveBeenCalledTimes(2);
     expect(click.mock.instances[1]).toMatchObject({download: 'Nächte- Test.pdf'});
     const updated = renderPdf.mock.calls[1][0];
@@ -265,7 +267,77 @@ test('lädt das aktuelle Script nach einer Änderung erneut herunter und lässt 
 test('meldet einen PDF-Fehler und gibt den Download wieder frei', async () => {
   await openEditor();
   jest.mocked(renderScriptPdf).mockRejectedValueOnce(new Error('PDF'));
-  userEvent.click(screen.getByRole('button', {name: 'PDF herunterladen'}));
+  userEvent.click(screen.getByRole('button', {name: 'Export'}));
+  userEvent.click(screen.getByText('PDF als Datei'));
   expect(await screen.findByRole('alert')).toHaveTextContent('PDF konnte nicht erstellt werden');
-  expect(screen.getByRole('button', {name: 'PDF herunterladen'})).toBeEnabled();
+  expect(screen.getByRole('button', {name: 'Export'})).toBeEnabled();
+});
+
+test('zeigt die Exportoptionen in Reihenfolge und schließt mit Escape oder Fokuswechsel', async () => {
+  await openEditor();
+  const button = screen.getByRole('button', {name: 'Export'});
+  userEvent.click(button);
+  const options = within(screen.getByRole('group', {name: 'Export'})).getAllByRole('button');
+  expect(options.map(option => option.textContent)).toEqual([
+    'JSON als Datei', 'PDF als Datei', 'JSON in die Zwischenablage',
+  ]);
+  userEvent.tab();
+  expect(options[0]).toHaveFocus();
+  userEvent.keyboard('{Escape}');
+  expect(button).toHaveFocus();
+  expect(button).toHaveAttribute('aria-expanded', 'false');
+  userEvent.click(button);
+  userEvent.click(screen.getByLabelText('Autor'));
+  expect(button).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('exportiert denselben importierbaren Entwurf als Datei und in die Zwischenablage', async () => {
+  await openEditor();
+  const writeText = jest.fn().mockResolvedValue(undefined);
+  Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText}});
+  const click = jest.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  const originalURL = window.URL;
+  const createURL = jest.fn((blob: Blob) => 'blob:json');
+  window.URL = class extends originalURL {
+    static createObjectURL = createURL;
+    static revokeObjectURL = jest.fn();
+  };
+  try {
+    const button = screen.getByRole('button', {name: 'Export'});
+    fireEvent.change(screen.getByLabelText('Scriptname'), {target: {value: 'Nächte: Test.json'}});
+    fireEvent.change(screen.getByLabelText('Autor'), {target: {value: 'Jörg'}});
+    fireEvent.dragStart(screen.getByLabelText('Koch entfernen'), {dataTransfer: {setData: jest.fn()}});
+    fireEvent.drop(screen.getByLabelText('Bibliothekar entfernen'));
+    userEvent.click(screen.getByLabelText('Imp entfernen'));
+    userEvent.click(button);
+    userEvent.click(screen.getByText('JSON als Datei'));
+    expect(click.mock.instances[0]).toMatchObject({download: 'Nächte- Test.json', href: 'blob:json'});
+    const blob = createURL.mock.calls[0][0];
+    expect(blob.type).toBe('application/json');
+    const json = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = reject;
+      reader.readAsText(blob);
+    });
+    const [, ...ids] = template;
+    expect(parseScriptFile(json)).toEqual([
+      {id: '_meta', name: 'Nächte: Test.json', author: 'Jörg'},
+      ...sortRoleIds(ids.filter(id => id !== 'imp')),
+    ]);
+    userEvent.click(button);
+    userEvent.click(screen.getByText('JSON in die Zwischenablage'));
+    expect(await screen.findByRole('status')).toHaveTextContent('kopiert');
+    expect(writeText).toHaveBeenCalledWith(json);
+    writeText.mockRejectedValueOnce(new Error('denied'));
+    userEvent.click(button);
+    userEvent.click(screen.getByText('JSON in die Zwischenablage'));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Zugriff auf die Zwischenablage fehlgeschlagen');
+    expect(button).toBeEnabled();
+    expect(screen.getByLabelText('Scriptname')).toHaveValue('Nächte: Test.json');
+  } finally {
+    Reflect.deleteProperty(navigator, 'clipboard');
+    click.mockRestore();
+    window.URL = originalURL;
+  }
 });
