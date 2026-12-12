@@ -202,6 +202,10 @@ function ScriptImport({onImport}: {onImport: (file: ScriptFile) => void}) {
   </>;
 }
 
+function scriptLabel(name: string) {
+  return name.trim() ? name : 'Ohne Namen';
+}
+
 function Editor({template}: {template: ScriptFile}) {
   const {draft, drafts, updateDraft, newDraft, selectDraft, error} = useScriptLibrary(template);
   const [openCategory, setOpenCategory] = useState<Character['type']>();
@@ -225,14 +229,15 @@ function Editor({template}: {template: ScriptFile}) {
   }
   return <main className="script-editor">
     <header><h1>Script-Editor</h1>
-      <label>Gespeicherte Scripts <select value={draft.id} onChange={event => {
-        selectDraft(event.target.value);
-        setOpenCategory(undefined);
-      }}>
-        {drafts.map((item, index) => <option key={item.id} value={item.id}>
-          {index + 1}. {item.name || 'Ohne Namen'}
-        </option>)}
-      </select></label>
+      <ActionDropdown label={scriptLabel(draft.name)} groupLabel="Script auswählen" options={drafts.map(item => ({
+        id: item.id,
+        label: scriptLabel(item.name),
+        current: item.id === draft.id,
+        run: () => {
+          selectDraft(item.id);
+          setOpenCategory(undefined);
+        },
+      }))}/>
       <button onClick={() => {
         newDraft();
         setOpenCategory(undefined);

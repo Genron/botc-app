@@ -1,7 +1,7 @@
 import {readFileSync} from 'fs';
 import {join} from 'path';
 import {webcrypto} from 'crypto';
-import {fireEvent, render, screen, waitFor, within} from '@testing-library/react';
+import {createEvent, fireEvent, render, screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {App} from './App';
 import {renderScriptPdf} from './createScriptDocument';
@@ -28,6 +28,11 @@ async function openEditor(category = 'Monster') {
   return screen.findByRole('button', {name: category + ' hinzufügen'});
 }
 
+function scriptOptions(name: string) {
+  userEvent.click(screen.getByRole('button', {name}));
+  return within(screen.getByRole('group', {name: 'Script auswählen'})).getAllByRole('button');
+}
+
 function uploadScript(text: string) {
   userEvent.upload(screen.getByLabelText('Script-Datei'), new File([text], 'script.json', {type: 'application/json'}));
 }
@@ -43,17 +48,16 @@ test('öffnet eine Projektdatei separat und behält die Auswahl nach dem Neulade
   const text = readFileSync(join(__dirname, '../public/assets/scripts/No Dashii or not to be.json'), 'utf8');
   const [meta, ...roles]: ScriptFile = JSON.parse(text);
   uploadScript(text);
-  await screen.findByDisplayValue(meta.name);
+  await waitFor(() => expect(screen.getByLabelText('Scriptname')).toHaveValue(meta.name));
   expect(screen.getByLabelText('Autor')).toHaveValue(meta.author);
   expect(screen.getAllByRole('button', {name: / entfernen$/}).map(b => b.getAttribute('aria-label')))
     .toEqual(roles.map(id => lookupMap[id].title + ' entfernen'));
   view.unmount();
   render(<App/>);
-  await screen.findByDisplayValue(meta.name);
-  const selection = screen.getByLabelText('Gespeicherte Scripts');
-  const options = within(selection).getAllByRole('option');
+  await waitFor(() => expect(screen.getByLabelText('Scriptname')).toHaveValue(meta.name));
+  const options = scriptOptions(meta.name);
   expect(options).toHaveLength(2);
-  userEvent.selectOptions(selection, options[0]);
+  userEvent.click(options[0]);
   expect(screen.getByLabelText('Scriptname')).toHaveValue(template[0].name);
 });
 
@@ -91,16 +95,15 @@ describe('Import aus der Zwischenablage', () => {
     expect(options[1]).toHaveFocus();
     userEvent.keyboard('{Enter}');
     expect(button).toHaveAttribute('aria-expanded', 'false');
-    await screen.findByDisplayValue(meta.name);
+    await waitFor(() => expect(screen.getByLabelText('Scriptname')).toHaveValue(meta.name));
     view.unmount();
     render(<App/>);
-    await screen.findByDisplayValue(meta.name);
+    await waitFor(() => expect(screen.getByLabelText('Scriptname')).toHaveValue(meta.name));
     expect(screen.getByLabelText('Autor')).toHaveValue(meta.author);
     expect(screen.getByLabelText(lookupMap.pithag.title + ' entfernen')).toBeVisible();
-    const selection = screen.getByLabelText('Gespeicherte Scripts');
-    const drafts = within(selection).getAllByRole('option');
+    const drafts = scriptOptions(meta.name);
     expect(drafts).toHaveLength(2);
-    userEvent.selectOptions(selection, drafts[0]);
+    userEvent.click(drafts[0]);
     expect(screen.getByLabelText('Scriptname')).toHaveValue(template[0].name);
   });
 
@@ -149,7 +152,7 @@ test('öffnet nach einem Fehler eine korrigierte Datei mit alter Pit-Hag-ID', as
   uploadScript(JSON.stringify([template[0], 'pit-hag']));
   await screen.findByRole('button', {name: lookupMap.pithag.title + ' entfernen'});
   expect(screen.queryByRole('alert')).toBeNull();
-  expect(screen.getAllByRole('option')).toHaveLength(2);
+  expect(scriptOptions(template[0].name)).toHaveLength(2);
 });
 
 test('öffnet Trouble Brewing und setzt Änderungen mit Neues Script auf die vollständige Vorlage zurück', async () => {
@@ -228,28 +231,60 @@ test('öffnet jede Kategorie, wechselt zwischen Kategorien und schließt beim zw
   expect(screen.queryByRole('complementary')).toBeNull();
 });
 
+test('zeigt nur den Scriptnamen ohne Nummerierung und behält Zahlen im Namen', async () => {
+  await openEditor();
+  expect(screen.queryByText('Gespeicherte Scripts')).toBeNull();
+  const name = screen.getByLabelText('Scriptname');
+  fireEvent.change(name, {target: {value: '2. Nacht 2026'}});
+  expect(screen.getByRole('button', {name: '2. Nacht 2026'})).toBeVisible();
+  userEvent.click(screen.getByRole('button', {name: 'Neues Script'}));
+  fireEvent.change(name, {target: {value: ''}});
+  const options = scriptOptions('Ohne Namen');
+  expect(options.map(option => option.textContent)).toEqual(['2. Nacht 2026', 'Ohne Namen']);
+  userEvent.keyboard('{Escape}');
+  fireEvent.change(name, {target: {value: '   '}});
+  expect(screen.getByRole('button', {name: 'Ohne Namen'})).toBeVisible();
+});
+
 test('speichert gleichnamige Scripts unabhängig und stellt das zuletzt aktive Script wieder her', async () => {
   const editor = render(<App/>);
-  const picker = await screen.findByRole('combobox', {name: 'Gespeicherte Scripts'});
-  const first = (picker as HTMLSelectElement).value;
-  fireEvent.change(screen.getByLabelText('Autor'), {target: {value: 'Mara'}});
+  const author = await screen.findByLabelText('Autor');
+  fireEvent.change(author, {target: {value: 'Mara'}});
   userEvent.click(screen.getByRole('button', {name: 'Imp entfernen'}));
   userEvent.click(screen.getByRole('button', {name: 'Neues Script'}));
-  const second = (picker as HTMLSelectElement).value;
-  expect(first).not.toBe(second);
-  expect(within(picker).getAllByRole('option')).toHaveLength(2);
-  expect(screen.getByLabelText('Scriptname')).toHaveValue(template[0].name);
-  expect(screen.getByRole('button', {name: 'Imp entfernen'})).toBeVisible();
-  userEvent.selectOptions(picker, first);
+  const options = scriptOptions(template[0].name);
+  expect(options.map(option => option.textContent)).toEqual([template[0].name, template[0].name]);
+  expect(options[1]).toHaveAttribute('aria-current', 'true');
+  userEvent.tab();
+  expect(options[0]).toHaveFocus();
+  userEvent.keyboard('{Enter}');
   editor.unmount();
   render(<App/>);
-  const restored = await screen.findByRole('combobox', {name: 'Gespeicherte Scripts'});
-  expect(restored).toHaveValue(first);
-  expect(screen.getByLabelText('Autor')).toHaveValue('Mara');
+  expect(await screen.findByLabelText('Autor')).toHaveValue('Mara');
   expect(screen.queryByRole('button', {name: 'Imp entfernen'})).toBeNull();
-  userEvent.selectOptions(restored, second);
+  const restored = scriptOptions(template[0].name);
+  expect(restored[0]).toHaveAttribute('aria-current', 'true');
+  userEvent.click(restored[1]);
   expect(screen.getByLabelText('Autor')).toHaveValue(template[0].author);
   expect(screen.getByRole('button', {name: 'Imp entfernen'})).toBeVisible();
+});
+
+test.each([
+  [template[0].name, 'Script auswählen'],
+  ['Import', 'Import'],
+  ['Export', 'Export'],
+])('öffnet %s beim Hovern und schließt erst beim Verlassen des Menüs', async (name, group) => {
+  await openEditor();
+  const trigger = screen.getByRole('button', {name});
+  const enter = createEvent.pointerOver(trigger);
+  fireEvent(trigger, Object.assign(enter, {pointerType: 'mouse'}));
+  const menu = screen.getByRole('group', {name: group});
+  const option = within(menu).getAllByRole('button')[0];
+  fireEvent(trigger, Object.assign(createEvent.pointerOut(trigger), {pointerType: 'mouse', relatedTarget: option}));
+  expect(menu).toBeVisible();
+  fireEvent(option, Object.assign(createEvent.pointerOut(option), {pointerType: 'mouse'}));
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  expect(menu).not.toBeInTheDocument();
 });
 
 test('behält den Entwurf bei einem Schreibfehler und speichert bei der nächsten Änderung erneut', async () => {

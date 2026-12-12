@@ -7,7 +7,7 @@ Der Editor soll die Startansicht der Browser-App werden. Spielleitende können e
 | Komponente | Aufgabe |
 | --- | --- |
 | `ScriptEditor` | Verbindet die Bibliothek mit dem Editor und verwaltet die aktive Script-ID und die Sichtbarkeit des Rollenkatalogs. |
-| `ScriptToolbar` | Zeigt gespeicherte Scripts ohne vorangestellte Nummer und bietet „Neues Script“, „Script löschen“ sowie die Dropdowns „Export“ und „Import“. |
+| `ScriptToolbar` | Zeigt den aktiven Scriptnamen als Dropdown und bietet „Neues Script“, „Script löschen“, „Export“ und „Import“. Alle drei Dropdowns öffnen sich beim Überfahren mit der Maus und schließen sich beim Verlassen. Sie lassen sich auch per Klick, Touch und Tastatur bedienen. |
 | `CharacterCatalog` | Zeigt links den deutschen Rollenkatalog aus `lookupMap`, mit Filtern für Rollentyp und Edition sowie einer Suche nach Name und Fähigkeit. Ein Klick fügt die Rolle sofort hinzu, ein weiterer entfernt sie. Bereits enthaltene Rollen sind gekennzeichnet. |
 | `ScriptRoster` | Zeigt in der Mitte Name, Autor und Besetzung. Ein Plus unter jeder Kategorie öffnet den linken Katalog mit passendem Rollentyp. Ein erneuter Klick schließt ihn. Getrennte Rollengruppen zeigen Istmenge, Zielmenge und Abweichung. Ein Klick auf einen Eintrag in der Mitte entfernt diese Rolle. Der zugängliche Buttonname nennt die Aktion, etwa „Imp entfernen“. |
 | `ScriptExport` | Lädt den aktiven Entwurf als JSON-Datei oder als A4-Charakterblatt (`CharacterSheet`) herunter oder kopiert das JSON in die Zwischenablage. |
@@ -21,13 +21,12 @@ Für Dateien und Zwischenablage verwenden JSON-Import und JSON-Export dasselbe S
 
 ## Tickets in Umsetzungsreihenfolge
 
-**Als Nächstes folgt Ticket 10.** Anschließend prüft Ticket 7 den vollständigen Ablauf mit beiden Dropdowns.
+**Als Nächstes folgt Ticket 7.** Die Abnahme umfasst den vollständigen Ablauf von der Script-Auswahl bis zum Export und erneuten Import.
 
 ### Offene Tickets
 
 | Priorität | Status | Ticket | Abnahmekriterien |
 | --- | --- | --- | --- |
-| Mittel | Offen | 10. Nummerierung aus der Script-Auswahl entfernen | „Gespeicherte Scripts“ zeigt im geschlossenen und geöffneten Dropdown nur den Scriptnamen oder „Ohne Namen“. Zahlen im Scriptnamen bleiben erhalten. Gleichnamige Entwürfe bleiben über ihre lokalen IDs getrennt auswählbar. |
 | Hoch | Offen | 7. Gesamtablauf abnehmen | Ein Projekt-Script über „Import“ → „JSON aus Datei“ öffnen, eine Rolle ändern, die Seite neu laden und über „Export“ → „PDF als Datei“ herunterladen. Im A4-Blatt Namen und Fähigkeiten, beide Nachtfolgen, Seitenumbrüche, Icons und Umlaute prüfen. JSON über Datei und Zwischenablage jeweils exportieren und wieder importieren. Beide Kopien enthalten Name, Autor und aktuelle Besetzung. Beide Dropdowns lassen sich per Tastatur bedienen. Jest und Produktionsbuild laufen erfolgreich durch. |
 | Mittel | Offen | 8. Gespeicherte Scripts löschen | „Script löschen“ fragt unter Angabe des Scriptnamens nach einer Bestätigung. „Abbrechen“ lässt die Bibliothek und die Auswahl unverändert. Nach Bestätigung entfernt die App nur das aktive Script anhand seiner ID. Gleichnamige Scripts bleiben erhalten. Der Editor öffnet ein verbleibendes Script oder nach dem Löschen des letzten Scripts einen neuen Entwurf auf Basis von Trouble Brewing. Nach dem Neuladen bleibt das gelöschte Script entfernt und die neue Auswahl aktiv. Bei einem Speicherfehler bleibt das Script erhalten und eine Meldung erklärt den Fehler. |
 
@@ -35,6 +34,7 @@ Für Dateien und Zwischenablage verwenden JSON-Import und JSON-Export dasselbe S
 
 | Priorität | Status | Ticket | Abnahmekriterien |
 | --- | --- | --- | --- |
+| Mittel | Umgesetzt | 10. Nummerierung aus der Script-Auswahl entfernen | Die Script-Auswahl hat dieselbe Gestaltung wie Import und Export. Sie zeigt ohne zusätzliche Beschriftung nur den Scriptnamen oder „Ohne Namen“. Zahlen im Scriptnamen bleiben erhalten. Gleichnamige Entwürfe bleiben über ihre lokalen IDs getrennt auswählbar. |
 | Hoch | Umgesetzt | 12. Import-Button durch Dropdown ersetzen | „Import“ bietet in dieser Reihenfolge „JSON aus Datei“ und „JSON aus der Zwischenablage“. Die erste Option öffnet die bestehende Dateiauswahl. Beide Wege verwenden die Prüfung aus Ticket 5 und öffnen gültiges JSON als eigenes gespeichertes Script. Bei leerer Zwischenablage, verweigertem Zugriff oder ungültigen Daten erklärt eine Meldung den Grund. Fehler und Abbruch lassen den aktiven Entwurf und die Bibliothek unverändert. |
 | Hoch | Umgesetzt | 11. Export-Button durch Dropdown ersetzen | „Export“ bietet in dieser Reihenfolge „JSON als Datei“, „PDF als Datei“ und „JSON in die Zwischenablage“. Beide Downloads verwenden den Scriptnamen und die passende Endung `.json` oder `.pdf`. Der direkte PDF-Download behält die Druckreihenfolge bei. Beide JSON-Optionen liefern denselben importierbaren Inhalt des aktuellen Entwurfs. Kopieren meldet Erfolg oder einen fehlgeschlagenen Zugriff. Der Editor bleibt geöffnet. |
 | Hoch | Umgesetzt | 5. JSON-Datei importieren | Eine gültige Projektdatei wird als eigenes Script geöffnet und gespeichert. Bei ungültigem JSON, falscher Struktur oder unbekannten Rollen nennt die Meldung den Grund. Der bisherige Entwurf bleibt bei einem fehlgeschlagenen Import erhalten. |
