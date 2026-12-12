@@ -21,7 +21,13 @@ Für Dateien und Zwischenablage verwenden JSON-Import und JSON-Export dasselbe S
 
 ## Tickets in Umsetzungsreihenfolge
 
-Alle geplanten Tickets für den Script-Editor sind umgesetzt.
+**Als Nächstes folgt Ticket 13.**
+
+### Offene Tickets
+
+| Priorität | Status | Ticket | Abnahmekriterien |
+| --- | --- | --- | --- |
+| Mittel | Offen | 13. Mobile Darstellung von Header und Rollenkatalog prüfen | Auf schmalen Bildschirmen sind die Position und der Umbruch der Header-Buttons im Hoch- und Querformat geprüft. Alle Aktionen und Dropdowns sind per Touch erreichbar, ohne Überlappungen, abgeschnittene Menüs oder horizontales Scrollen. Der Rollenkatalog lässt sich mobil öffnen und schließen. Suche, Filter und die gesamte Rollenliste bleiben auch bei geringer Bildschirmhöhe erreichbar. Auf breiten Bildschirmen kann der Katalog beim Bearbeiten und Scrollen neben der Besetzung offen bleiben. Solange der Header ganz oder teilweise sichtbar ist, reicht der Katalog höchstens vom sichtbaren unteren Rand des Headers bis zum unteren Rand des Browserfensters. Erst wenn der Header vollständig aus dem sichtbaren Bereich gescrollt ist, kann der Katalog die volle Fensterhöhe nutzen. Den Übergang in beide Scrollrichtungen mit offenem Katalog prüfen. |
 
 ### Umgesetzte Tickets
 
