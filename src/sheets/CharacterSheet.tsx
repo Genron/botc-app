@@ -19,7 +19,7 @@ export const CharacterSheet = ({script}: {script: Script}) => {
         <View>
           <Header title={script.title} subtitle={script.subtitle}/>
           {sections.map(({title, roles}) => (
-            <Section key={title} title={title}>
+            <Section key={title} title={title} columnFirst>
               {roles.map(role => (
                 <Role key={role.id} {...role} hasDjinnRule={markedRoles.has(role.id)}/>
               ))}

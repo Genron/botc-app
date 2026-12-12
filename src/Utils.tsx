@@ -82,12 +82,13 @@ function NightColumn({title, entries, reverse = false}: {title: string, entries:
   );
 }
 
-export function Section(props: PropsWithChildren<{ title: string }>) {
+export function Section(props: PropsWithChildren<{ title: string; columnFirst?: boolean }>) {
   const cells = React.Children.toArray(props.children);
-  const rows = Array.from({length: Math.ceil(cells.length / 2)}, (_, row) => cells.slice(row * 2, row * 2 + 2));
-  const [firstRow, ...remainingRows] = rows.map((rowCells, row) => (
+  const rowCount = Math.ceil(cells.length / 2);
+  const [firstRow, ...remainingRows] = Array.from({length: rowCount}, (_, row) => (
     <View key={row} style={styles.roleGridRow} wrap={false}>
-      {rowCells}
+      {props.columnFirst ? cells[row] : cells[2 * row]}
+      {props.columnFirst ? cells[row + rowCount] : cells[2 * row + 1]}
     </View>
   ));
 
