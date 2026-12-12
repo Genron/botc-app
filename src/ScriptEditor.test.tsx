@@ -1,7 +1,7 @@
 import {readFileSync} from 'fs';
 import {join} from 'path';
 import {webcrypto} from 'crypto';
-import {createEvent, fireEvent, render, screen, waitFor, within} from '@testing-library/react';
+import {act, createEvent, fireEvent, render, screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {App} from './App';
 import {renderScriptPdf} from './createScriptDocument';
@@ -27,6 +27,43 @@ async function openEditor(category = 'Monster') {
   render(<App/>);
   return screen.findByRole('button', {name: category + ' hinzufügen'});
 }
+
+test.each([true, false])('passt die anfängliche Sichtbarkeit des Katalogs an die Fensterbreite an (schmal: %s)', async narrow => {
+  const originalMatchMedia = Object.getOwnPropertyDescriptor(window, 'matchMedia');
+  const layout = Object.assign(new EventTarget(), {matches: narrow});
+  Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
+    value: () => layout,
+  });
+  const resize = (matches: boolean) => act(() => {
+    layout.matches = matches;
+    layout.dispatchEvent(new Event('change'));
+  });
+  try {
+    const addDemons = await openEditor();
+    if (narrow) {
+      expect(screen.queryByRole('complementary', {name: 'Rollenkatalog'})).toBeNull();
+      resize(false);
+      expect(screen.getByRole('complementary', {name: 'Rollenkatalog'})).toBeVisible();
+      resize(true);
+      expect(screen.queryByRole('complementary', {name: 'Rollenkatalog'})).toBeNull();
+    } else {
+      const catalog = within(screen.getByRole('complementary', {name: 'Rollenkatalog'}));
+      expect(catalog.getByRole('combobox')).toHaveValue('all');
+      expect(catalog.getByRole('searchbox')).not.toHaveFocus();
+    }
+
+    userEvent.click(addDemons);
+    expect(screen.getByRole('combobox')).toHaveValue('demon');
+    userEvent.click(addDemons);
+    expect(screen.queryByRole('complementary', {name: 'Rollenkatalog'})).toBeNull();
+    resize(!narrow);
+    expect(screen.queryByRole('complementary', {name: 'Rollenkatalog'})).toBeNull();
+  } finally {
+    if (originalMatchMedia) Object.defineProperty(window, 'matchMedia', originalMatchMedia);
+    else Reflect.deleteProperty(window, 'matchMedia');
+  }
+});
 
 function scriptOptions(name: string) {
   userEvent.click(screen.getByRole('button', {name}));

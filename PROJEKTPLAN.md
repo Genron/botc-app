@@ -6,7 +6,7 @@ Der Editor soll die Startansicht der Browser-App werden. Spielleitende können e
 
 | Komponente | Aufgabe |
 | --- | --- |
-| `ScriptEditor` | Verbindet die Bibliothek mit dem Editor und verwaltet die aktive Script-ID und die Sichtbarkeit des Rollenkatalogs. |
+| `ScriptEditor` | Verbindet die Bibliothek mit dem Editor und verwaltet die aktive Script-ID und die Sichtbarkeit des Rollenkatalogs. Standardmäßig ist der Katalog geöffnet, sobald er neben die Besetzung passt. Auf schmalen Ansichten öffnet er sich über die Plus-Buttons. Nach manuellem Öffnen oder Schließen ändert ein Wechsel der Fensterbreite die Sichtbarkeit nicht. |
 | `ScriptToolbar` | Zeigt den aktiven Scriptnamen als Dropdown und bietet „Neues Script“, „Script löschen“, „Export“ und „Import“. Alle drei Dropdowns öffnen sich beim Überfahren mit der Maus und schließen sich beim Verlassen. Sie lassen sich auch per Klick, Touch und Tastatur bedienen. |
 | `CharacterCatalog` | Zeigt links den deutschen Rollenkatalog aus `lookupMap`, mit Filtern für Rollentyp und Edition sowie einer Suche nach Name und Fähigkeit. Ein Klick fügt die Rolle sofort hinzu, ein weiterer entfernt sie. Bereits enthaltene Rollen sind gekennzeichnet. |
 | `ScriptRoster` | Zeigt in der Mitte Name, Autor und Besetzung. Ein Plus unter jeder Kategorie öffnet den linken Katalog mit passendem Rollentyp. Ein erneuter Klick schließt ihn. Getrennte Rollengruppen zeigen Istmenge, Zielmenge und Abweichung. Ein Klick auf einen Eintrag in der Mitte entfernt diese Rolle. Der zugängliche Buttonname nennt die Aktion, etwa „Imp entfernen“. |
@@ -21,18 +21,13 @@ Für Dateien und Zwischenablage verwenden JSON-Import und JSON-Export dasselbe S
 
 ## Tickets in Umsetzungsreihenfolge
 
-**Als Nächstes folgt Ticket 13.**
-
-### Offene Tickets
-
-| Priorität | Status | Ticket | Abnahmekriterien |
-| --- | --- | --- | --- |
-| Mittel | Offen | 13. Mobile Darstellung von Header und Rollenkatalog prüfen | Auf schmalen Bildschirmen sind die Position und der Umbruch der Header-Buttons im Hoch- und Querformat geprüft. Alle Aktionen und Dropdowns sind per Touch erreichbar, ohne Überlappungen, abgeschnittene Menüs oder horizontales Scrollen. Der Rollenkatalog lässt sich mobil öffnen und schließen. Suche, Filter und die gesamte Rollenliste bleiben auch bei geringer Bildschirmhöhe erreichbar. Auf breiten Bildschirmen kann der Katalog beim Bearbeiten und Scrollen neben der Besetzung offen bleiben. Solange der Header ganz oder teilweise sichtbar ist, reicht der Katalog höchstens vom sichtbaren unteren Rand des Headers bis zum unteren Rand des Browserfensters. Erst wenn der Header vollständig aus dem sichtbaren Bereich gescrollt ist, kann der Katalog die volle Fensterhöhe nutzen. Den Übergang in beide Scrollrichtungen mit offenem Katalog prüfen. |
+**Alle geplanten Tickets sind umgesetzt.**
 
 ### Umgesetzte Tickets
 
 | Priorität | Status | Ticket | Abnahmekriterien |
 | --- | --- | --- | --- |
+| Mittel | Umgesetzt | 13. Mobile Darstellung von Header und Rollenkatalog prüfen | Auf schmalen Bildschirmen sind die Position und der Umbruch der Header-Buttons im Hoch- und Querformat geprüft. Alle Aktionen und Dropdowns sind per Touch erreichbar, ohne Überlappungen, abgeschnittene Menüs oder horizontales Scrollen. Der Rollenkatalog lässt sich mobil öffnen und schließen. Suche, Filter und die gesamte Rollenliste bleiben auch bei geringer Bildschirmhöhe erreichbar. Auf breiten Bildschirmen kann der Katalog beim Bearbeiten und Scrollen neben der Besetzung offen bleiben. Solange der Header ganz oder teilweise sichtbar ist, reicht der Katalog höchstens vom sichtbaren unteren Rand des Headers bis zum unteren Rand des Browserfensters. Erst wenn der Header vollständig aus dem sichtbaren Bereich gescrollt ist, kann der Katalog die volle Fensterhöhe nutzen. Den Übergang in beide Scrollrichtungen mit offenem Katalog prüfen. |
 | Mittel | Umgesetzt | 8. Gespeicherte Scripts löschen | „Script löschen“ fragt unter Angabe des Scriptnamens nach einer Bestätigung. „Abbrechen“ lässt die Bibliothek und die Auswahl unverändert. Nach Bestätigung entfernt die App nur das aktive Script anhand seiner ID. Gleichnamige Scripts bleiben erhalten. Der Editor öffnet ein verbleibendes Script oder nach dem Löschen des letzten Scripts einen neuen Entwurf auf Basis von Trouble Brewing. Nach dem Neuladen bleibt das gelöschte Script entfernt und die neue Auswahl aktiv. Bei einem Speicherfehler bleibt das Script erhalten und eine Meldung erklärt den Fehler. |
 | Hoch | Umgesetzt | 7. Gesamtablauf abnehmen | Ein Projekt-Script über „Import“ → „JSON aus Datei“ öffnen, eine Rolle ändern, die Seite neu laden und über „Export“ → „PDF als Datei“ herunterladen. Im A4-Blatt Namen und Fähigkeiten, beide Nachtfolgen, Seitenumbrüche, Icons und Umlaute prüfen. JSON über Datei und Zwischenablage jeweils exportieren und wieder importieren. Beide Kopien enthalten Name, Autor und aktuelle Besetzung. Beide Dropdowns lassen sich per Tastatur bedienen. Jest und Produktionsbuild laufen erfolgreich durch. |
 | Mittel | Umgesetzt | 10. Nummerierung aus der Script-Auswahl entfernen | Die Script-Auswahl hat dieselbe Gestaltung wie Import und Export. Sie zeigt ohne zusätzliche Beschriftung nur den Scriptnamen oder „Ohne Namen“. Zahlen im Scriptnamen bleiben erhalten. Gleichnamige Entwürfe bleiben über ihre lokalen IDs getrennt auswählbar. |
@@ -52,3 +47,10 @@ Für Dateien und Zwischenablage verwenden JSON-Import und JSON-Export dasselbe S
 - Das heruntergeladene Charakterblatt hatte zwei A4-Seiten. Rollennamen, Fähigkeiten, Icons, Umlaute und Seitenumbrüche wurden visuell geprüft. Beide Nachtfolgen entsprachen den Projektdaten. Die Djinn-Regel für Marionette und Beschwörer war enthalten.
 - JSON über Datei und Zwischenablage exportiert und wieder importiert. Beide neuen Entwürfe enthielten denselben Namen, Autor und dieselbe Besetzung. Script-Auswahl, Import und Export waren mit Tab und Enter bedienbar.
 - Jest meldete 39 bestandene Tests. Der Produktionsbuild war erfolgreich.
+
+### Abnahme von Ticket 13
+
+- Im Chrome-Produktionsbuild mit emuliertem Touch bei 320 × 568, 844 × 390 und 667 × 220 CSS-Pixeln geprüft. Die Header-Buttons überlappten sich nicht. Die drei Dropdowns blieben beim Öffnen vollständig im Fenster, auch mit einem langen Scriptnamen. Die Seite ließ sich nicht horizontal scrollen.
+- Den Rollenkatalog geöffnet, einen Editionsfilter geändert und per Suche eine Rolle hinzugefügt. Bei allen drei Fenstergrößen ließ sich der Katalog per Wischgeste scrollen. Die letzte Rolle und der Schließen-Button waren erreichbar.
+- Bei 1280 × 720 CSS-Pixeln blieb der geöffnete Katalog beim Scrollen neben der Besetzung. Seine Oberkante folgte in beiden Scrollrichtungen dem sichtbaren unteren Rand des Headers. Bei vollständig ausgeblendetem Header nutzte der Katalog die volle Fensterhöhe.
+- Alle 44 Jest-Tests und der Produktionsbuild waren erfolgreich.

@@ -16,16 +16,29 @@ export function ActionDropdown({label, groupLabel = label, busy, onOpen, options
 
   useLayoutEffect(() => {
     const menu = panel.current;
-    if (!menu) return;
-    function align() {
-      if (!menu) return;
-      menu.style.right = '0';
-      const left = menu.getBoundingClientRect().left;
-      if (left < 12) menu.style.right = (left - 12) + 'px';
-    }
+    const anchor = trigger.current?.parentElement;
+    if (!menu || !anchor) return;
+    const align = () => {
+      const {top, bottom, right} = anchor.getBoundingClientRect();
+      const {clientWidth, clientHeight} = document.documentElement;
+      const gutter = 12;
+      const menuRight = Math.min(clientWidth - gutter, Math.max(right, gutter + menu.offsetWidth));
+      const below = clientHeight - bottom - gutter;
+      const above = top - gutter;
+      const openAbove = menu.scrollHeight + 2 > below && above > below;
+
+      menu.style.right = `${right - menuRight}px`;
+      menu.style.top = openAbove ? 'auto' : '100%';
+      menu.style.bottom = openAbove ? '100%' : 'auto';
+      menu.style.maxHeight = `${Math.max(0, openAbove ? above : below)}px`;
+    };
     align();
     window.addEventListener('resize', align);
-    return () => window.removeEventListener('resize', align);
+    window.addEventListener('scroll', align, {passive: true});
+    return () => {
+      window.removeEventListener('resize', align);
+      window.removeEventListener('scroll', align);
+    };
   }, [open]);
 
   function close() {

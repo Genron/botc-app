@@ -1,4 +1,4 @@
-import {DragEvent, useEffect, useLayoutEffect, useRef, useState} from 'react';
+import {DragEvent, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {lookupMap, Role, Traveller} from './lookupMap';
 import {groups, moveRole, parseScriptFile, ScriptFile, toggleDraftRole} from './scriptDraft';
 import {useScriptLibrary} from './scriptLibrary';
@@ -10,14 +10,31 @@ const characters = Object.values(lookupMap).sort((a, b) => a.title.localeCompare
 
 const editions = ['Trouble Brewing', 'Bad Moon Rising', 'Sects and Violets', 'Experimentelle', 'Homebrew'];
 type RoleFilter = Character['type'] | 'all' | 'fabled' | 'loric';
+type CatalogSelection = Character['type'] | 'all' | undefined;
 
-function CharacterCatalog({roleIds, category, onCategoryChange, onToggle, onClose}: {
+// Match the breakpoint for the catalog overlay in App.css.
+const narrowCatalogLayout = '(max-width: 56rem)';
+
+function subscribeToCatalogLayout(onChange: () => void) {
+  const layout = window.matchMedia?.(narrowCatalogLayout);
+  layout?.addEventListener('change', onChange);
+  return () => layout?.removeEventListener('change', onChange);
+}
+
+function hasRoomBesideRoster() {
+  return window.matchMedia?.(narrowCatalogLayout).matches === false;
+}
+
+function CharacterCatalog({roleIds, category, focusOnOpen, onCategoryChange, onToggle, onClose}: {
   category: RoleFilter;
+  focusOnOpen: boolean;
   onCategoryChange: (category: RoleFilter) => void;
   roleIds: string[];
   onToggle: (id: string) => void;
   onClose: () => void;
 }) {
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const search = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [enabledEditions, setEnabledEditions] = useState(() => editions.filter(edition => edition !== 'Trouble Brewing'));
   const words = query.toLocaleLowerCase('de').trim().split(/\s+/);
@@ -26,11 +43,18 @@ function CharacterCatalog({roleIds, category, onCategoryChange, onToggle, onClos
     return (category === 'all' || category === role.type) &&
       enabledEditions.includes(role.originalScript) && words.every(word => text.includes(word));
   });
+  useLayoutEffect(() => {
+    if (!focusOnOpen) return;
+    const catalog = closeButton.current?.closest('aside');
+    const overlay = catalog && getComputedStyle(catalog).position === 'fixed';
+    (overlay ? closeButton.current : search.current)?.focus({preventScroll: true});
+  }, [focusOnOpen]);
+
   return <aside id="catalog" aria-labelledby="catalog-title" onKeyDown={e => {
     if (e.key === 'Escape') onClose();
   }}>
     <div className="catalog-heading"><h2 id="catalog-title">Rollenkatalog</h2>
-      <button onClick={onClose} aria-label="Rollenkatalog schließen">×</button></div>
+      <button ref={closeButton} onClick={onClose} aria-label="Rollenkatalog schließen">×</button></div>
     <label className="type-filter">Rollentyp
       <select value={category} onChange={e => onCategoryChange(e.target.value as RoleFilter)}>
         <option value="all">Alle Rollen</option>
@@ -47,7 +71,7 @@ function CharacterCatalog({roleIds, category, onCategoryChange, onToggle, onClos
         }}/>{edition}
       </label>)}
     </fieldset>
-    <input autoFocus type="search" aria-label="Rolle suchen" placeholder="Name oder Fähigkeit suchen" value={query}
+    <input ref={search} type="search" aria-label="Rolle suchen" placeholder="Name oder Fähigkeit suchen" value={query}
       onChange={e => setQuery(e.target.value)}/>
     <div className="catalog-list">
       {groups.map(({type, title}) => {
@@ -79,7 +103,7 @@ function dropAfter(event: DragEvent<HTMLLIElement>) {
 
 function ScriptRoster({roleIds, openCategory, onCatalogToggle, onRemove, onMove}: {
   roleIds: string[];
-  openCategory?: Character['type'];
+  openCategory: CatalogSelection;
   onCatalogToggle: (type: Character['type'], button: HTMLButtonElement) => void;
   onRemove: (id: string) => void;
   onMove: (id: string, target: string, after: boolean) => void;
@@ -208,11 +232,39 @@ function scriptLabel(name: string) {
 
 function Editor({template}: {template: ScriptFile}) {
   const {draft, drafts, updateDraft, newDraft, selectDraft, deleteDraft, error} = useScriptLibrary(template);
-  const [openCategory, setOpenCategory] = useState<Character['type']>();
+  const [catalogSelection, setCatalogSelection] = useState<Character['type'] | 'auto' | 'closed'>('auto');
+  const hasRoom = useSyncExternalStore(subscribeToCatalogLayout, hasRoomBesideRoster);
+  const openCategory = catalogSelection === 'auto' ? (hasRoom ? 'all' : undefined) :
+    catalogSelection === 'closed' ? undefined : catalogSelection;
   const [category, setCategory] = useState<RoleFilter>('all');
   const [deleteCandidate, setDeleteCandidate] = useState<{id: string; name: string}>();
   const deleteDialog = useRef<HTMLDialogElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const workspace = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
+  const catalogOpen = openCategory !== undefined;
+
+  useLayoutEffect(() => {
+    const toolbar = header.current;
+    const region = workspace.current;
+    if (!catalogOpen || !toolbar || !region) return;
+
+    const updateCatalogBounds = () => {
+      const headerBottom = Math.max(0, toolbar.getBoundingClientRect().bottom);
+      region.style.setProperty('--header-bottom', `${headerBottom}px`);
+    };
+    updateCatalogBounds();
+    const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(updateCatalogBounds);
+    resize?.observe(toolbar);
+    window.addEventListener('resize', updateCatalogBounds);
+    window.addEventListener('scroll', updateCatalogBounds, {passive: true});
+    return () => {
+      resize?.disconnect();
+      window.removeEventListener('resize', updateCatalogBounds);
+      window.removeEventListener('scroll', updateCatalogBounds);
+    };
+  }, [catalogOpen]);
+
   useLayoutEffect(() => {
     if (deleteCandidate) deleteDialog.current?.showModal();
   }, [deleteCandidate]);
@@ -224,36 +276,39 @@ function Editor({template}: {template: ScriptFile}) {
     }
     opener.current = button;
     setCategory(type);
-    setOpenCategory(type);
+    setCatalogSelection(type);
   }
   function closeCatalog() {
-    setOpenCategory(undefined);
+    setCatalogSelection('closed');
     opener.current?.focus();
+  }
+  function resetCatalog() {
+    setCatalogSelection(current => current === 'auto' ? current : 'closed');
   }
   function toggleRole(id: string) {
     updateDraft(current => toggleDraftRole(current, id));
   }
   return <main className="script-editor">
-    <header><h1>Script-Editor</h1>
+    <header ref={header}><h1>Script-Editor</h1>
       <ActionDropdown label={scriptLabel(draft.name)} groupLabel="Script auswählen" options={drafts.map(item => ({
         id: item.id,
         label: scriptLabel(item.name),
         current: item.id === draft.id,
         run: () => {
           selectDraft(item.id);
-          setOpenCategory(undefined);
+          resetCatalog();
         },
       }))}/>
       <button onClick={() => {
         newDraft();
-        setOpenCategory(undefined);
+        resetCatalog();
       }}>Neues Script</button>
       <button aria-haspopup="dialog" onClick={() => {
         setDeleteCandidate({id: draft.id, name: scriptLabel(draft.name)});
       }}>Script löschen</button>
       <ScriptImport onImport={file => {
         newDraft(file);
-        setOpenCategory(undefined);
+        resetCatalog();
       }}/>
       <ScriptExport key={draft.id} draft={draft}/>
     </header>
@@ -264,14 +319,14 @@ function Editor({template}: {template: ScriptFile}) {
         <button onClick={() => deleteDialog.current?.close()}>Abbrechen</button>
         <button onClick={() => {
           deleteDialog.current?.close();
-          if (deleteCandidate && deleteDraft(deleteCandidate.id)) setOpenCategory(undefined);
+          if (deleteCandidate && deleteDraft(deleteCandidate.id)) resetCatalog();
         }}>Script löschen</button>
       </div>
     </dialog>
     {error && <p role="alert">{error}</p>}
-    <div className={openCategory ? 'workspace with-catalog' : 'workspace'}>
-      {openCategory && <CharacterCatalog roleIds={draft.roleIds} category={category} onCategoryChange={setCategory}
-        onToggle={toggleRole} onClose={closeCatalog}/>}
+    <div className={openCategory ? 'workspace with-catalog' : 'workspace'} ref={workspace}>
+      {openCategory && <CharacterCatalog roleIds={draft.roleIds} category={category}
+        focusOnOpen={openCategory !== 'all'} onCategoryChange={setCategory} onToggle={toggleRole} onClose={closeCatalog}/>}
       <div className="sheet">
         <div className="metadata">
           <input aria-label="Scriptname" placeholder="Scriptname" value={draft.name}
