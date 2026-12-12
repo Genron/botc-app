@@ -1,6 +1,7 @@
 import {DragEvent, lazy, Suspense, useEffect, useRef, useState} from 'react';
 import {lookupMap, Role, Traveller} from './lookupMap';
-import {groups, moveRole, ScriptFile, scriptFileToDraft, toggleDraftRole} from './scriptDraft';
+import {groups, moveRole, ScriptFile, toggleDraftRole} from './scriptDraft';
+import {useScriptLibrary} from './scriptLibrary';
 
 const ScriptPreview = lazy(() => import('./ScriptPreview'));
 
@@ -139,8 +140,7 @@ function ScriptRoster({roleIds, openCategory, onCatalogToggle, onRemove, onMove}
 }
 
 function Editor({template}: {template: ScriptFile}) {
-  const newDraft = () => scriptFileToDraft(crypto.getRandomValues(new Uint32Array(4)).join('-'), template);
-  const [draft, setDraft] = useState(newDraft);
+  const {draft, drafts, updateDraft, newDraft, selectDraft, error} = useScriptLibrary(template);
   const [preview, setPreview] = useState(false);
   const [openCategory, setOpenCategory] = useState<Character['type']>();
   const [category, setCategory] = useState<RoleFilter>('all');
@@ -159,30 +159,40 @@ function Editor({template}: {template: ScriptFile}) {
     opener.current?.focus();
   }
   function toggleRole(id: string) {
-    setDraft(current => toggleDraftRole(current, id));
+    updateDraft(current => toggleDraftRole(current, id));
   }
   if (preview) return <main className="script-editor">
     <header><h1>Charakterblatt</h1><button onClick={() => setPreview(false)}>Zurück zum Editor</button></header>
     <Suspense fallback={<p role="status">Charakterblatt wird geladen …</p>}><ScriptPreview draft={draft}/></Suspense>
   </main>;
   return <main className="script-editor">
-    <header><h1>Script-Editor</h1><button onClick={() => {
-      setDraft(newDraft());
+    <header><h1>Script-Editor</h1>
+      <label>Gespeicherte Scripts <select value={draft.id} onChange={event => {
+        selectDraft(event.target.value);
+        setOpenCategory(undefined);
+      }}>
+        {drafts.map((item, index) => <option key={item.id} value={item.id}>
+          {index + 1}. {item.name || 'Ohne Namen'}
+        </option>)}
+      </select></label>
+      <button onClick={() => {
+      newDraft();
       setOpenCategory(undefined);
     }}>Neues Script</button><button onClick={() => setPreview(true)}>PDF-Vorschau</button></header>
+    {error && <p role="alert">{error}</p>}
     <div className={openCategory ? 'workspace with-catalog' : 'workspace'}>
       {openCategory && <CharacterCatalog roleIds={draft.roleIds} category={category} onCategoryChange={setCategory}
         onToggle={toggleRole} onClose={closeCatalog}/>}
       <div className="sheet">
         <div className="metadata">
           <input aria-label="Scriptname" placeholder="Scriptname" value={draft.name}
-            onChange={e => setDraft({...draft, name: e.target.value})}/>
+            onChange={e => { const name = e.target.value; updateDraft(current => ({...current, name})); }}/>
           <input aria-label="Autor" placeholder="Autor" value={draft.author}
-            onChange={e => setDraft({...draft, author: e.target.value})}/>
+            onChange={e => { const author = e.target.value; updateDraft(current => ({...current, author})); }}/>
         </div>
         <ScriptRoster roleIds={draft.pdfOrder ?? draft.roleIds} openCategory={openCategory}
           onCatalogToggle={toggleCatalog} onRemove={toggleRole}
-          onMove={(id, target, after) => setDraft(current => moveRole(current, id, target, after))}/>
+          onMove={(id, target, after) => updateDraft(current => moveRole(current, id, target, after))}/>
       </div>
     </div>
   </main>;

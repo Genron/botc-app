@@ -1,7 +1,7 @@
 import {readFileSync} from 'fs';
 import {join} from 'path';
 import {webcrypto} from 'crypto';
-import {render, screen, within} from '@testing-library/react';
+import {fireEvent, render, screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {App} from './App';
 import {lookupMap} from './lookupMap';
@@ -16,6 +16,7 @@ jest.mock('./lookupMap', () => {
 const template: ScriptFile = JSON.parse(readFileSync(join(__dirname, '../public/assets/scripts/Trouble Brewing.json'), 'utf8'));
 beforeAll(() => Object.defineProperty(window, 'crypto', {value: webcrypto, configurable: true}));
 beforeEach(() => {
+  localStorage.clear();
   global.fetch = jest.fn().mockResolvedValue({ok: true, json: async () => template});
 });
 
@@ -94,10 +95,52 @@ test('öffnet jede Kategorie, wechselt zwischen Kategorien und schließt beim zw
     const button = within(group).getByRole('button', {name: title + ' hinzufügen'});
     userEvent.click(button);
     expect(button).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('combobox')).toHaveValue(type);
+    expect(screen.getByRole('combobox', {name: 'Rollentyp'})).toHaveValue(type);
   }
   userEvent.click(screen.getByRole('button', {name: 'Reisende hinzufügen'}));
   expect(screen.queryByRole('complementary')).toBeNull();
+});
+
+test('speichert gleichnamige Scripts unabhängig und stellt das zuletzt aktive Script wieder her', async () => {
+  const editor = render(<App/>);
+  const picker = await screen.findByRole('combobox', {name: 'Gespeicherte Scripts'});
+  const first = (picker as HTMLSelectElement).value;
+  fireEvent.change(screen.getByLabelText('Autor'), {target: {value: 'Mara'}});
+  userEvent.click(screen.getByRole('button', {name: 'Imp entfernen'}));
+  userEvent.click(screen.getByRole('button', {name: 'Neues Script'}));
+  const second = (picker as HTMLSelectElement).value;
+  expect(first).not.toBe(second);
+  expect(within(picker).getAllByRole('option')).toHaveLength(2);
+  expect(screen.getByLabelText('Scriptname')).toHaveValue(template[0].name);
+  expect(screen.getByRole('button', {name: 'Imp entfernen'})).toBeVisible();
+  userEvent.selectOptions(picker, first);
+  editor.unmount();
+  render(<App/>);
+  const restored = await screen.findByRole('combobox', {name: 'Gespeicherte Scripts'});
+  expect(restored).toHaveValue(first);
+  expect(screen.getByLabelText('Autor')).toHaveValue('Mara');
+  expect(screen.queryByRole('button', {name: 'Imp entfernen'})).toBeNull();
+  userEvent.selectOptions(restored, second);
+  expect(screen.getByLabelText('Autor')).toHaveValue(template[0].author);
+  expect(screen.getByRole('button', {name: 'Imp entfernen'})).toBeVisible();
+});
+
+test('behält den Entwurf bei einem Schreibfehler und speichert bei der nächsten Änderung erneut', async () => {
+  await openEditor();
+  const write = jest.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
+    throw new DOMException('Quota exceeded', 'QuotaExceededError');
+  });
+  try {
+    fireEvent.change(screen.getByLabelText('Scriptname'), {target: {value: 'Nachtwache'}});
+    expect(screen.getByRole('alert')).toHaveTextContent('Speichern fehlgeschlagen');
+    expect(screen.getByLabelText('Scriptname')).toHaveValue('Nachtwache');
+    fireEvent.change(screen.getByLabelText('Autor'), {target: {value: 'Mara'}});
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(JSON.parse(localStorage.getItem('botc.scriptLibrary')!).drafts[0])
+      .toMatchObject({name: 'Nachtwache', author: 'Mara'});
+  } finally {
+    write.mockRestore();
+  }
 });
 
 test('kombiniert Typ, Edition und Fähigkeitssuche ohne die Besetzung zu ändern', async () => {
