@@ -1,0 +1,19 @@
+{
+  "files": {
+    "main.css": "/botc-app/static/css/main.b738cd18.css",
+    "main.js": "/botc-app/static/js/main.2b14aa2d.js",
+    "static/js/467.52afe821.chunk.js": "/botc-app/static/js/467.52afe821.chunk.js",
+    "static/js/453.c3db55c9.chunk.js": "/botc-app/static/js/453.c3db55c9.chunk.js",
+    "static/js/169.049a5835.chunk.js": "/botc-app/static/js/169.049a5835.chunk.js",
+    "index.html": "/botc-app/index.html",
+    "main.b738cd18.css.map": "/botc-app/static/css/main.b738cd18.css.map",
+    "main.2b14aa2d.js.map": "/botc-app/static/js/main.2b14aa2d.js.map",
+    "467.52afe821.chunk.js.map": "/botc-app/static/js/467.52afe821.chunk.js.map",
+    "453.c3db55c9.chunk.js.map": "/botc-app/static/js/453.c3db55c9.chunk.js.map",
+    "169.049a5835.chunk.js.map": "/botc-app/static/js/169.049a5835.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.b738cd18.css",
+    "static/js/main.2b14aa2d.js"
+  ]
+}
